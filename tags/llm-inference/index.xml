@@ -1,65 +1,23 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:media="http://search.yahoo.com/mrss/" xmlns:content="http://purl.org/rss/1.0/modules/content/"><channel><title>Junyi's Lab</title><link>https://www.junyi.dev/</link><description>Recent blog posts on Junyi's Lab</description><generator>Hugo (https://gohugo.io)</generator><language>zh-cn</language><managingEditor>junyi.h@comp.nus.edu.sg (Junyi Hou)</managingEditor><webMaster>junyi.h@comp.nus.edu.sg (Junyi Hou)</webMaster><lastBuildDate>Wed, 11 Mar 2026 04:29:00 +0800</lastBuildDate><atom:link href="https://www.junyi.dev/tags/llm-inference/index.xml" rel="self" type="application/rss+xml"/><item><title>Agent Mesh：聊聊我对多 AI 协同工作流的一些想法</title><link>https://www.junyi.dev/posts/agent-mesh/</link><pubDate>Wed, 11 Mar 2026 04:29:00 +0800</pubDate><author>junyi.h@comp.nus.edu.sg (Junyi Hou)</author><description>
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:media="http://search.yahoo.com/mrss/" xmlns:content="http://purl.org/rss/1.0/modules/content/"><channel><title>Junyi’s Lab</title><link>https://www.junyi.dev/tags/llm-inference/</link><description>LLM Inference - Junyi’s Lab 的最新文章</description><generator>Hugo (https://gohugo.io)</generator><language>zh-cn</language><managingEditor>junyi.h@comp.nus.edu.sg (Junyi Hou)</managingEditor><webMaster>junyi.h@comp.nus.edu.sg (Junyi Hou)</webMaster><lastBuildDate>Wed, 11 Mar 2026 04:29:00 +0800</lastBuildDate><atom:link href="https://www.junyi.dev/tags/llm-inference/index.xml" rel="self" type="application/rss+xml"/><item><title>Agent Mesh：聊聊我对多 AI 协同工作流的一些想法</title><link>https://www.junyi.dev/posts/agent-mesh/</link><pubDate>Wed, 11 Mar 2026 04:29:00 +0800</pubDate><author>junyi.h@comp.nus.edu.sg (Junyi Hou)</author><description>
 现在 AI 编程助手越来越多，从聊天框一路卷到了跑在命令行里的 Agent。用了一圈下来，我最大的感受是：没有哪个 Agent 能在所有方面都做到最好。
 我日常主要在用 Claude Code、Google Gemini CLI 和 Moonshot Kimi Code。一开始也是把它们当独立工具用，后来发现这样太浪费了，因为它们各有各的长板，如果让它们根据各自的优势互相配合、互相委派任务，效果会好很多。我把这个思路叫做 Agent Mesh。</description><content:encoded>&lt;p&gt;现在 AI 编程助手越来越多，从聊天框一路卷到了跑在命令行里的 Agent。用了一圈下来，我最大的感受是：&lt;strong&gt;没有哪个 Agent 能在所有方面都做到最好。&lt;/strong&gt;&lt;/p&gt;
 &lt;p&gt;我日常主要在用 &lt;strong&gt;Claude Code&lt;/strong&gt;、&lt;strong&gt;Google Gemini CLI&lt;/strong&gt; 和 &lt;strong&gt;Moonshot Kimi Code&lt;/strong&gt;。一开始也是把它们当独立工具用，后来发现这样太浪费了，因为它们各有各的长板，如果让它们根据各自的优势互相配合、互相委派任务，效果会好很多。我把这个思路叫做 &lt;strong&gt;Agent Mesh&lt;/strong&gt;。&lt;/p&gt;
 &lt;hr&gt;
-&lt;h2 id="核心角色我的观察和真实体验" &gt;
-&lt;div&gt;
-&lt;a href="#%e6%a0%b8%e5%bf%83%e8%a7%92%e8%89%b2%e6%88%91%e7%9a%84%e8%a7%82%e5%af%9f%e5%92%8c%e7%9c%9f%e5%ae%9e%e4%bd%93%e9%aa%8c"&gt;
-#
-&lt;/a&gt;
-核心角色：我的观察和真实体验
-&lt;/div&gt;
-&lt;/h2&gt;
-&lt;h3 id="claude-code规划与执行" &gt;
-&lt;div&gt;
-&lt;a href="#claude-code%e8%a7%84%e5%88%92%e4%b8%8e%e6%89%a7%e8%a1%8c"&gt;
-##
-&lt;/a&gt;
-Claude Code：规划与执行
-&lt;/div&gt;
-&lt;/h3&gt;
+&lt;h2 id="核心角色我的观察和真实体验"&gt;&lt;a class="heading-anchor" href="#%e6%a0%b8%e5%bf%83%e8%a7%92%e8%89%b2%e6%88%91%e7%9a%84%e8%a7%82%e5%af%9f%e5%92%8c%e7%9c%9f%e5%ae%9e%e4%bd%93%e9%aa%8c" aria-hidden="true" tabindex="-1"&gt;#&lt;/a&gt; 核心角色：我的观察和真实体验&lt;/h2&gt;
+&lt;h3 id="claude-code规划与执行"&gt;&lt;a class="heading-anchor" href="#claude-code%e8%a7%84%e5%88%92%e4%b8%8e%e6%89%a7%e8%a1%8c" aria-hidden="true" tabindex="-1"&gt;#&lt;/a&gt; Claude Code：规划与执行&lt;/h3&gt;
 &lt;p&gt;我主要用 Claude Code 创建项目和重构代码。它能遍历文件、运行 bash、修复编译错误，接着执行下一步。我已经在所有服务器上安装了它。短板是幻觉，尤其是在生成大段文档、或者引用它没吃透的大型系统时，它会编东西出来。&lt;/p&gt;
-&lt;h3 id="gemini-cli大数据吞吐者与幻觉检查员" &gt;
-&lt;div&gt;
-&lt;a href="#gemini-cli%e5%a4%a7%e6%95%b0%e6%8d%ae%e5%90%9e%e5%90%90%e8%80%85%e4%b8%8e%e5%b9%bb%e8%a7%89%e6%a3%80%e6%9f%a5%e5%91%98"&gt;
-##
-&lt;/a&gt;
-Gemini CLI：大数据吞吐者与“幻觉检查员”
-&lt;/div&gt;
-&lt;/h3&gt;
+&lt;h3 id="gemini-cli大数据吞吐者与幻觉检查员"&gt;&lt;a class="heading-anchor" href="#gemini-cli%e5%a4%a7%e6%95%b0%e6%8d%ae%e5%90%9e%e5%90%90%e8%80%85%e4%b8%8e%e5%b9%bb%e8%a7%89%e6%a3%80%e6%9f%a5%e5%91%98" aria-hidden="true" tabindex="-1"&gt;#&lt;/a&gt; Gemini CLI：大数据吞吐者与“幻觉检查员”&lt;/h3&gt;
 &lt;p&gt;Gemini 最大的优势是那个 200 万 Token 的上下文窗口。实测下来，它真的能一口气吞掉整个仓库、很长很长的错误日志，我试过几百 K 的那种。正因为它能把整个宏观上下文都装进脑子里，它天然就是比较好的审计者。当 Claude Code 生成了一个出色但可能存在幻觉的代码方案时，可以调用 Gemini 进行大规模跨文件验证。&lt;/p&gt;
-&lt;h3 id="kimi-code深度推理者与数据挖掘者待评估" &gt;
-&lt;div&gt;
-&lt;a href="#kimi-code%e6%b7%b1%e5%ba%a6%e6%8e%a8%e7%90%86%e8%80%85%e4%b8%8e%e6%95%b0%e6%8d%ae%e6%8c%96%e6%8e%98%e8%80%85%e5%be%85%e8%af%84%e4%bc%b0"&gt;
-##
-&lt;/a&gt;
-Kimi Code：深度推理者与数据挖掘者，待评估
-&lt;/div&gt;
-&lt;/h3&gt;
+&lt;h3 id="kimi-code深度推理者与数据挖掘者待评估"&gt;&lt;a class="heading-anchor" href="#kimi-code%e6%b7%b1%e5%ba%a6%e6%8e%a8%e7%90%86%e8%80%85%e4%b8%8e%e6%95%b0%e6%8d%ae%e6%8c%96%e6%8e%98%e8%80%85%e5%be%85%e8%af%84%e4%bc%b0" aria-hidden="true" tabindex="-1"&gt;#&lt;/a&gt; Kimi Code：深度推理者与数据挖掘者，待评估&lt;/h3&gt;
 &lt;p&gt;Kimi Code 走的是一条完全不同的路。它底层是 K2.5 的&amp;quot;长思考&amp;quot;模型 k0，走显式思维链，路子类似 OpenAI o1，再加上&amp;quot;Agentic Swarm&amp;quot;的玩法，理论上可以拉起一堆子 Agent 去网上多跳检索文档，或者死磕那种深度嵌套的算法难题。不过我得打个问号：Claude 和 Gemini 我是每天在用的，它们的能力边界我心里有数，但 Kimi 在&amp;quot;数据挖掘&amp;quot;和&amp;quot;深度推理&amp;quot;上到底比其他两个强多少，说实话我目前主要是看它架构上的宣称，还没做过严格的对比评估。所以目前它在这块只能说占了一个理论上的生态位。&lt;/p&gt;
 &lt;hr&gt;
-&lt;h2 id="我理想中的-agent-mesh-长什么样" &gt;
-&lt;div&gt;
-&lt;a href="#%e6%88%91%e7%90%86%e6%83%b3%e4%b8%ad%e7%9a%84-agent-mesh-%e9%95%bf%e4%bb%80%e4%b9%88%e6%a0%b7"&gt;
-#
-&lt;/a&gt;
-我理想中的 Agent Mesh 长什么样
-&lt;/div&gt;
-&lt;/h2&gt;
-&lt;p&gt;&lt;img src="https://www.junyi.dev/posts/agent-mesh/diagram.svg" alt="Agent Mesh 工作流示意图"&gt;&lt;/p&gt;
+&lt;h2 id="我理想中的-agent-mesh-长什么样"&gt;&lt;a class="heading-anchor" href="#%e6%88%91%e7%90%86%e6%83%b3%e4%b8%ad%e7%9a%84-agent-mesh-%e9%95%bf%e4%bb%80%e4%b9%88%e6%a0%b7" aria-hidden="true" tabindex="-1"&gt;#&lt;/a&gt; 我理想中的 Agent Mesh 长什么样&lt;/h2&gt;
+&lt;p&gt;&lt;img src="https://www.junyi.dev/posts/agent-mesh/diagram.svg" alt="Agent Mesh 工作流示意图" loading="lazy" decoding="async"&gt;&lt;/p&gt;
 &lt;p&gt;大部分时候 Claude Code 是干活的主力，代码基本都是它在写。但它遇到吃不下的大上下文时，比如我要重构一个模块但不知道会影响那 50 万行老代码的哪些地方，就丢给 Gemini，让它把整个仓库读一遍，告诉我影响范围。&lt;/p&gt;
 &lt;p&gt;反过来，Claude 执行完一份重构计划，我也会让 Gemini 拿着去跟实际项目文件交叉比对，看看有没有幻觉或坏掉的依赖。如果 Gemini 在审计过程中碰到特别硬的算法问题，还可以转手给 Kimi Code 去长考。&lt;/p&gt;
 &lt;p&gt;Kimi 想完之后也不直接改文件，而是把结论交回给 Claude Code，让 Claude 去落地执行。整个流程就是这样一个环：各自干各自最擅长的，结果互相流转。&lt;/p&gt;
 &lt;hr&gt;
-&lt;h2 id="隐形因素agent-架构-vs-基座模型" &gt;
-&lt;div&gt;
-&lt;a href="#%e9%9a%90%e5%bd%a2%e5%9b%a0%e7%b4%a0agent-%e6%9e%b6%e6%9e%84-vs-%e5%9f%ba%e5%ba%a7%e6%a8%a1%e5%9e%8b"&gt;
-#
-&lt;/a&gt;
-隐形因素：Agent 架构 vs 基座模型
-&lt;/div&gt;
-&lt;/h2&gt;
+&lt;h2 id="隐形因素agent-架构-vs-基座模型"&gt;&lt;a class="heading-anchor" href="#%e9%9a%90%e5%bd%a2%e5%9b%a0%e7%b4%a0agent-%e6%9e%b6%e6%9e%84-vs-%e5%9f%ba%e5%ba%a7%e6%a8%a1%e5%9e%8b" aria-hidden="true" tabindex="-1"&gt;#&lt;/a&gt; 隐形因素：Agent 架构 vs 基座模型&lt;/h2&gt;
 &lt;p&gt;组合这些 Agent 时，我会同时看&lt;strong&gt;基座模型和工具的执行流程&lt;/strong&gt;。&lt;/p&gt;
 &lt;p&gt;例如，Anthropic 的 Claude 3.5 Sonnet 可以在多个环境中使用：&lt;/p&gt;
 &lt;ol&gt;
@@ -70,23 +28,9 @@ Kimi Code：深度推理者与数据挖掘者，待评估
 &lt;/ol&gt;
 &lt;p&gt;在我用过的工程工作流里，即使使用相同模型，不同工具的执行体验也有差别。Claude Code 的文件操作、命令执行和错误恢复配合起来更顺手。&lt;/p&gt;
 &lt;hr&gt;
-&lt;h2 id="社区里的类似探索" &gt;
-&lt;div&gt;
-&lt;a href="#%e7%a4%be%e5%8c%ba%e9%87%8c%e7%9a%84%e7%b1%bb%e4%bc%bc%e6%8e%a2%e7%b4%a2"&gt;
-#
-&lt;/a&gt;
-社区里的类似探索
-&lt;/div&gt;
-&lt;/h2&gt;
+&lt;h2 id="社区里的类似探索"&gt;&lt;a class="heading-anchor" href="#%e7%a4%be%e5%8c%ba%e9%87%8c%e7%9a%84%e7%b1%bb%e4%bc%bc%e6%8e%a2%e7%b4%a2" aria-hidden="true" tabindex="-1"&gt;#&lt;/a&gt; 社区里的类似探索&lt;/h2&gt;
 &lt;p&gt;写完这篇之后，我发现社区里已经有人在做类似的事情。&lt;strong&gt;&lt;a href="https://github.com/humania-org/humanize" target="_blank" rel="noopener noreferrer"&gt;Humanize&lt;/a&gt;&lt;/strong&gt; 是一个 Claude Code 插件，它实现了一个叫 &lt;strong&gt;RLCR&lt;/strong&gt; 的工作流，全称 Ralph-Loop with Codex Review：Claude 负责写代码，Codex 独立审查，发现问题就打回去重做，循环往复直到通过为止。核心思路和 Agent Mesh 一样，让架构上不同的 AI 各司其职，通过 work-feedback loop 不断迭代，而不是指望一个模型一次搞定所有事。&lt;/p&gt;
 &lt;hr&gt;
-&lt;h2 id="写在最后" &gt;
-&lt;div&gt;
-&lt;a href="#%e5%86%99%e5%9c%a8%e6%9c%80%e5%90%8e"&gt;
-#
-&lt;/a&gt;
-写在最后
-&lt;/div&gt;
-&lt;/h2&gt;
+&lt;h2 id="写在最后"&gt;&lt;a class="heading-anchor" href="#%e5%86%99%e5%9c%a8%e6%9c%80%e5%90%8e" aria-hidden="true" tabindex="-1"&gt;#&lt;/a&gt; 写在最后&lt;/h2&gt;
 &lt;p&gt;除了给同一个模型分配不同角色，我也会考虑模型本身和 Agent 工作方式的差异。&lt;strong&gt;&lt;a href="https://github.com/Xtra-Computing/LLM-DNA" target="_blank" rel="noopener noreferrer"&gt;LLM-DNA&lt;/a&gt;&lt;/strong&gt; 是一个分析语言模型之间进化关系和功能差异的研究框架，已在 &lt;a href="https://openreview.net/forum?id=UIxHaAqFqQ" target="_blank" rel="noopener noreferrer"&gt;ICLR'26&lt;/a&gt; 以 Oral 形式发表，可以用来观察模型之间的差异。&lt;/p&gt;
 &lt;p&gt;在我的项目里，&lt;strong&gt;Claude Code 和 Gemini CLI 配合起来最顺手&lt;/strong&gt;：Claude 负责写代码和执行，Gemini 负责结合整个仓库检查改动。&lt;/p&gt;</content:encoded><category>AI Systems</category><category>LLM Inference</category><category>Tech</category><guid isPermaLink="true">https://www.junyi.dev/posts/agent-mesh/</guid></item></channel></rss>

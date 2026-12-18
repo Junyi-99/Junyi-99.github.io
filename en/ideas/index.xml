@@ -1,10 +1,10 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:media="http://search.yahoo.com/mrss/" xmlns:content="http://purl.org/rss/1.0/modules/content/"><channel><title>Junyi's Lab</title><link>https://www.junyi.dev/</link><description>Recent blog posts on Junyi's Lab</description><generator>Hugo (https://gohugo.io)</generator><language>en</language><managingEditor>junyi.h@comp.nus.edu.sg (Junyi Hou)</managingEditor><webMaster>junyi.h@comp.nus.edu.sg (Junyi Hou)</webMaster><lastBuildDate>Tue, 09 Jun 2026 00:00:00 Z</lastBuildDate><atom:link href="https://www.junyi.dev/en/ideas/index.xml" rel="self" type="application/rss+xml"/><item><title>Betting on methods that scale</title><link>https://www.junyi.dev/en/ideas/bitter-lesson/</link><pubDate>Tue, 09 Jun 2026 00:00:00 Z</pubDate><author>junyi.h@comp.nus.edu.sg (Junyi Hou)</author><description>
-confused I read The Bitter Lesson and I buy it: in the long run, general methods that use more compute beat clever hand-built ones. But in my own work, I can&amp;amp;rsquo;t say what it actually means to bet on learning, search, and compute that scale. rough view Something like: write fewer hard rules, throw more data and compute at it. But that&amp;amp;rsquo;s too vague to help me pick anything. asked AI What does the bitter lesson mean in practice, and how do I tell if a method follows it?
-&amp;amp;rsaquo; show full response In one line: hardcode less of your own judgment, and build something that gets better on its own when you give it more data, more compute, longer training, and a bigger search budget.
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:media="http://search.yahoo.com/mrss/" xmlns:content="http://purl.org/rss/1.0/modules/content/"><channel><title>Junyi’s Lab</title><link>https://www.junyi.dev/en/ideas/</link><description>Recent posts on Ideas - Junyi’s Lab</description><generator>Hugo (https://gohugo.io)</generator><language>en</language><managingEditor>junyi.h@comp.nus.edu.sg (Junyi Hou)</managingEditor><webMaster>junyi.h@comp.nus.edu.sg (Junyi Hou)</webMaster><lastBuildDate>Tue, 09 Jun 2026 00:00:00 Z</lastBuildDate><atom:link href="https://www.junyi.dev/en/ideas/index.xml" rel="self" type="application/rss+xml"/><item><title>Betting on methods that scale</title><link>https://www.junyi.dev/en/ideas/bitter-lesson/</link><pubDate>Tue, 09 Jun 2026 00:00:00 Z</pubDate><author>junyi.h@comp.nus.edu.sg (Junyi Hou)</author><description>
+confused I read The Bitter Lesson and I buy it: in the long run, general methods that use more compute beat clever hand-built ones. But in my own work, I can’t say what it actually means to bet on learning, search, and compute that scale. rough view Something like: write fewer hard rules, throw more data and compute at it. But that’s too vague to help me pick anything. asked AI What does the bitter lesson mean in practice, and how do I tell if a method follows it?
+show full response In one line: hardcode less of your own judgment, and build something that gets better on its own when you give it more data, more compute, longer training, and a bigger search budget.
 Three layers. Learning: let the model work out its own features and strategies from data, instead of you hand-coding them. Search: spit out options, score them, keep the good ones, repeat. You set the goal and how to grade it, not every step. Compute: the method has to batch, run across many chips, stay cheap to talk between them, and read memory in order, so it gets faster for free as the hardware grows.
 Put what you know into the goal, the data, the environment, and the metrics, not into a pile of fragile if-else. Tell the model what a good answer looks like and give it lots of data and a verifier, instead of writing rules to fake being smart.
-The test is simple. 10x the data, does it get better? 10x the model? 10x the training time? If the answer is mostly &amp;amp;ldquo;no, not unless I keep tuning by hand,&amp;amp;rdquo; it doesn&amp;amp;rsquo;t scale well enough.
-&amp;amp;rarr; three layers &amp;amp;#43; one test</description><content:encoded>&lt;div class="idea-step idea-step--confused"&gt;
+The test is simple. 10x the data, does it get better? 10x the model? 10x the training time? If the answer is mostly “no, not unless I keep tuning by hand,” it doesn’t scale well enough.
+→ three layers + one test</description><content:encoded>&lt;div class="idea-step idea-step--confused"&gt;
 &lt;div class="idea-step__marker" aria-hidden="true"&gt;&lt;/div&gt;
 &lt;div class="idea-step__body"&gt;
 &lt;div class="idea-step__name"&gt;confused&lt;/div&gt;
@@ -29,7 +29,7 @@ Something like: write fewer hard rules, throw more data and compute at it. But t
 &lt;div class="idea-step__prose"&gt;
 &lt;p&gt;What does the bitter lesson mean in practice, and how do I tell if a method follows it?&lt;/p&gt;
 &lt;details class="idea-ai-full"&gt;
-&lt;summary&gt;&amp;rsaquo; show full response&lt;/summary&gt;
+&lt;summary&gt;show full response&lt;/summary&gt;
 &lt;div class="idea-ai-full__body"&gt;
 &lt;p&gt;In one line: hardcode less of your own judgment, and build something that gets better on its own when you give it more data, more compute, longer training, and a bigger search budget.&lt;/p&gt;
 &lt;p&gt;Three layers. Learning: let the model work out its own features and strategies from data, instead of you hand-coding them. Search: spit out options, score them, keep the good ones, repeat. You set the goal and how to grade it, not every step. Compute: the method has to batch, run across many chips, stay cheap to talk between them, and read memory in order, so it gets faster for free as the hardware grows.&lt;/p&gt;
@@ -60,7 +60,7 @@ Once again I asked AI before I had a view of my own. Same problem as my earlier 
 &lt;/div&gt;
 &lt;/div&gt;</content:encoded><category>AI</category><category>research method</category><category>compute</category><category>metacognition</category><guid isPermaLink="true">https://www.junyi.dev/en/ideas/bitter-lesson/</guid></item><item><title>Outsourcing thinking to AI</title><link>https://www.junyi.dev/en/ideas/outsourcing-thinking/</link><pubDate>Thu, 14 May 2026 00:00:00 Z</pubDate><author>junyi.h@comp.nus.edu.sg (Junyi Hou)</author><description>
 confused I felt unease about asking AI before forming my own view. rough view Maybe AI is making me lazy. asked AI Why do I outsource thinking?
-&amp;amp;rsaquo; show full response AI framed the issue as a cognitive prosthetic: asking AI too early can reduce the friction of thinking. It suggested that AI&amp;amp;rsquo;s value depends on whether you have a position to test against it. &amp;amp;rarr; cognitive prosthetic framing disagreed Too clean. Sometimes asking AI also helps me think better. revised The problem is not using AI. The problem is using AI before I have written down my own first-pass thought.</description><content:encoded>&lt;div class="idea-step idea-step--confused"&gt;
+show full response AI framed the issue as a cognitive prosthetic: asking AI too early can reduce the friction of thinking. It suggested that AI’s value depends on whether you have a position to test against it. → cognitive prosthetic framing disagreed Too clean. Sometimes asking AI also helps me think better. revised The problem is not using AI. The problem is using AI before I have written down my own first-pass thought.</description><content:encoded>&lt;div class="idea-step idea-step--confused"&gt;
 &lt;div class="idea-step__marker" aria-hidden="true"&gt;&lt;/div&gt;
 &lt;div class="idea-step__body"&gt;
 &lt;div class="idea-step__name"&gt;confused&lt;/div&gt;
@@ -85,7 +85,7 @@ Maybe AI is making me lazy.
 &lt;div class="idea-step__prose"&gt;
 &lt;p&gt;Why do I outsource thinking?&lt;/p&gt;
 &lt;details class="idea-ai-full"&gt;
-&lt;summary&gt;&amp;rsaquo; show full response&lt;/summary&gt;
+&lt;summary&gt;show full response&lt;/summary&gt;
 &lt;div class="idea-ai-full__body"&gt;
 AI framed the issue as a cognitive prosthetic: asking AI too early can reduce the friction of thinking. It suggested that AI&amp;rsquo;s value depends on whether you have a position to test against it.
 &lt;/div&gt;
@@ -113,7 +113,7 @@ The problem is not using AI. The problem is using AI before I have written down 
 &lt;/div&gt;
 &lt;/div&gt;</content:encoded><category>metacognition</category><category>AI</category><guid isPermaLink="true">https://www.junyi.dev/en/ideas/outsourcing-thinking/</guid></item><item><title>Blogging in the AI era</title><link>https://www.junyi.dev/en/ideas/blog-in-ai-era/</link><pubDate>Sun, 10 May 2026 00:00:00 Z</pubDate><author>junyi.h@comp.nus.edu.sg (Junyi Hou)</author><description>
 confused Xiaohongshu and Zhihu get more traffic in a single day than my blog gets in a year. So what is the point of self-hosting anything anymore. rough view Blogging is outdated. Reach is the only thing that matters now. asked AI Is keeping a personal blog still worth the effort?
-&amp;amp;rsaquo; show full response AI distinguished between writing for distribution and writing for thinking. A platform optimizes for reach. A blog optimizes for memory and intellectual ownership. The two answer different questions about why you write. &amp;amp;rarr; distribution vs memory disagreed Part of me still wants the numbers. Pretending I do not care about reach is a lie. revised I need both. Platforms for reach, blog for memory. The blog stops being a failed broadcast channel the moment I stop measuring it that way.</description><content:encoded>&lt;div class="idea-step idea-step--confused"&gt;
+show full response AI distinguished between writing for distribution and writing for thinking. A platform optimizes for reach. A blog optimizes for memory and intellectual ownership. The two answer different questions about why you write. → distribution vs memory disagreed Part of me still wants the numbers. Pretending I do not care about reach is a lie. revised I need both. Platforms for reach, blog for memory. The blog stops being a failed broadcast channel the moment I stop measuring it that way.</description><content:encoded>&lt;div class="idea-step idea-step--confused"&gt;
 &lt;div class="idea-step__marker" aria-hidden="true"&gt;&lt;/div&gt;
 &lt;div class="idea-step__body"&gt;
 &lt;div class="idea-step__name"&gt;confused&lt;/div&gt;
@@ -138,7 +138,7 @@ Blogging is outdated. Reach is the only thing that matters now.
 &lt;div class="idea-step__prose"&gt;
 &lt;p&gt;Is keeping a personal blog still worth the effort?&lt;/p&gt;
 &lt;details class="idea-ai-full"&gt;
-&lt;summary&gt;&amp;rsaquo; show full response&lt;/summary&gt;
+&lt;summary&gt;show full response&lt;/summary&gt;
 &lt;div class="idea-ai-full__body"&gt;
 AI distinguished between writing for distribution and writing for thinking. A platform optimizes for reach. A blog optimizes for memory and intellectual ownership. The two answer different questions about why you write.
 &lt;/div&gt;
@@ -164,7 +164,7 @@ Part of me still wants the numbers. Pretending I do not care about reach is a li
 I need both. Platforms for reach, blog for memory. The blog stops being a failed broadcast channel the moment I stop measuring it that way.
 &lt;/div&gt;
 &lt;/div&gt;
-&lt;/div&gt;</content:encoded><category>blog</category><category>identity</category><guid isPermaLink="true">https://www.junyi.dev/en/ideas/blog-in-ai-era/</guid></item><item><title>Time slows down when I'm hungry</title><link>https://www.junyi.dev/en/ideas/time-during-diet/</link><pubDate>Wed, 06 May 2026 00:00:00 Z</pubDate><author>junyi.h@comp.nus.edu.sg (Junyi Hou)</author><description>
+&lt;/div&gt;</content:encoded><category>blog</category><category>identity</category><guid isPermaLink="true">https://www.junyi.dev/en/ideas/blog-in-ai-era/</guid></item><item><title>Time slows down when I’m hungry</title><link>https://www.junyi.dev/en/ideas/time-during-diet/</link><pubDate>Wed, 06 May 2026 00:00:00 Z</pubDate><author>junyi.h@comp.nus.edu.sg (Junyi Hou)</author><description>
 confused On low-calorie days I notice every minute. The same desk hours feel three times longer than on a normal day. rough view Maybe hunger is just sharpening attention. Or maybe I am bored and reaching for snacks usually fills that gap.</description><content:encoded>&lt;div class="idea-step idea-step--confused"&gt;
 &lt;div class="idea-step__marker" aria-hidden="true"&gt;&lt;/div&gt;
 &lt;div class="idea-step__body"&gt;

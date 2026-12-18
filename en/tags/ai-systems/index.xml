@@ -1,63 +1,28 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:media="http://search.yahoo.com/mrss/" xmlns:content="http://purl.org/rss/1.0/modules/content/"><channel><title>Junyi's Lab</title><link>https://www.junyi.dev/</link><description>Recent blog posts on Junyi's Lab</description><generator>Hugo (https://gohugo.io)</generator><language>en</language><managingEditor>junyi.h@comp.nus.edu.sg (Junyi Hou)</managingEditor><webMaster>junyi.h@comp.nus.edu.sg (Junyi Hou)</webMaster><lastBuildDate>Wed, 10 Jun 2026 15:26:00 +0800</lastBuildDate><atom:link href="https://www.junyi.dev/en/tags/ai-systems/index.xml" rel="self" type="application/rss+xml"/><item><title>Claude Code Asks to Re-login in tmux? It's Probably macOS Keychain</title><link>https://www.junyi.dev/en/posts/tmux-keychain/</link><pubDate>Fri, 03 Apr 2026 00:00:00 +0800</pubDate><author>junyi.h@comp.nus.edu.sg (Junyi Hou)</author><description>
-claude works fine in my terminal — Team Account, auth, everything. Open tmux, run claude, and it wants me to log in again. Took a bit of digging to figure out it&amp;amp;rsquo;s a macOS Security Session thing.</description><content:encoded>&lt;p&gt;&lt;code&gt;claude&lt;/code&gt; works fine in my terminal — Team Account, auth, everything. Open tmux, run &lt;code&gt;claude&lt;/code&gt;, and it wants me to log in again. Took a bit of digging to figure out it&amp;rsquo;s a macOS Security Session thing.&lt;/p&gt;
-&lt;h2 id="what-happens" &gt;
-&lt;div&gt;
-&lt;a href="#what-happens"&gt;
-#
-&lt;/a&gt;
-What happens
-&lt;/div&gt;
-&lt;/h2&gt;
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:media="http://search.yahoo.com/mrss/" xmlns:content="http://purl.org/rss/1.0/modules/content/"><channel><title>Junyi’s Lab</title><link>https://www.junyi.dev/en/tags/ai-systems/</link><description>Recent posts on AI Systems - Junyi’s Lab</description><generator>Hugo (https://gohugo.io)</generator><language>en</language><managingEditor>junyi.h@comp.nus.edu.sg (Junyi Hou)</managingEditor><webMaster>junyi.h@comp.nus.edu.sg (Junyi Hou)</webMaster><lastBuildDate>Wed, 10 Jun 2026 15:26:00 +0800</lastBuildDate><atom:link href="https://www.junyi.dev/en/tags/ai-systems/index.xml" rel="self" type="application/rss+xml"/><item><title>Claude Code Asks to Re-login in tmux? It’s Probably macOS Keychain</title><link>https://www.junyi.dev/en/posts/tmux-keychain/</link><pubDate>Fri, 03 Apr 2026 00:00:00 +0800</pubDate><author>junyi.h@comp.nus.edu.sg (Junyi Hou)</author><description>
+claude works fine in my terminal — Team Account, auth, everything. Open tmux, run claude, and it wants me to log in again. Took a bit of digging to figure out it’s a macOS Security Session thing.</description><content:encoded>&lt;p&gt;&lt;code&gt;claude&lt;/code&gt; works fine in my terminal — Team Account, auth, everything. Open tmux, run &lt;code&gt;claude&lt;/code&gt;, and it wants me to log in again. Took a bit of digging to figure out it&amp;rsquo;s a macOS Security Session thing.&lt;/p&gt;
+&lt;h2 id="what-happens"&gt;&lt;a class="heading-anchor" href="#what-happens" aria-hidden="true" tabindex="-1"&gt;#&lt;/a&gt; What happens&lt;/h2&gt;
 &lt;p&gt;&lt;code&gt;claude&lt;/code&gt; in Ghostty: works. &lt;code&gt;claude&lt;/code&gt; in tmux: asks to re-login.&lt;/p&gt;
 &lt;details&gt;
 &lt;summary&gt;How I tracked it down (click to expand)&lt;/summary&gt;
-&lt;h3 id="environment-variables" &gt;
-&lt;div&gt;
-&lt;a href="#environment-variables"&gt;
-##
-&lt;/a&gt;
-Environment variables?
-&lt;/div&gt;
-&lt;/h3&gt;
+&lt;h3 id="environment-variables"&gt;&lt;a class="heading-anchor" href="#environment-variables" aria-hidden="true" tabindex="-1"&gt;#&lt;/a&gt; Environment variables?&lt;/h3&gt;
 &lt;p&gt;First thought: tmux has different env vars.&lt;/p&gt;
-&lt;div class="highlight"&gt;&lt;pre tabindex="0" style="color:#e2e4e5;background-color:#282a36;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;env | grep -iE &lt;span style="color:#5af78e"&gt;&amp;#39;claude|anthropic&amp;#39;&lt;/span&gt;
+&lt;div class="highlight"&gt;&lt;pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;env | grep -iE &lt;span style="color:#a5d6ff"&gt;&amp;#39;claude|anthropic&amp;#39;&lt;/span&gt;
 &lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;p&gt;Nothing on either side. Claude Code doesn&amp;rsquo;t store auth in env vars.&lt;/p&gt;
-&lt;h3 id="config-files" &gt;
-&lt;div&gt;
-&lt;a href="#config-files"&gt;
-##
-&lt;/a&gt;
-Config files?
-&lt;/div&gt;
-&lt;/h3&gt;
-&lt;div class="highlight"&gt;&lt;pre tabindex="0" style="color:#e2e4e5;background-color:#282a36;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;cat ~/.claude/.credentials.json 2&amp;gt;/dev/null &lt;span style="color:#ff6ac1"&gt;||&lt;/span&gt; &lt;span style="color:#ff5c57"&gt;echo&lt;/span&gt; &lt;span style="color:#5af78e"&gt;&amp;#34;no credentials file&amp;#34;&lt;/span&gt;
+&lt;h3 id="config-files"&gt;&lt;a class="heading-anchor" href="#config-files" aria-hidden="true" tabindex="-1"&gt;#&lt;/a&gt; Config files?&lt;/h3&gt;
+&lt;div class="highlight"&gt;&lt;pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;cat ~/.claude/.credentials.json 2&amp;gt;/dev/null &lt;span style="color:#ff7b72;font-weight:bold"&gt;||&lt;/span&gt; echo &lt;span style="color:#a5d6ff"&gt;&amp;#34;no credentials file&amp;#34;&lt;/span&gt;
 &lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;p&gt;Nope. Not on disk either.&lt;/p&gt;
-&lt;h3 id="keychain" &gt;
-&lt;div&gt;
-&lt;a href="#keychain"&gt;
-##
-&lt;/a&gt;
-Keychain
-&lt;/div&gt;
-&lt;/h3&gt;
-&lt;div class="highlight"&gt;&lt;pre tabindex="0" style="color:#e2e4e5;background-color:#282a36;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;security dump-keychain 2&amp;gt;&amp;amp;&lt;span style="color:#ff9f43"&gt;1&lt;/span&gt; | grep -i -A3 &lt;span style="color:#5af78e"&gt;&amp;#39;claude\|anthropic&amp;#39;&lt;/span&gt;
+&lt;h3 id="keychain"&gt;&lt;a class="heading-anchor" href="#keychain" aria-hidden="true" tabindex="-1"&gt;#&lt;/a&gt; Keychain&lt;/h3&gt;
+&lt;div class="highlight"&gt;&lt;pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;security dump-keychain 2&amp;gt;&amp;amp;&lt;span style="color:#a5d6ff"&gt;1&lt;/span&gt; | grep -i -A3 &lt;span style="color:#a5d6ff"&gt;&amp;#39;claude\|anthropic&amp;#39;&lt;/span&gt;
 &lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;p&gt;Found it — stored in macOS Keychain as &lt;code&gt;Claude Code-credentials&lt;/code&gt;:&lt;/p&gt;
 &lt;pre tabindex="0"&gt;&lt;code&gt;0x00000007 &amp;lt;blob&amp;gt;=&amp;#34;Claude Code-credentials&amp;#34;
 &amp;#34;acct&amp;#34;&amp;lt;blob&amp;gt;=&amp;#34;junyi&amp;#34;
 &amp;#34;svce&amp;#34;&amp;lt;blob&amp;gt;=&amp;#34;Claude Code-credentials&amp;#34;
 keychain: &amp;#34;/Users/junyi/Library/Keychains/login.keychain-db&amp;#34;
 &lt;/code&gt;&lt;/pre&gt;&lt;p&gt;Then:&lt;/p&gt;
-&lt;div class="highlight"&gt;&lt;pre tabindex="0" style="color:#e2e4e5;background-color:#282a36;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;security find-generic-password -s &lt;span style="color:#5af78e"&gt;&amp;#34;Claude Code-credentials&amp;#34;&lt;/span&gt; -a &lt;span style="color:#5af78e"&gt;&amp;#34;junyi&amp;#34;&lt;/span&gt; -w
+&lt;div class="highlight"&gt;&lt;pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;security find-generic-password -s &lt;span style="color:#a5d6ff"&gt;&amp;#34;Claude Code-credentials&amp;#34;&lt;/span&gt; -a &lt;span style="color:#a5d6ff"&gt;&amp;#34;junyi&amp;#34;&lt;/span&gt; -w
 &lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;p&gt;Works in the terminal, errors in tmux. There it is.&lt;/p&gt;
 &lt;/details&gt;
-&lt;h2 id="why-this-happens" &gt;
-&lt;div&gt;
-&lt;a href="#why-this-happens"&gt;
-#
-&lt;/a&gt;
-Why this happens
-&lt;/div&gt;
-&lt;/h2&gt;
+&lt;h2 id="why-this-happens"&gt;&lt;a class="heading-anchor" href="#why-this-happens" aria-hidden="true" tabindex="-1"&gt;#&lt;/a&gt; Why this happens&lt;/h2&gt;
 &lt;p&gt;macOS Keychain access is tied to a &lt;strong&gt;Security Session&lt;/strong&gt; (Bootstrap Namespace). When you open a terminal window, the process gets attached to your &lt;strong&gt;Aqua session&lt;/strong&gt;, which holds the Keychain unlock state.&lt;/p&gt;
 &lt;p&gt;&lt;code&gt;tmux server&lt;/code&gt; is a long-running daemon — it starts on your first &lt;code&gt;tmux new&lt;/code&gt; and stays alive. When you &lt;code&gt;tmux attach&lt;/code&gt; later, shells forked inside tmux server inherit &lt;strong&gt;the server&amp;rsquo;s original session&lt;/strong&gt;, not your current Aqua session.&lt;/p&gt;
 &lt;pre tabindex="0"&gt;&lt;code&gt;Normal terminal:
@@ -67,32 +32,18 @@ Ghostty → attach → tmux server (old process)
 → fork shell → inherits old session
 → ❌ Keychain blocked
 &lt;/code&gt;&lt;/pre&gt;&lt;p&gt;Same reason &lt;code&gt;pbcopy&lt;/code&gt;/&lt;code&gt;pbpaste&lt;/code&gt; break inside tmux.&lt;/p&gt;
-&lt;h2 id="fix" &gt;
-&lt;div&gt;
-&lt;a href="#fix"&gt;
-#
-&lt;/a&gt;
-Fix
-&lt;/div&gt;
-&lt;/h2&gt;
+&lt;h2 id="fix"&gt;&lt;a class="heading-anchor" href="#fix" aria-hidden="true" tabindex="-1"&gt;#&lt;/a&gt; Fix&lt;/h2&gt;
 &lt;p&gt;Install &lt;code&gt;reattach-to-user-namespace&lt;/code&gt; to reconnect tmux processes to your Aqua session:&lt;/p&gt;
-&lt;div class="highlight"&gt;&lt;pre tabindex="0" style="color:#e2e4e5;background-color:#282a36;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;brew install reattach-to-user-namespace
+&lt;div class="highlight"&gt;&lt;pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;brew install reattach-to-user-namespace
 &lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;p&gt;Add to &lt;code&gt;~/.tmux.conf&lt;/code&gt;:&lt;/p&gt;
-&lt;div class="highlight"&gt;&lt;pre tabindex="0" style="color:#e2e4e5;background-color:#282a36;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;set-option -g default-command &lt;span style="color:#5af78e"&gt;&amp;#34;reattach-to-user-namespace -l &lt;/span&gt;&lt;span style="color:#5af78e"&gt;${&lt;/span&gt;&lt;span style="color:#ff5c57"&gt;SHELL&lt;/span&gt;&lt;span style="color:#5af78e"&gt;}&lt;/span&gt;&lt;span style="color:#5af78e"&gt;&amp;#34;&lt;/span&gt;
+&lt;div class="highlight"&gt;&lt;pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;set-option -g default-command &lt;span style="color:#a5d6ff"&gt;&amp;#34;reattach-to-user-namespace -l &lt;/span&gt;&lt;span style="color:#a5d6ff"&gt;${&lt;/span&gt;&lt;span style="color:#79c0ff"&gt;SHELL&lt;/span&gt;&lt;span style="color:#a5d6ff"&gt;}&lt;/span&gt;&lt;span style="color:#a5d6ff"&gt;&amp;#34;&lt;/span&gt;
 &lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;p&gt;Then &lt;strong&gt;kill the entire tmux server&lt;/strong&gt; (kill-session won&amp;rsquo;t help — new windows still fork from the old server):&lt;/p&gt;
-&lt;div class="highlight"&gt;&lt;pre tabindex="0" style="color:#e2e4e5;background-color:#282a36;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;tmux kill-server
+&lt;div class="highlight"&gt;&lt;pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;tmux kill-server
 &lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;tmux new -s main
 &lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;p&gt;Verify:&lt;/p&gt;
-&lt;div class="highlight"&gt;&lt;pre tabindex="0" style="color:#e2e4e5;background-color:#282a36;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;security find-generic-password -s &lt;span style="color:#5af78e"&gt;&amp;#34;Claude Code-credentials&amp;#34;&lt;/span&gt; -a &lt;span style="color:#5af78e"&gt;&amp;#34;&lt;/span&gt;&lt;span style="color:#ff5c57"&gt;$USER&lt;/span&gt;&lt;span style="color:#5af78e"&gt;&amp;#34;&lt;/span&gt; -w 2&amp;gt;&amp;amp;&lt;span style="color:#ff9f43"&gt;1&lt;/span&gt; | head -c &lt;span style="color:#ff9f43"&gt;50&lt;/span&gt;
+&lt;div class="highlight"&gt;&lt;pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;security find-generic-password -s &lt;span style="color:#a5d6ff"&gt;&amp;#34;Claude Code-credentials&amp;#34;&lt;/span&gt; -a &lt;span style="color:#a5d6ff"&gt;&amp;#34;&lt;/span&gt;&lt;span style="color:#79c0ff"&gt;$USER&lt;/span&gt;&lt;span style="color:#a5d6ff"&gt;&amp;#34;&lt;/span&gt; -w 2&amp;gt;&amp;amp;&lt;span style="color:#a5d6ff"&gt;1&lt;/span&gt; | head -c &lt;span style="color:#a5d6ff"&gt;50&lt;/span&gt;
 &lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;p&gt;If it prints the token, you&amp;rsquo;re good.&lt;/p&gt;
-&lt;h2 id="while-youre-at-it" &gt;
-&lt;div&gt;
-&lt;a href="#while-youre-at-it"&gt;
-#
-&lt;/a&gt;
-While you&amp;rsquo;re at it
-&lt;/div&gt;
-&lt;/h2&gt;
+&lt;h2 id="while-youre-at-it"&gt;&lt;a class="heading-anchor" href="#while-youre-at-it" aria-hidden="true" tabindex="-1"&gt;#&lt;/a&gt; While you&amp;rsquo;re at it&lt;/h2&gt;
 &lt;p&gt;These tmux issues are probably the same root cause:&lt;/p&gt;
 &lt;ul&gt;
 &lt;li&gt;&lt;code&gt;pbcopy&lt;/code&gt;/&lt;code&gt;pbpaste&lt;/code&gt; broken&lt;/li&gt;
@@ -105,63 +56,21 @@ AI coding assistants are everywhere now, from chat windows to CLI Agents. After 
 I mainly use Claude Code, Google Gemini CLI, and Moonshot Kimi Code day-to-day. At first I treated them as standalone tools, but soon realized that was a waste — each has distinct strengths, and if you let them collaborate and delegate tasks based on those strengths, the results are much better. I call this approach Agent Mesh.</description><content:encoded>&lt;p&gt;AI coding assistants are everywhere now, from chat windows to CLI Agents. After using a bunch of them, my biggest takeaway is: &lt;strong&gt;no single Agent is the best at everything.&lt;/strong&gt;&lt;/p&gt;
 &lt;p&gt;I mainly use &lt;strong&gt;Claude Code&lt;/strong&gt;, &lt;strong&gt;Google Gemini CLI&lt;/strong&gt;, and &lt;strong&gt;Moonshot Kimi Code&lt;/strong&gt; day-to-day. At first I treated them as standalone tools, but soon realized that was a waste — each has distinct strengths, and if you let them collaborate and delegate tasks based on those strengths, the results are much better. I call this approach &lt;strong&gt;Agent Mesh&lt;/strong&gt;.&lt;/p&gt;
 &lt;hr&gt;
-&lt;h2 id="core-roles-my-observations-and-real-experience" &gt;
-&lt;div&gt;
-&lt;a href="#core-roles-my-observations-and-real-experience"&gt;
-#
-&lt;/a&gt;
-Core Roles: My Observations and Real Experience
-&lt;/div&gt;
-&lt;/h2&gt;
-&lt;h3 id="claude-code-planning-and-execution" &gt;
-&lt;div&gt;
-&lt;a href="#claude-code-planning-and-execution"&gt;
-##
-&lt;/a&gt;
-Claude Code: Planning and Execution
-&lt;/div&gt;
-&lt;/h3&gt;
+&lt;h2 id="core-roles-my-observations-and-real-experience"&gt;&lt;a class="heading-anchor" href="#core-roles-my-observations-and-real-experience" aria-hidden="true" tabindex="-1"&gt;#&lt;/a&gt; Core Roles: My Observations and Real Experience&lt;/h2&gt;
+&lt;h3 id="claude-code-planning-and-execution"&gt;&lt;a class="heading-anchor" href="#claude-code-planning-and-execution" aria-hidden="true" tabindex="-1"&gt;#&lt;/a&gt; Claude Code: Planning and Execution&lt;/h3&gt;
 &lt;p&gt;I mainly use Claude Code to create projects and refactor code. It can traverse files, run bash, fix compile errors, and continue with the next step. I&amp;rsquo;ve installed it on all my servers. Its weakness is hallucinations, especially when generating long documents or referencing large systems it hasn&amp;rsquo;t fully understood.&lt;/p&gt;
-&lt;h3 id="gemini-cli-large-context-consumer-and-hallucination-checker" &gt;
-&lt;div&gt;
-&lt;a href="#gemini-cli-large-context-consumer-and-hallucination-checker"&gt;
-##
-&lt;/a&gt;
-Gemini CLI: Large-Context Consumer and &amp;ldquo;Hallucination Checker&amp;rdquo;
-&lt;/div&gt;
-&lt;/h3&gt;
+&lt;h3 id="gemini-cli-large-context-consumer-and-hallucination-checker"&gt;&lt;a class="heading-anchor" href="#gemini-cli-large-context-consumer-and-hallucination-checker" aria-hidden="true" tabindex="-1"&gt;#&lt;/a&gt; Gemini CLI: Large-Context Consumer and &amp;ldquo;Hallucination Checker&amp;rdquo;&lt;/h3&gt;
 &lt;p&gt;Gemini&amp;rsquo;s biggest advantage is that 2-million-token context window. In practice, it really can swallow an entire repository or very long error logs (I&amp;rsquo;ve tested with logs of several hundred KB). Because it can hold the entire macro context in its head, it&amp;rsquo;s a natural auditor. When Claude Code produces a brilliant but potentially hallucinated code plan, you can call on Gemini for large-scale cross-file verification.&lt;/p&gt;
-&lt;h3 id="kimi-code-deep-reasoner-and-data-miner--pending-evaluation" &gt;
-&lt;div&gt;
-&lt;a href="#kimi-code-deep-reasoner-and-data-miner--pending-evaluation"&gt;
-##
-&lt;/a&gt;
-Kimi Code: Deep Reasoner and Data Miner (❓ Pending Evaluation)
-&lt;/div&gt;
-&lt;/h3&gt;
+&lt;h3 id="kimi-code-deep-reasoner-and-data-miner--pending-evaluation"&gt;&lt;a class="heading-anchor" href="#kimi-code-deep-reasoner-and-data-miner--pending-evaluation" aria-hidden="true" tabindex="-1"&gt;#&lt;/a&gt; Kimi Code: Deep Reasoner and Data Miner (❓ Pending Evaluation)&lt;/h3&gt;
 &lt;p&gt;Kimi Code takes a completely different path. Under the hood it runs K2.5&amp;rsquo;s &amp;ldquo;long thinking&amp;rdquo; model (k0), using explicit chain-of-thought (similar to OpenAI o1&amp;rsquo;s approach), plus an &amp;ldquo;Agentic Swarm&amp;rdquo; pattern that can theoretically spin up a swarm of sub-Agents for multi-hop document retrieval or grinding through deeply nested algorithmic problems. I do have a question mark here though: I use Claude and Gemini every day, so I have a solid feel for their capability boundaries, but how much better Kimi actually is at &amp;ldquo;data mining&amp;rdquo; and &amp;ldquo;deep reasoning&amp;rdquo; compared to the other two — honestly, I&amp;rsquo;m mostly going by its architectural claims and haven&amp;rsquo;t done rigorous head-to-head evaluations yet. So for now, its niche here is only a theoretical one.&lt;/p&gt;
 &lt;hr&gt;
-&lt;h2 id="what-my-ideal-agent-mesh-looks-like" &gt;
-&lt;div&gt;
-&lt;a href="#what-my-ideal-agent-mesh-looks-like"&gt;
-#
-&lt;/a&gt;
-What My Ideal Agent Mesh Looks Like
-&lt;/div&gt;
-&lt;/h2&gt;
-&lt;p&gt;&lt;img src="https://www.junyi.dev/posts/agent-mesh/diagram.svg" alt="Agent Mesh Workflow Diagram"&gt;&lt;/p&gt;
+&lt;h2 id="what-my-ideal-agent-mesh-looks-like"&gt;&lt;a class="heading-anchor" href="#what-my-ideal-agent-mesh-looks-like" aria-hidden="true" tabindex="-1"&gt;#&lt;/a&gt; What My Ideal Agent Mesh Looks Like&lt;/h2&gt;
+&lt;p&gt;&lt;img src="https://www.junyi.dev/posts/agent-mesh/diagram.svg" alt="Agent Mesh Workflow Diagram" loading="lazy" decoding="async"&gt;&lt;/p&gt;
 &lt;p&gt;Most of the time, Claude Code is the workhorse — it writes the vast majority of the code. But when it hits a context ceiling, say I need to refactor a module but don&amp;rsquo;t know which parts of a 500K-line legacy codebase will be affected, I hand it off to Gemini — let it read the entire repo and report back the blast radius.&lt;/p&gt;
 &lt;p&gt;Conversely, after Claude executes a refactoring plan, I&amp;rsquo;ll have Gemini cross-reference it against the actual project files to catch hallucinations or broken dependencies. If Gemini encounters a particularly tough algorithmic problem during auditing, it can pass it to Kimi Code for extended reasoning.&lt;/p&gt;
 &lt;p&gt;After Kimi finishes thinking, it doesn&amp;rsquo;t touch files directly — it passes conclusions back to Claude Code for implementation. The whole flow is a loop: each does what it&amp;rsquo;s best at, and results flow between them.&lt;/p&gt;
 &lt;hr&gt;
-&lt;h2 id="the-hidden-factor-agent-architecture-vs-base-model" &gt;
-&lt;div&gt;
-&lt;a href="#the-hidden-factor-agent-architecture-vs-base-model"&gt;
-#
-&lt;/a&gt;
-The Hidden Factor: Agent Architecture vs. Base Model
-&lt;/div&gt;
-&lt;/h2&gt;
+&lt;h2 id="the-hidden-factor-agent-architecture-vs-base-model"&gt;&lt;a class="heading-anchor" href="#the-hidden-factor-agent-architecture-vs-base-model" aria-hidden="true" tabindex="-1"&gt;#&lt;/a&gt; The Hidden Factor: Agent Architecture vs. Base Model&lt;/h2&gt;
 &lt;p&gt;When combining these Agents, I consider &lt;strong&gt;both the base model and the tool&amp;rsquo;s execution workflow&lt;/strong&gt;.&lt;/p&gt;
 &lt;p&gt;For example, Anthropic&amp;rsquo;s Claude 3.5 Sonnet can be used in multiple environments:&lt;/p&gt;
 &lt;ol&gt;
@@ -172,23 +81,9 @@ The Hidden Factor: Agent Architecture vs. Base Model
 &lt;/ol&gt;
 &lt;p&gt;In the engineering workflows I&amp;rsquo;ve used, tools can feel different even when they use the same model. Claude Code&amp;rsquo;s file operations, command execution, and error recovery work together more smoothly for me.&lt;/p&gt;
 &lt;hr&gt;
-&lt;h2 id="similar-explorations-in-the-community" &gt;
-&lt;div&gt;
-&lt;a href="#similar-explorations-in-the-community"&gt;
-#
-&lt;/a&gt;
-Similar Explorations in the Community
-&lt;/div&gt;
-&lt;/h2&gt;
+&lt;h2 id="similar-explorations-in-the-community"&gt;&lt;a class="heading-anchor" href="#similar-explorations-in-the-community" aria-hidden="true" tabindex="-1"&gt;#&lt;/a&gt; Similar Explorations in the Community&lt;/h2&gt;
 &lt;p&gt;After writing this up, I found that others in the community are working on similar ideas. &lt;strong&gt;&lt;a href="https://github.com/humania-org/humanize" target="_blank" rel="noopener noreferrer"&gt;Humanize&lt;/a&gt;&lt;/strong&gt; is a Claude Code plugin that implements a workflow called &lt;strong&gt;RLCR&lt;/strong&gt; (Ralph-Loop with Codex Review): Claude writes the code, Codex independently reviews it, and if issues are found, it gets kicked back for rework, looping until everything passes. The core idea is the same as Agent Mesh: let architecturally different AIs each do what they&amp;rsquo;re best at, iterating through a work-feedback loop instead of expecting one model to nail everything in a single shot.&lt;/p&gt;
 &lt;hr&gt;
-&lt;h2 id="final-thoughts" &gt;
-&lt;div&gt;
-&lt;a href="#final-thoughts"&gt;
-#
-&lt;/a&gt;
-Final Thoughts
-&lt;/div&gt;
-&lt;/h2&gt;
+&lt;h2 id="final-thoughts"&gt;&lt;a class="heading-anchor" href="#final-thoughts" aria-hidden="true" tabindex="-1"&gt;#&lt;/a&gt; Final Thoughts&lt;/h2&gt;
 &lt;p&gt;Alongside assigning different roles to the same model, I also consider differences between models and Agent workflows. &lt;strong&gt;&lt;a href="https://github.com/Xtra-Computing/LLM-DNA" target="_blank" rel="noopener noreferrer"&gt;LLM-DNA&lt;/a&gt;&lt;/strong&gt; is a research framework for analyzing evolutionary relationships and functional differences between language models, published in &lt;a href="https://openreview.net/forum?id=UIxHaAqFqQ" target="_blank" rel="noopener noreferrer"&gt;ICLR'26&lt;/a&gt;. It can help explore differences between models.&lt;/p&gt;
 &lt;p&gt;In my projects, &lt;strong&gt;Claude Code and Gemini CLI are the combination I find easiest to work with&lt;/strong&gt;: Claude writes and executes code, while Gemini reviews changes in the context of the whole repository.&lt;/p&gt;</content:encoded><category>AI Systems</category><category>LLM Inference</category><category>Tech</category><guid isPermaLink="true">https://www.junyi.dev/en/posts/agent-mesh/</guid></item></channel></rss>

@@ -1,66 +1,45 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:media="http://search.yahoo.com/mrss/" xmlns:content="http://purl.org/rss/1.0/modules/content/"><channel><title>Junyi's Lab</title><link>https://www.junyi.dev/</link><description>Recent blog posts on Junyi's Lab</description><generator>Hugo (https://gohugo.io)</generator><language>en</language><managingEditor>junyi.h@comp.nus.edu.sg (Junyi Hou)</managingEditor><webMaster>junyi.h@comp.nus.edu.sg (Junyi Hou)</webMaster><lastBuildDate>Thu, 15 Oct 2026 00:00:00 +0800</lastBuildDate><atom:link href="https://www.junyi.dev/en/categories/tech/index.xml" rel="self" type="application/rss+xml"/><item><title>deciax: Running a Decision Model on TPU with JAX and Pallas</title><link>https://www.junyi.dev/en/posts/deciax/</link><pubDate>Thu, 15 Oct 2026 00:00:00 +0800</pubDate><author>junyi.h@comp.nus.edu.sg (Junyi Hou)</author><description>
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:media="http://search.yahoo.com/mrss/" xmlns:content="http://purl.org/rss/1.0/modules/content/"><channel><title>Junyi’s Lab</title><link>https://www.junyi.dev/en/categories/tech/</link><description>Recent posts on Tech - Junyi’s Lab</description><generator>Hugo (https://gohugo.io)</generator><language>en</language><managingEditor>junyi.h@comp.nus.edu.sg (Junyi Hou)</managingEditor><webMaster>junyi.h@comp.nus.edu.sg (Junyi Hou)</webMaster><lastBuildDate>Thu, 15 Oct 2026 00:00:00 +0800</lastBuildDate><atom:link href="https://www.junyi.dev/en/categories/tech/index.xml" rel="self" type="application/rss+xml"/><item><title>deciax: Running a Decision Model on TPU with JAX and Pallas</title><link>https://www.junyi.dev/en/posts/deciax/</link><pubDate>Thu, 15 Oct 2026 00:00:00 +0800</pubDate><author>junyi.h@comp.nus.edu.sg (Junyi Hou)</author><media:content url="https://www.junyi.dev/posts/deciax/figures/latency-50q.png" medium="image"/><media:title>Cover Image</media:title><description>
 Laya is a Decision Model that handles choice, score, and yes/no questions in a single forward pass. I ported its inference path to JAX and built deciax to run these models on TPU, then optimized the computation with Pallas.
 In this benchmark1, a single TPU v6e chip reached a single-question p50 of 2.18 ms for the English model and 1.55 ms for the multilingual model. The fastest measured results on A100 SXM4, H100 PCIe, and H200 NVL were 6.4 / 4.0 ms, 4.8 / 3.2 ms, and 5.8 / 4.1 ms, respectively (English / multilingual).
 At 50 questions per call, v6e Pallas reached 33.69 / 17.83 ms, roughly 2.3× faster than plain JAX. The fastest measured A100, H100, and H200 results were 68.8 / 36.2 ms, 44.0 / 23.2 ms, and 39.8 / 21.2 ms, respectively.</description><content:encoded>&lt;p&gt;&lt;a href="https://github.com/NandhaKishorM/laya" target="_blank" rel="noopener noreferrer"&gt;Laya&lt;/a&gt; is a Decision Model that handles choice, score, and yes/no questions in a single forward pass. I ported its inference path to JAX and built &lt;strong&gt;&lt;a href="https://pypi.org/project/deciax/" target="_blank" rel="noopener noreferrer"&gt;deciax&lt;/a&gt;&lt;/strong&gt; to run these models on TPU, then optimized the computation with Pallas.&lt;/p&gt;
 &lt;p&gt;In this benchmark&lt;sup id="fnref:1"&gt;&lt;a href="#fn:1" class="footnote-ref" role="doc-noteref"&gt;1&lt;/a&gt;&lt;/sup&gt;, a single TPU v6e chip reached a single-question p50 of &lt;strong&gt;2.18 ms&lt;/strong&gt; for the English model and &lt;strong&gt;1.55 ms&lt;/strong&gt; for the multilingual model. The fastest measured results on A100 SXM4, H100 PCIe, and H200 NVL were &lt;strong&gt;6.4 / 4.0 ms, 4.8 / 3.2 ms, and 5.8 / 4.1 ms&lt;/strong&gt;, respectively (English / multilingual).&lt;/p&gt;
 &lt;p&gt;At 50 questions per call, v6e Pallas reached &lt;strong&gt;33.69 / 17.83 ms&lt;/strong&gt;, roughly &lt;strong&gt;2.3× faster&lt;/strong&gt; than plain JAX. The fastest measured A100, H100, and H200 results were &lt;strong&gt;68.8 / 36.2 ms, 44.0 / 23.2 ms, and 39.8 / 21.2 ms&lt;/strong&gt;, respectively.&lt;/p&gt;
-&lt;h2 id="starting-from-an-example" &gt;
-&lt;div&gt;
-&lt;a href="#starting-from-an-example"&gt;
-#
-&lt;/a&gt;
-Starting from an example
-&lt;/div&gt;
-&lt;/h2&gt;
+&lt;h2 id="starting-from-an-example"&gt;&lt;a class="heading-anchor" href="#starting-from-an-example" aria-hidden="true" tabindex="-1"&gt;#&lt;/a&gt; Starting from an example&lt;/h2&gt;
 &lt;p&gt;deciax takes an input and a set of questions, then returns structured results. Here is a duplicate-charge ticket:&lt;/p&gt;
-&lt;div class="highlight"&gt;&lt;pre tabindex="0" style="color:#e2e4e5;background-color:#282a36;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"&gt;&lt;code class="language-python" data-lang="python"&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;&lt;span style="color:#ff6ac1"&gt;import&lt;/span&gt; deciax
+&lt;div class="highlight"&gt;&lt;pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"&gt;&lt;code class="language-python" data-lang="python"&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;&lt;span style="color:#ff7b72"&gt;import&lt;/span&gt; &lt;span style="color:#ff7b72"&gt;deciax&lt;/span&gt;
 &lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;
-&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;decider &lt;span style="color:#ff6ac1"&gt;=&lt;/span&gt; deciax&lt;span style="color:#ff6ac1"&gt;.&lt;/span&gt;load(&lt;span style="color:#5af78e"&gt;&amp;#34;laya&amp;#34;&lt;/span&gt;)
-&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;result &lt;span style="color:#ff6ac1"&gt;=&lt;/span&gt; decider&lt;span style="color:#ff6ac1"&gt;.&lt;/span&gt;decide(
-&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; {&lt;span style="color:#5af78e"&gt;&amp;#34;user&amp;#34;&lt;/span&gt;: &lt;span style="color:#5af78e"&gt;&amp;#34;I was charged twice this month. Please refund the duplicate.&amp;#34;&lt;/span&gt;},
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;decider &lt;span style="color:#ff7b72;font-weight:bold"&gt;=&lt;/span&gt; deciax&lt;span style="color:#ff7b72;font-weight:bold"&gt;.&lt;/span&gt;load(&lt;span style="color:#a5d6ff"&gt;&amp;#34;laya&amp;#34;&lt;/span&gt;)
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;result &lt;span style="color:#ff7b72;font-weight:bold"&gt;=&lt;/span&gt; decider&lt;span style="color:#ff7b72;font-weight:bold"&gt;.&lt;/span&gt;decide(
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; {&lt;span style="color:#a5d6ff"&gt;&amp;#34;user&amp;#34;&lt;/span&gt;: &lt;span style="color:#a5d6ff"&gt;&amp;#34;I was charged twice this month. Please refund the duplicate.&amp;#34;&lt;/span&gt;},
 &lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; {
-&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; &lt;span style="color:#5af78e"&gt;&amp;#34;department&amp;#34;&lt;/span&gt;: {
-&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; &lt;span style="color:#5af78e"&gt;&amp;#34;type&amp;#34;&lt;/span&gt;: &lt;span style="color:#5af78e"&gt;&amp;#34;choice&amp;#34;&lt;/span&gt;,
-&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; &lt;span style="color:#5af78e"&gt;&amp;#34;instructions&amp;#34;&lt;/span&gt;: &lt;span style="color:#5af78e"&gt;&amp;#34;Which department should handle this?&amp;#34;&lt;/span&gt;,
-&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; &lt;span style="color:#5af78e"&gt;&amp;#34;criteria&amp;#34;&lt;/span&gt;: {
-&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; &lt;span style="color:#5af78e"&gt;&amp;#34;billing&amp;#34;&lt;/span&gt;: &lt;span style="color:#5af78e"&gt;&amp;#34;payments, invoices, refunds&amp;#34;&lt;/span&gt;,
-&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; &lt;span style="color:#5af78e"&gt;&amp;#34;technical&amp;#34;&lt;/span&gt;: &lt;span style="color:#5af78e"&gt;&amp;#34;bugs, outages, system errors&amp;#34;&lt;/span&gt;,
-&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; &lt;span style="color:#5af78e"&gt;&amp;#34;other&amp;#34;&lt;/span&gt;: &lt;span style="color:#5af78e"&gt;&amp;#34;everything else&amp;#34;&lt;/span&gt;,
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; &lt;span style="color:#a5d6ff"&gt;&amp;#34;department&amp;#34;&lt;/span&gt;: {
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; &lt;span style="color:#a5d6ff"&gt;&amp;#34;type&amp;#34;&lt;/span&gt;: &lt;span style="color:#a5d6ff"&gt;&amp;#34;choice&amp;#34;&lt;/span&gt;,
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; &lt;span style="color:#a5d6ff"&gt;&amp;#34;instructions&amp;#34;&lt;/span&gt;: &lt;span style="color:#a5d6ff"&gt;&amp;#34;Which department should handle this?&amp;#34;&lt;/span&gt;,
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; &lt;span style="color:#a5d6ff"&gt;&amp;#34;criteria&amp;#34;&lt;/span&gt;: {
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; &lt;span style="color:#a5d6ff"&gt;&amp;#34;billing&amp;#34;&lt;/span&gt;: &lt;span style="color:#a5d6ff"&gt;&amp;#34;payments, invoices, refunds&amp;#34;&lt;/span&gt;,
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; &lt;span style="color:#a5d6ff"&gt;&amp;#34;technical&amp;#34;&lt;/span&gt;: &lt;span style="color:#a5d6ff"&gt;&amp;#34;bugs, outages, system errors&amp;#34;&lt;/span&gt;,
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; &lt;span style="color:#a5d6ff"&gt;&amp;#34;other&amp;#34;&lt;/span&gt;: &lt;span style="color:#a5d6ff"&gt;&amp;#34;everything else&amp;#34;&lt;/span&gt;,
 &lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; },
 &lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; },
-&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; &lt;span style="color:#5af78e"&gt;&amp;#34;urgency&amp;#34;&lt;/span&gt;: {
-&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; &lt;span style="color:#5af78e"&gt;&amp;#34;type&amp;#34;&lt;/span&gt;: &lt;span style="color:#5af78e"&gt;&amp;#34;score&amp;#34;&lt;/span&gt;,
-&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; &lt;span style="color:#5af78e"&gt;&amp;#34;instructions&amp;#34;&lt;/span&gt;: &lt;span style="color:#5af78e"&gt;&amp;#34;How urgent is this?&amp;#34;&lt;/span&gt;,
-&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; &lt;span style="color:#5af78e"&gt;&amp;#34;criteria&amp;#34;&lt;/span&gt;: [&lt;span style="color:#5af78e"&gt;&amp;#34;not urgent&amp;#34;&lt;/span&gt;, &lt;span style="color:#5af78e"&gt;&amp;#34;soon&amp;#34;&lt;/span&gt;, &lt;span style="color:#5af78e"&gt;&amp;#34;blocking&amp;#34;&lt;/span&gt;],
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; &lt;span style="color:#a5d6ff"&gt;&amp;#34;urgency&amp;#34;&lt;/span&gt;: {
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; &lt;span style="color:#a5d6ff"&gt;&amp;#34;type&amp;#34;&lt;/span&gt;: &lt;span style="color:#a5d6ff"&gt;&amp;#34;score&amp;#34;&lt;/span&gt;,
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; &lt;span style="color:#a5d6ff"&gt;&amp;#34;instructions&amp;#34;&lt;/span&gt;: &lt;span style="color:#a5d6ff"&gt;&amp;#34;How urgent is this?&amp;#34;&lt;/span&gt;,
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; &lt;span style="color:#a5d6ff"&gt;&amp;#34;criteria&amp;#34;&lt;/span&gt;: [&lt;span style="color:#a5d6ff"&gt;&amp;#34;not urgent&amp;#34;&lt;/span&gt;, &lt;span style="color:#a5d6ff"&gt;&amp;#34;soon&amp;#34;&lt;/span&gt;, &lt;span style="color:#a5d6ff"&gt;&amp;#34;blocking&amp;#34;&lt;/span&gt;],
 &lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; },
-&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; &lt;span style="color:#5af78e"&gt;&amp;#34;refund_requested&amp;#34;&lt;/span&gt;: {
-&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; &lt;span style="color:#5af78e"&gt;&amp;#34;type&amp;#34;&lt;/span&gt;: &lt;span style="color:#5af78e"&gt;&amp;#34;noul&amp;#34;&lt;/span&gt;,
-&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; &lt;span style="color:#5af78e"&gt;&amp;#34;instructions&amp;#34;&lt;/span&gt;: &lt;span style="color:#5af78e"&gt;&amp;#34;Does the user ask for a refund?&amp;#34;&lt;/span&gt;,
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; &lt;span style="color:#a5d6ff"&gt;&amp;#34;refund_requested&amp;#34;&lt;/span&gt;: {
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; &lt;span style="color:#a5d6ff"&gt;&amp;#34;type&amp;#34;&lt;/span&gt;: &lt;span style="color:#a5d6ff"&gt;&amp;#34;noul&amp;#34;&lt;/span&gt;,
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; &lt;span style="color:#a5d6ff"&gt;&amp;#34;instructions&amp;#34;&lt;/span&gt;: &lt;span style="color:#a5d6ff"&gt;&amp;#34;Does the user ask for a refund?&amp;#34;&lt;/span&gt;,
 &lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; },
 &lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; },
 &lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;)
-&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;&lt;span style="color:#ff5c57"&gt;print&lt;/span&gt;(result)
-&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;h2 id="we-first-implement-laya-by-jax" &gt;
-&lt;div&gt;
-&lt;a href="#we-first-implement-laya-by-jax"&gt;
-#
-&lt;/a&gt;
-We first implement Laya by JAX
-&lt;/div&gt;
-&lt;/h2&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;print(result)
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;h2 id="we-first-implement-laya-by-jax"&gt;&lt;a class="heading-anchor" href="#we-first-implement-laya-by-jax" aria-hidden="true" tabindex="-1"&gt;#&lt;/a&gt; We first implement Laya by JAX&lt;/h2&gt;
 &lt;p&gt;We first reimplement Laya&amp;rsquo;s inference computation in JAX: the ModernBERT encoder processes the input, and the decision heads produce results for each question. We keep Laya&amp;rsquo;s input construction and reuse its checkpoints and tokenizer. This gives us a plain JAX implementation that runs on TPU, providing the baseline for the measurements below and the later Pallas optimizations.&lt;/p&gt;
 &lt;figure&gt;
 &lt;img src="https://www.junyi.dev/posts/deciax/figures/laya-architecture.svg" alt="Laya architecture: per-question input, ModernBERT encoder, Transformer head layers, option scorer and action head." loading="lazy"&gt;
 &lt;figcaption&gt;Laya’s inference path in deciax. Each question becomes a separate input row; option scores and an action probability are produced from the head outputs.&lt;/figcaption&gt;
 &lt;/figure&gt;
-&lt;h3 id="how-well-does-the-jax-implementation-perform" &gt;
-&lt;div&gt;
-&lt;a href="#how-well-does-the-jax-implementation-perform"&gt;
-##
-&lt;/a&gt;
-How well does the JAX implementation perform?
-&lt;/div&gt;
-&lt;/h3&gt;
+&lt;h3 id="how-well-does-the-jax-implementation-perform"&gt;&lt;a class="heading-anchor" href="#how-well-does-the-jax-implementation-perform" aria-hidden="true" tabindex="-1"&gt;#&lt;/a&gt; How well does the JAX implementation perform?&lt;/h3&gt;
 &lt;p&gt;Measurements ran on Oct 12, 2026, across RTX 3090, A100 SXM4, RTX A6000, H100 PCIe, and H200 NVL hosts, plus single-chip TPU v5e and v6e runs.&lt;/p&gt;
 &lt;p&gt;Latency figures show &lt;strong&gt;warmed in-process p50 per call&lt;/strong&gt;&lt;sup id="fnref:2"&gt;&lt;a href="#fn:2" class="footnote-ref" role="doc-noteref"&gt;2&lt;/a&gt;&lt;/sup&gt;, including input encoding, inference, and result handling. Solid bars show p50; dashed markers show p95.&lt;/p&gt;
 &lt;p&gt;First, compare PyTorch eager on GPU with ordinary JAX on TPU:&lt;/p&gt;
@@ -69,14 +48,7 @@ How well does the JAX implementation perform?
 &lt;figcaption&gt;Baseline latency in ms; lower is better. Solid bars show p50, dashed markers show p95, and labels read p50 / p95. Asterisks mark shared hosts.&lt;/figcaption&gt;
 &lt;/figure&gt;
 &lt;p&gt;For English single-question calls, GPU eager p50 ranged from 13.3 to 25.8 ms, while v6e JAX took 2.27 ms. At 50 questions, v6e JAX took 76.79 ms, compared with the lowest GPU eager result of 57.5 ms on H200 NVL. Multilingual followed a similar pattern: v6e JAX grew from 1.61 ms to 41.24 ms, while H200 eager took 34.0 ms at 50 questions.&lt;/p&gt;
-&lt;h3 id="time-breakdown" &gt;
-&lt;div&gt;
-&lt;a href="#time-breakdown"&gt;
-##
-&lt;/a&gt;
-Time breakdown
-&lt;/div&gt;
-&lt;/h3&gt;
+&lt;h3 id="time-breakdown"&gt;&lt;a class="heading-anchor" href="#time-breakdown" aria-hidden="true" tabindex="-1"&gt;#&lt;/a&gt; Time breakdown&lt;/h3&gt;
 &lt;p&gt;Next, break down baseline calls using the English model&lt;sup id="fnref:3"&gt;&lt;a href="#fn:3" class="footnote-ref" role="doc-noteref"&gt;3&lt;/a&gt;&lt;/sup&gt;:&lt;/p&gt;
 &lt;figure&gt;
 &lt;img src="https://www.junyi.dev/posts/deciax/figures/baseline-breakdown.png" alt="English baseline time breakdown: substantial dispatch and remaining processing time at one question, with device computation dominating at 50 questions" loading="lazy"&gt;
@@ -84,14 +56,7 @@ Time breakdown
 &lt;/figure&gt;
 &lt;p&gt;Single-question GPU eager calls issue many small kernels: the English model used &lt;strong&gt;1,090–1,213 cudaLaunchKernel calls&lt;/strong&gt; per inference. The large remainder outside device execution points toward both kernel fusion and reducing dispatch overhead.&lt;/p&gt;
 &lt;p&gt;At 50 questions, computation accounts for most of the call. English v6e JAX took 76.79 ms end to end, with separately measured forward-only time of 71.27 ms and encoding near 3 ms. In XProf, &lt;code&gt;dot_general&lt;/code&gt; and &lt;code&gt;sub&lt;/code&gt; accounted for about 38% and 21% of this device time, directing attention to matrix computation and data movement in elementwise operations.&lt;/p&gt;
-&lt;h2 id="what-if-we-make-it-faster" &gt;
-&lt;div&gt;
-&lt;a href="#what-if-we-make-it-faster"&gt;
-#
-&lt;/a&gt;
-What if we make it faster?
-&lt;/div&gt;
-&lt;/h2&gt;
+&lt;h2 id="what-if-we-make-it-faster"&gt;&lt;a class="heading-anchor" href="#what-if-we-make-it-faster" aria-hidden="true" tabindex="-1"&gt;#&lt;/a&gt; What if we make it faster?&lt;/h2&gt;
 &lt;p&gt;We optimize Laya on TPU with Pallas kernel fusion. For sequences up to 512 tokens, each encoder and Transformer head layer runs as a single kernel, combining normalization, projections, attention, and the MLP, with RoPE in the encoder&lt;sup id="fnref:4"&gt;&lt;a href="#fn:4" class="footnote-ref" role="doc-noteref"&gt;4&lt;/a&gt;&lt;/sup&gt;. Intermediate results stay in on-chip VMEM instead of being repeatedly written to and read from HBM, and each kernel reuses its resident weights across row blocks. We also use a transposed attention formulation to better fit the TPU’s matrix unit. &lt;a href="https://github.com/Junyi-99/deciax/pull/1" target="_blank" rel="noopener noreferrer"&gt;PR #1&lt;/a&gt; describes these optimizations and the three-kernel path used for longer sequences.&lt;/p&gt;
 &lt;p&gt;To make the comparison as fair as possible, we also test optimized GPU versions of Laya using TileLang, CUDA Graph, and &lt;code&gt;torch.compile&lt;/code&gt;. For each host, model, and question count, we select &lt;strong&gt;the fastest measured implementation&lt;/strong&gt; and compare it with Pallas on TPU v6e.&lt;/p&gt;
 &lt;figure&gt;
@@ -104,61 +69,33 @@ What if we make it faster?
 &lt;figcaption&gt;50 questions per call. Solid bars show p50, dashed markers show p95, and labels read p50 / p95. Every GPU's fastest variant here is torch.compile with cudagraph. v6e Pallas p50 is 33.69 ms / 17.83 ms, versus 39.8 ms / 21.2 ms for the fastest GPU (English / multilingual).&lt;/figcaption&gt;
 &lt;/figure&gt;
 &lt;p&gt;At 50 questions, English v6e latency fell from 76.79 ms with JAX to &lt;strong&gt;33.69 ms&lt;/strong&gt; with Pallas; multilingual fell from 41.24 ms to &lt;strong&gt;17.83 ms&lt;/strong&gt;. These are speedups of &lt;strong&gt;2.28× and 2.31×&lt;/strong&gt;. English forward-only time fell from 71.27 ms to 28.25 ms, and multilingual from 36.54 ms to 13.36 ms.&lt;/p&gt;
-&lt;h2 id="performance-across-batch-sizes" &gt;
-&lt;div&gt;
-&lt;a href="#performance-across-batch-sizes"&gt;
-#
-&lt;/a&gt;
-Performance across batch sizes
-&lt;/div&gt;
-&lt;/h2&gt;
+&lt;h2 id="performance-across-batch-sizes"&gt;&lt;a class="heading-anchor" href="#performance-across-batch-sizes" aria-hidden="true" tabindex="-1"&gt;#&lt;/a&gt; Performance across batch sizes&lt;/h2&gt;
 &lt;p&gt;Batch size matters because it changes how much parallel work the hardware has available. Small batches may leave compute units underutilized, while dispatch overhead accounts for a larger share of each call. Larger batches can improve utilization, reuse weights across more inputs, and spread fixed overhead over more decisions. However, they also require more computation and memory, so higher throughput can come with longer per-call latency. An implementation that performs well at a small batch size may therefore behave differently at a larger one.&lt;/p&gt;
 &lt;p&gt;In Laya, each question becomes a separate input row, so we vary the logical batch size by sending 1, 5, 10, or 50 questions per call for the same input. The TPU implementation pads these rows to supported batch buckets; the question count is the number of useful rows, not necessarily the executed tensor’s batch dimension. The figure below compares per-call latency on H100, H200, and v6e Pallas across these batch sizes, showing how the cost of processing more decisions scales:&lt;/p&gt;
 &lt;figure&gt;
 &lt;img src="https://www.junyi.dev/posts/deciax/figures/latency-curve.png" alt="p50 latency curves for 1, 5, 10, and 50 questions on H100 PCIe, H200 NVL, and v6e Pallas" loading="lazy"&gt;
 &lt;figcaption&gt;The x-axis is questions per call and the y-axis is p50 in ms; both use log scales. H100 PCIe and H200 NVL use their fastest measured implementation at each question count, alongside v6e Pallas. Each GPU curve corresponds to one fixed card.&lt;/figcaption&gt;
 &lt;/figure&gt;
-&lt;h2 id="serving-the-model" &gt;
-&lt;div&gt;
-&lt;a href="#serving-the-model"&gt;
-#
-&lt;/a&gt;
-Serving the model
-&lt;/div&gt;
-&lt;/h2&gt;
-&lt;h3 id="http-serving" &gt;
-&lt;div&gt;
-&lt;a href="#http-serving"&gt;
-##
-&lt;/a&gt;
-HTTP serving
-&lt;/div&gt;
-&lt;/h3&gt;
+&lt;h2 id="serving-the-model"&gt;&lt;a class="heading-anchor" href="#serving-the-model" aria-hidden="true" tabindex="-1"&gt;#&lt;/a&gt; Serving the model&lt;/h2&gt;
+&lt;h3 id="http-serving"&gt;&lt;a class="heading-anchor" href="#http-serving" aria-hidden="true" tabindex="-1"&gt;#&lt;/a&gt; HTTP serving&lt;/h3&gt;
 &lt;p&gt;To call Laya from another application, we expose the same decision interface through &lt;code&gt;deciax.serve&lt;/code&gt;: send the input and questions to &lt;code&gt;POST /v1/systemone&lt;/code&gt;, and receive structured answers as JSON. The server loads the model at startup and reuses it across requests.&lt;/p&gt;
 &lt;p&gt;With deciax installed on a TPU host, start an HTTP server on port 8000 using the Pallas implementation:&lt;/p&gt;
-&lt;div class="highlight"&gt;&lt;pre tabindex="0" style="color:#e2e4e5;background-color:#282a36;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;python -m deciax.serve --model laya --impl pallas --port &lt;span style="color:#ff9f43"&gt;8000&lt;/span&gt;
+&lt;div class="highlight"&gt;&lt;pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;python -m deciax.serve --model laya --impl pallas --port &lt;span style="color:#a5d6ff"&gt;8000&lt;/span&gt;
 &lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;p&gt;Once startup and warmup finish, send a request from another terminal:&lt;/p&gt;
-&lt;div class="highlight"&gt;&lt;pre tabindex="0" style="color:#e2e4e5;background-color:#282a36;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;curl http://127.0.0.1:8000/v1/systemone &lt;span style="color:#5af78e"&gt;\
-&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; -H &lt;span style="color:#5af78e"&gt;&amp;#39;Content-Type: application/json&amp;#39;&lt;/span&gt; &lt;span style="color:#5af78e"&gt;\
-&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; -d &lt;span style="color:#5af78e"&gt;&amp;#39;{
-&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;&lt;span style="color:#5af78e"&gt; &amp;#34;state&amp;#34;: &amp;#34;I was charged twice. Please refund the duplicate charge.&amp;#34;,
-&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;&lt;span style="color:#5af78e"&gt; &amp;#34;questions&amp;#34;: {
-&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;&lt;span style="color:#5af78e"&gt; &amp;#34;refund&amp;#34;: {
-&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;&lt;span style="color:#5af78e"&gt; &amp;#34;type&amp;#34;: &amp;#34;noul&amp;#34;,
-&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;&lt;span style="color:#5af78e"&gt; &amp;#34;instructions&amp;#34;: &amp;#34;Does the user ask for a refund?&amp;#34;
-&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;&lt;span style="color:#5af78e"&gt; }
-&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;&lt;span style="color:#5af78e"&gt; }
-&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;&lt;span style="color:#5af78e"&gt; }&amp;#39;&lt;/span&gt;
+&lt;div class="highlight"&gt;&lt;pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;curl http://127.0.0.1:8000/v1/systemone &lt;span style="color:#79c0ff"&gt;\
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; -H &lt;span style="color:#a5d6ff"&gt;&amp;#39;Content-Type: application/json&amp;#39;&lt;/span&gt; &lt;span style="color:#79c0ff"&gt;\
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; -d &lt;span style="color:#a5d6ff"&gt;&amp;#39;{
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;&lt;span style="color:#a5d6ff"&gt; &amp;#34;state&amp;#34;: &amp;#34;I was charged twice. Please refund the duplicate charge.&amp;#34;,
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;&lt;span style="color:#a5d6ff"&gt; &amp;#34;questions&amp;#34;: {
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;&lt;span style="color:#a5d6ff"&gt; &amp;#34;refund&amp;#34;: {
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;&lt;span style="color:#a5d6ff"&gt; &amp;#34;type&amp;#34;: &amp;#34;noul&amp;#34;,
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;&lt;span style="color:#a5d6ff"&gt; &amp;#34;instructions&amp;#34;: &amp;#34;Does the user ask for a refund?&amp;#34;
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;&lt;span style="color:#a5d6ff"&gt; }
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;&lt;span style="color:#a5d6ff"&gt; }
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;&lt;span style="color:#a5d6ff"&gt; }&amp;#39;&lt;/span&gt;
 &lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;p&gt;The response contains &lt;code&gt;answers.refund.noul&lt;/code&gt;, the probability that the answer is true, alongside confidence, action probability, and token usage. The service also exposes &lt;code&gt;GET /health&lt;/code&gt; and &lt;code&gt;POST /v1/systemone/batch&lt;/code&gt;.&lt;/p&gt;
 &lt;p&gt;For single-question calls over loopback with keep-alive, we measured HTTP p50 of &lt;strong&gt;3.0 ms&lt;/strong&gt; for English and &lt;strong&gt;2.4 ms&lt;/strong&gt; for multilingual on v6e Pallas.&lt;/p&gt;
-&lt;h3 id="cost-million-model-input-tokens-per-us-dollar" &gt;
-&lt;div&gt;
-&lt;a href="#cost-million-model-input-tokens-per-us-dollar"&gt;
-##
-&lt;/a&gt;
-Cost: Million model input tokens per US dollar
-&lt;/div&gt;
-&lt;/h3&gt;
+&lt;h3 id="cost-million-model-input-tokens-per-us-dollar"&gt;&lt;a class="heading-anchor" href="#cost-million-model-input-tokens-per-us-dollar" aria-hidden="true" tabindex="-1"&gt;#&lt;/a&gt; Cost: Million model input tokens per US dollar&lt;/h3&gt;
 &lt;p&gt;Cost compares only &lt;strong&gt;optimized English-model implementations&lt;/strong&gt;: the fastest measured GPU variant and v6e Pallas on TPU. We calculate both on-demand and preemptible / spot scenarios.&lt;/p&gt;
 &lt;p&gt;Performance and price data were collected on Oct 12, 2026.&lt;/p&gt;
 &lt;p&gt;Prices are &lt;strong&gt;USD per GPU-hour or TPU chip-hour&lt;/strong&gt;.&lt;/p&gt;
@@ -199,32 +136,18 @@ Cost: Million model input tokens per US dollar
 &lt;/tbody&gt;
 &lt;/table&gt;
 &lt;p&gt;The calculation is&lt;sup id="fnref:6"&gt;&lt;a href="#fn:6" class="footnote-ref" role="doc-noteref"&gt;6&lt;/a&gt;&lt;/sup&gt;:&lt;/p&gt;
-&lt;div class="highlight"&gt;&lt;pre tabindex="0" style="color:#e2e4e5;background-color:#282a36;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"&gt;&lt;code class="language-text" data-lang="text"&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;Million model input tokens per US dollar
+&lt;div class="highlight"&gt;&lt;pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"&gt;&lt;code class="language-text" data-lang="text"&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;Million model input tokens per US dollar
 &lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; = model input tokens per second × 3600 / hourly price / 1,000,000
 &lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;p&gt;Model input tokens include the ticket text repeated for each question.&lt;/p&gt;
 &lt;figure&gt;
 &lt;img src="https://www.junyi.dev/posts/deciax/figures/cost-english.png" alt="Million model input tokens per US dollar for optimized English-model inference on A100, H100, and TPU v6e Pallas, at on-demand and preemptible/spot rates" loading="lazy"&gt;
 &lt;figcaption&gt;Million model input tokens per dollar; higher is better. English only, comparing the fastest measured A100 and H100 implementations with v6e Pallas. The top panel uses one question per call; the bottom uses 50. Prices, dates, and suppliers are listed above; preemptible / spot retains the report's pricing assumptions.&lt;/figcaption&gt;
 &lt;/figure&gt;
-&lt;h2 id="conclusion" &gt;
-&lt;div&gt;
-&lt;a href="#conclusion"&gt;
-#
-&lt;/a&gt;
-Conclusion
-&lt;/div&gt;
-&lt;/h2&gt;
+&lt;h2 id="conclusion"&gt;&lt;a class="heading-anchor" href="#conclusion" aria-hidden="true" tabindex="-1"&gt;#&lt;/a&gt; Conclusion&lt;/h2&gt;
 &lt;p&gt;deciax brings Laya&amp;rsquo;s structured decisions to TPU. In this experiment, plain JAX already handled single-question calls in about 2 ms, with little additional benefit from Pallas at that shape. At 50 questions per call, the fused Pallas path was roughly &lt;strong&gt;2.3× faster&lt;/strong&gt; than plain JAX. The question count changes both the dominant overhead and the benefit of optimization.&lt;/p&gt;
 &lt;p&gt;For the inputs, models, and implementations tested here, v6e Pallas had lower latency than the compared GPU implementations at both one and 50 questions.&lt;/p&gt;
 &lt;p&gt;You can try deciax in &lt;a href="https://colab.research.google.com/drive/1sY_4BeRq_em4tzePW3poPyl-lGXyxO1g?usp=sharing" target="_blank" rel="noopener noreferrer"&gt;Colab&lt;/a&gt; or explore the code in the &lt;a href="https://github.com/Junyi-99/deciax" target="_blank" rel="noopener noreferrer"&gt;GitHub repository&lt;/a&gt;.&lt;/p&gt;
-&lt;h2 id="acknowledgments" &gt;
-&lt;div&gt;
-&lt;a href="#acknowledgments"&gt;
-#
-&lt;/a&gt;
-Acknowledgments
-&lt;/div&gt;
-&lt;/h2&gt;
+&lt;h2 id="acknowledgments"&gt;&lt;a class="heading-anchor" href="#acknowledgments" aria-hidden="true" tabindex="-1"&gt;#&lt;/a&gt; Acknowledgments&lt;/h2&gt;
 &lt;p&gt;Thank you to the 2026 TPU Builders Program and &lt;a href="https://sites.research.google/trc/about/" target="_blank" rel="noopener noreferrer"&gt;TPU Research Cloud (TRC)&lt;/a&gt; for providing the TPU resources used in this work.&lt;/p&gt;
 &lt;div class="footnotes" role="doc-endnotes"&gt;
 &lt;hr&gt;
@@ -248,20 +171,13 @@ Acknowledgments
 &lt;p&gt;English calls contain 194 model input tokens at one question and 9,975 at 50 questions. We use the report&amp;rsquo;s recorded input tokens/s, derived from token counts divided by the original p50 latency.&amp;#160;&lt;a href="#fnref:6" class="footnote-backref" role="doc-backlink"&gt;&amp;#x21a9;&amp;#xfe0e;&lt;/a&gt;&lt;/p&gt;
 &lt;/li&gt;
 &lt;/ol&gt;
-&lt;/div&gt;</content:encoded><category>TPU</category><category>JAX</category><category>Pallas</category><category>Inference</category><category>Tech</category><guid isPermaLink="true">https://www.junyi.dev/en/posts/deciax/</guid></item><item><title>HLO Visualizer: Learn XLA HLO by Exploring It</title><link>https://www.junyi.dev/en/posts/hlo-visualizer/</link><pubDate>Sat, 10 Oct 2026 14:00:00 +0800</pubDate><author>junyi.h@comp.nus.edu.sg (Junyi Hou)</author><description>
+&lt;/div&gt;</content:encoded><category>TPU</category><category>JAX</category><category>Pallas</category><category>Inference</category><category>Tech</category><guid isPermaLink="true">https://www.junyi.dev/en/posts/deciax/</guid></item><item><title>HLO Visualizer: Learn XLA HLO by Exploring It</title><link>https://www.junyi.dev/en/posts/hlo-visualizer/</link><pubDate>Sat, 10 Oct 2026 14:00:00 +0800</pubDate><author>junyi.h@comp.nus.edu.sg (Junyi Hou)</author><media:content url="https://www.junyi.dev/posts/hlo-visualizer/attention-graph.jpg" medium="image"/><media:title>Cover Image</media:title><description>
 When working with JAX on TPU, you eventually need to read HLO. You want to know what a computation became after compilation, why extra copies appeared, or what is inside a fusion. The answers start with a compiler-generated text file.
 Instructions pack together shapes, layouts, tiling, memory spaces, and references to other computations.
 I built HLO Visualizer to make that easier. It turns HLO text into an explorable graph, with explanations of the instruction you select, piece by piece.</description><content:encoded>&lt;p&gt;When working with JAX on TPU, you eventually need to read HLO. You want to know what a computation became after compilation, why extra copies appeared, or what is inside a fusion. The answers start with a compiler-generated text file.&lt;/p&gt;
 &lt;p&gt;Instructions pack together shapes, layouts, tiling, memory spaces, and references to other computations.&lt;/p&gt;
-&lt;p&gt;I built &lt;strong&gt;&lt;a href="https://www.junyi.dev/hlo-visualizer/" target="_blank" rel="noopener noreferrer"&gt;HLO Visualizer&lt;/a&gt;&lt;/strong&gt; to make that easier. It turns HLO text into an explorable graph, with explanations of the instruction you select, piece by piece.&lt;/p&gt;
-&lt;h2 id="from-seeing-the-graph-to-understanding-an-instruction" &gt;
-&lt;div&gt;
-&lt;a href="#from-seeing-the-graph-to-understanding-an-instruction"&gt;
-#
-&lt;/a&gt;
-From seeing the graph to understanding an instruction
-&lt;/div&gt;
-&lt;/h2&gt;
+&lt;p&gt;I built &lt;strong&gt;&lt;a href="https://www.junyi.dev/hlo-visualizer/"&gt;HLO Visualizer&lt;/a&gt;&lt;/strong&gt; to make that easier. It turns HLO text into an explorable graph, with explanations of the instruction you select, piece by piece.&lt;/p&gt;
+&lt;h2 id="from-seeing-the-graph-to-understanding-an-instruction"&gt;&lt;a class="heading-anchor" href="#from-seeing-the-graph-to-understanding-an-instruction" aria-hidden="true" tabindex="-1"&gt;#&lt;/a&gt; From seeing the graph to understanding an instruction&lt;/h2&gt;
 &lt;p&gt;There is already an official HLO visualization tool: &lt;strong&gt;XProf&amp;rsquo;s Graph Viewer&lt;/strong&gt;. It lets you explore an operation&amp;rsquo;s neighborhood, expand or collapse fusions, and connect the graph to profiling data. That is useful when you have identified an expensive operation and want to understand its dependencies. The &lt;a href="https://openxla.org/xprof/graph_viewer" target="_blank" rel="noopener noreferrer"&gt;official documentation&lt;/a&gt; describes this workflow.&lt;/p&gt;
 &lt;figure&gt;
 &lt;img src="https://www.junyi.dev/posts/hlo-visualizer/xprof-graph-viewer.png" alt="The official XProf Graph Viewer showing HLO instructions and dependencies around reduce.111" loading="lazy"&gt;
@@ -273,18 +189,11 @@ From seeing the graph to understanding an instruction
 &lt;figcaption&gt;The attention example in HLO Visualizer. Follow inputs, transfers, and fusions, then click a node for details. This and the official screenshot use different programs; they illustrate the interfaces and reading workflows.&lt;/figcaption&gt;
 &lt;/figure&gt;
 &lt;p&gt;XProf connects HLO to measured performance. HLO Visualizer starts with &lt;strong&gt;a piece of HLO text you want to understand&lt;/strong&gt;.&lt;/p&gt;
-&lt;h2 id="put-the-tutorial-beside-the-instruction" &gt;
-&lt;div&gt;
-&lt;a href="#put-the-tutorial-beside-the-instruction"&gt;
-#
-&lt;/a&gt;
-Put the tutorial beside the instruction
-&lt;/div&gt;
-&lt;/h2&gt;
+&lt;h2 id="put-the-tutorial-beside-the-instruction"&gt;&lt;a class="heading-anchor" href="#put-the-tutorial-beside-the-instruction" aria-hidden="true" tabindex="-1"&gt;#&lt;/a&gt; Put the tutorial beside the instruction&lt;/h2&gt;
 &lt;p&gt;Google DeepMind&amp;rsquo;s &lt;em&gt;How to Scale Your Model&lt;/em&gt; has a useful introduction, &lt;a href="https://jax-ml.github.io/scaling-book/profiling/#how-to-read-an-xla-op" target="_blank" rel="noopener noreferrer"&gt;How to read an XLA op&lt;/a&gt;. It explains names, types, layouts, memory locations, and operands through a fusion example. OpenXLA&amp;rsquo;s &lt;a href="https://openxla.org/xla/operation_semantics" target="_blank" rel="noopener noreferrer"&gt;Operation semantics&lt;/a&gt; is the reference for precise operation behavior.&lt;/p&gt;
 &lt;p&gt;The next step is applying those rules to your own program.&lt;/p&gt;
 &lt;p&gt;Consider this simplified instruction:&lt;/p&gt;
-&lt;div class="highlight"&gt;&lt;pre tabindex="0" style="color:#e2e4e5;background-color:#282a36;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"&gt;&lt;code class="language-text" data-lang="text"&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;%x = bf16[128,128]{1,0:T(8,128)(2,1)S(1)} parameter(0)
+&lt;div class="highlight"&gt;&lt;pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"&gt;&lt;code class="language-text" data-lang="text"&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;%x = bf16[128,128]{1,0:T(8,128)(2,1)S(1)} parameter(0)
 &lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;p&gt;It contains several layers of information:&lt;/p&gt;
 &lt;ul&gt;
 &lt;li&gt;&lt;code&gt;%x&lt;/code&gt; names the instruction&amp;rsquo;s result.&lt;/li&gt;
@@ -299,14 +208,7 @@ Put the tutorial beside the instruction
 &lt;img src="https://www.junyi.dev/posts/hlo-visualizer/decomposition.png" alt="The inspector breaking a while instruction into result type, name, operation, inputs, loop condition, and loop body" loading="lazy" style="max-width: 480px; width: 100%; display: block; margin: auto;"&gt;
 &lt;figcaption&gt;A while instruction, broken down into explanations of its state, condition, and body.&lt;/figcaption&gt;
 &lt;/figure&gt;
-&lt;h2 id="draw-the-tpu-layout" &gt;
-&lt;div&gt;
-&lt;a href="#draw-the-tpu-layout"&gt;
-#
-&lt;/a&gt;
-Draw the TPU layout
-&lt;/div&gt;
-&lt;/h2&gt;
+&lt;h2 id="draw-the-tpu-layout"&gt;&lt;a class="heading-anchor" href="#draw-the-tpu-layout" aria-hidden="true" tabindex="-1"&gt;#&lt;/a&gt; Draw the TPU layout&lt;/h2&gt;
 &lt;p&gt;Layout is an important part of HLO. &lt;strong&gt;Logical shape and physical storage layout describe different things.&lt;/strong&gt; A &lt;code&gt;128 × 128&lt;/code&gt; array can be split into tiles, with another level of tiling inside each tile. OpenXLA&amp;rsquo;s &lt;a href="https://openxla.org/xla/shapes" target="_blank" rel="noopener noreferrer"&gt;Shapes and layout&lt;/a&gt; and &lt;a href="https://openxla.org/xla/tiled_layout" target="_blank" rel="noopener noreferrer"&gt;Tiled layout&lt;/a&gt; document the representation.&lt;/p&gt;
 &lt;p&gt;For the common TPU layout &lt;code&gt;T(8,128)(2,1)&lt;/code&gt;, HLO Visualizer draws a corner of a tile, labeling physical offsets and inner tile boundaries. The two sets of numbers become something you can see.&lt;/p&gt;
 &lt;figure&gt;
@@ -314,96 +216,47 @@ Draw the TPU layout
 &lt;figcaption&gt;The top-left corner of an 8×128 outer tile. Red outlines mark 2×1 inner tiles; numbers are physical offsets within the tile.&lt;/figcaption&gt;
 &lt;/figure&gt;
 &lt;p&gt;The tool also explains TPU memory locations such as HBM, VMEM, and SMEM, helping you interpret transfer instructions. Memory-space numbers depend on the backend; the explanations here use the project&amp;rsquo;s TPU v6e examples as their context.&lt;/p&gt;
-&lt;h2 id="start-with-a-small-program" &gt;
-&lt;div&gt;
-&lt;a href="#start-with-a-small-program"&gt;
-#
-&lt;/a&gt;
-Start with a small program
-&lt;/div&gt;
-&lt;/h2&gt;
-&lt;p&gt;The bundled examples come from &lt;strong&gt;21 small JAX programs compiled on TPU v6e&lt;/strong&gt;, each with HLO before and after optimization. Try &lt;a href="https://www.junyi.dev/hlo-visualizer/?example=attention.after" target="_blank" rel="noopener noreferrer"&gt;attention&lt;/a&gt; for inputs and fusions, &lt;a href="https://www.junyi.dev/hlo-visualizer/?example=fori_matmul.after" target="_blank" rel="noopener noreferrer"&gt;fori_matmul&lt;/a&gt; for loops, or &lt;a href="https://www.junyi.dev/hlo-visualizer/?example=gather_scatter.after" target="_blank" rel="noopener noreferrer"&gt;gather_scatter&lt;/a&gt; for indexing operations.&lt;/p&gt;
+&lt;h2 id="start-with-a-small-program"&gt;&lt;a class="heading-anchor" href="#start-with-a-small-program" aria-hidden="true" tabindex="-1"&gt;#&lt;/a&gt; Start with a small program&lt;/h2&gt;
+&lt;p&gt;The bundled examples come from &lt;strong&gt;21 small JAX programs compiled on TPU v6e&lt;/strong&gt;, each with HLO before and after optimization. Try &lt;a href="https://www.junyi.dev/hlo-visualizer/?example=attention.after"&gt;attention&lt;/a&gt; for inputs and fusions, &lt;a href="https://www.junyi.dev/hlo-visualizer/?example=fori_matmul.after"&gt;fori_matmul&lt;/a&gt; for loops, or &lt;a href="https://www.junyi.dev/hlo-visualizer/?example=gather_scatter.after"&gt;gather_scatter&lt;/a&gt; for indexing operations.&lt;/p&gt;
 &lt;p&gt;Open an example, enter its entry computation from the sidebar, and select a node. Inspect its inputs and result type, then explore a computation referenced by a fusion or while. Switch between Before and After in Examples to inspect how compilation changes the graph.&lt;/p&gt;
 &lt;p&gt;To explore your own code, export HLO through &lt;a href="https://docs.jax.dev/en/latest/aot.html" target="_blank" rel="noopener noreferrer"&gt;JAX&amp;rsquo;s lowering and compilation interfaces&lt;/a&gt;:&lt;/p&gt;
-&lt;div class="highlight"&gt;&lt;pre tabindex="0" style="color:#e2e4e5;background-color:#282a36;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"&gt;&lt;code class="language-python" data-lang="python"&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;&lt;span style="color:#ff6ac1"&gt;import&lt;/span&gt; jax
-&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;&lt;span style="color:#ff6ac1"&gt;import&lt;/span&gt; jax.numpy &lt;span style="color:#ff6ac1"&gt;as&lt;/span&gt; jnp
+&lt;div class="highlight"&gt;&lt;pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"&gt;&lt;code class="language-python" data-lang="python"&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;&lt;span style="color:#ff7b72"&gt;import&lt;/span&gt; &lt;span style="color:#ff7b72"&gt;jax&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;&lt;span style="color:#ff7b72"&gt;import&lt;/span&gt; &lt;span style="color:#ff7b72"&gt;jax.numpy&lt;/span&gt; &lt;span style="color:#ff7b72"&gt;as&lt;/span&gt; &lt;span style="color:#ff7b72"&gt;jnp&lt;/span&gt;
 &lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;
-&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;&lt;span style="color:#ff6ac1"&gt;def&lt;/span&gt; &lt;span style="color:#57c7ff"&gt;f&lt;/span&gt;(x, w):
-&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; &lt;span style="color:#ff6ac1"&gt;return&lt;/span&gt; jax&lt;span style="color:#ff6ac1"&gt;.&lt;/span&gt;nn&lt;span style="color:#ff6ac1"&gt;.&lt;/span&gt;relu(x &lt;span style="color:#ff6ac1"&gt;@&lt;/span&gt; w)
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;&lt;span style="color:#ff7b72"&gt;def&lt;/span&gt; &lt;span style="color:#d2a8ff;font-weight:bold"&gt;f&lt;/span&gt;(x, w):
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; &lt;span style="color:#ff7b72"&gt;return&lt;/span&gt; jax&lt;span style="color:#ff7b72;font-weight:bold"&gt;.&lt;/span&gt;nn&lt;span style="color:#ff7b72;font-weight:bold"&gt;.&lt;/span&gt;relu(x &lt;span style="color:#ff7b72;font-weight:bold"&gt;@&lt;/span&gt; w)
 &lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;
-&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;x &lt;span style="color:#ff6ac1"&gt;=&lt;/span&gt; jnp&lt;span style="color:#ff6ac1"&gt;.&lt;/span&gt;ones((&lt;span style="color:#ff9f43"&gt;128&lt;/span&gt;, &lt;span style="color:#ff9f43"&gt;128&lt;/span&gt;), dtype&lt;span style="color:#ff6ac1"&gt;=&lt;/span&gt;jnp&lt;span style="color:#ff6ac1"&gt;.&lt;/span&gt;bfloat16)
-&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;w &lt;span style="color:#ff6ac1"&gt;=&lt;/span&gt; jnp&lt;span style="color:#ff6ac1"&gt;.&lt;/span&gt;ones((&lt;span style="color:#ff9f43"&gt;128&lt;/span&gt;, &lt;span style="color:#ff9f43"&gt;128&lt;/span&gt;), dtype&lt;span style="color:#ff6ac1"&gt;=&lt;/span&gt;jnp&lt;span style="color:#ff6ac1"&gt;.&lt;/span&gt;bfloat16)
-&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;lowered &lt;span style="color:#ff6ac1"&gt;=&lt;/span&gt; jax&lt;span style="color:#ff6ac1"&gt;.&lt;/span&gt;jit(f)&lt;span style="color:#ff6ac1"&gt;.&lt;/span&gt;lower(x, w)
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;x &lt;span style="color:#ff7b72;font-weight:bold"&gt;=&lt;/span&gt; jnp&lt;span style="color:#ff7b72;font-weight:bold"&gt;.&lt;/span&gt;ones((&lt;span style="color:#a5d6ff"&gt;128&lt;/span&gt;, &lt;span style="color:#a5d6ff"&gt;128&lt;/span&gt;), dtype&lt;span style="color:#ff7b72;font-weight:bold"&gt;=&lt;/span&gt;jnp&lt;span style="color:#ff7b72;font-weight:bold"&gt;.&lt;/span&gt;bfloat16)
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;w &lt;span style="color:#ff7b72;font-weight:bold"&gt;=&lt;/span&gt; jnp&lt;span style="color:#ff7b72;font-weight:bold"&gt;.&lt;/span&gt;ones((&lt;span style="color:#a5d6ff"&gt;128&lt;/span&gt;, &lt;span style="color:#a5d6ff"&gt;128&lt;/span&gt;), dtype&lt;span style="color:#ff7b72;font-weight:bold"&gt;=&lt;/span&gt;jnp&lt;span style="color:#ff7b72;font-weight:bold"&gt;.&lt;/span&gt;bfloat16)
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;lowered &lt;span style="color:#ff7b72;font-weight:bold"&gt;=&lt;/span&gt; jax&lt;span style="color:#ff7b72;font-weight:bold"&gt;.&lt;/span&gt;jit(f)&lt;span style="color:#ff7b72;font-weight:bold"&gt;.&lt;/span&gt;lower(x, w)
 &lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;
-&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;&lt;span style="color:#78787e"&gt;# HLO before optimization&lt;/span&gt;
-&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;&lt;span style="color:#ff5c57"&gt;print&lt;/span&gt;(lowered&lt;span style="color:#ff6ac1"&gt;.&lt;/span&gt;as_text(dialect&lt;span style="color:#ff6ac1"&gt;=&lt;/span&gt;&lt;span style="color:#5af78e"&gt;&amp;#34;hlo&amp;#34;&lt;/span&gt;))
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;&lt;span style="color:#8b949e;font-style:italic"&gt;# HLO before optimization&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;print(lowered&lt;span style="color:#ff7b72;font-weight:bold"&gt;.&lt;/span&gt;as_text(dialect&lt;span style="color:#ff7b72;font-weight:bold"&gt;=&lt;/span&gt;&lt;span style="color:#a5d6ff"&gt;&amp;#34;hlo&amp;#34;&lt;/span&gt;))
 &lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;
-&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;&lt;span style="color:#78787e"&gt;# Compiled HLO; layouts and memory spaces depend on the backend&lt;/span&gt;
-&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;&lt;span style="color:#ff5c57"&gt;print&lt;/span&gt;(lowered&lt;span style="color:#ff6ac1"&gt;.&lt;/span&gt;compile()&lt;span style="color:#ff6ac1"&gt;.&lt;/span&gt;as_text())
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;&lt;span style="color:#8b949e;font-style:italic"&gt;# Compiled HLO; layouts and memory spaces depend on the backend&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;print(lowered&lt;span style="color:#ff7b72;font-weight:bold"&gt;.&lt;/span&gt;compile()&lt;span style="color:#ff7b72;font-weight:bold"&gt;.&lt;/span&gt;as_text())
 &lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;p&gt;Copy either output and paste it through &lt;strong&gt;Open HLO&lt;/strong&gt;. HLO text from XLA&amp;rsquo;s &lt;code&gt;--xla_dump_to&lt;/code&gt; works too.&lt;/p&gt;
 &lt;p&gt;I want someone learning HLO for the first time to be able to connect the syntax to a small, real program. &lt;strong&gt;Open the graph, select an instruction, and follow the data.&lt;/strong&gt;&lt;/p&gt;
-&lt;p&gt;&lt;strong&gt;&lt;a href="https://www.junyi.dev/hlo-visualizer/" target="_blank" rel="noopener noreferrer"&gt;Try HLO Visualizer&lt;/a&gt;&lt;/strong&gt;. If it helps you understand your HLO, a star on &lt;a href="https://github.com/Junyi-99/hlo-visualizer" target="_blank" rel="noopener noreferrer"&gt;GitHub&lt;/a&gt; is welcome. Please open an issue for instructions that are unclear or do not parse correctly.&lt;/p&gt;</content:encoded><category>TPU</category><category>JAX</category><category>XLA</category><category>HLO</category><category>Tech</category><guid isPermaLink="true">https://www.junyi.dev/en/posts/hlo-visualizer/</guid></item><item><title>Agent Mesh: My Thoughts on Multi-AI Collaborative Workflows</title><link>https://www.junyi.dev/en/posts/agent-mesh/</link><pubDate>Wed, 11 Mar 2026 04:29:00 +0800</pubDate><author>junyi.h@comp.nus.edu.sg (Junyi Hou)</author><description>
+&lt;p&gt;&lt;strong&gt;&lt;a href="https://www.junyi.dev/hlo-visualizer/"&gt;Try HLO Visualizer&lt;/a&gt;&lt;/strong&gt;. If it helps you understand your HLO, a star on &lt;a href="https://github.com/Junyi-99/hlo-visualizer" target="_blank" rel="noopener noreferrer"&gt;GitHub&lt;/a&gt; is welcome. Please open an issue for instructions that are unclear or do not parse correctly.&lt;/p&gt;</content:encoded><category>TPU</category><category>JAX</category><category>XLA</category><category>HLO</category><category>Tech</category><guid isPermaLink="true">https://www.junyi.dev/en/posts/hlo-visualizer/</guid></item><item><title>Agent Mesh: My Thoughts on Multi-AI Collaborative Workflows</title><link>https://www.junyi.dev/en/posts/agent-mesh/</link><pubDate>Wed, 11 Mar 2026 04:29:00 +0800</pubDate><author>junyi.h@comp.nus.edu.sg (Junyi Hou)</author><description>
 AI coding assistants are everywhere now, from chat windows to CLI Agents. After using a bunch of them, my biggest takeaway is: no single Agent is the best at everything.
 I mainly use Claude Code, Google Gemini CLI, and Moonshot Kimi Code day-to-day. At first I treated them as standalone tools, but soon realized that was a waste — each has distinct strengths, and if you let them collaborate and delegate tasks based on those strengths, the results are much better. I call this approach Agent Mesh.</description><content:encoded>&lt;p&gt;AI coding assistants are everywhere now, from chat windows to CLI Agents. After using a bunch of them, my biggest takeaway is: &lt;strong&gt;no single Agent is the best at everything.&lt;/strong&gt;&lt;/p&gt;
 &lt;p&gt;I mainly use &lt;strong&gt;Claude Code&lt;/strong&gt;, &lt;strong&gt;Google Gemini CLI&lt;/strong&gt;, and &lt;strong&gt;Moonshot Kimi Code&lt;/strong&gt; day-to-day. At first I treated them as standalone tools, but soon realized that was a waste — each has distinct strengths, and if you let them collaborate and delegate tasks based on those strengths, the results are much better. I call this approach &lt;strong&gt;Agent Mesh&lt;/strong&gt;.&lt;/p&gt;
 &lt;hr&gt;
-&lt;h2 id="core-roles-my-observations-and-real-experience" &gt;
-&lt;div&gt;
-&lt;a href="#core-roles-my-observations-and-real-experience"&gt;
-#
-&lt;/a&gt;
-Core Roles: My Observations and Real Experience
-&lt;/div&gt;
-&lt;/h2&gt;
-&lt;h3 id="claude-code-planning-and-execution" &gt;
-&lt;div&gt;
-&lt;a href="#claude-code-planning-and-execution"&gt;
-##
-&lt;/a&gt;
-Claude Code: Planning and Execution
-&lt;/div&gt;
-&lt;/h3&gt;
+&lt;h2 id="core-roles-my-observations-and-real-experience"&gt;&lt;a class="heading-anchor" href="#core-roles-my-observations-and-real-experience" aria-hidden="true" tabindex="-1"&gt;#&lt;/a&gt; Core Roles: My Observations and Real Experience&lt;/h2&gt;
+&lt;h3 id="claude-code-planning-and-execution"&gt;&lt;a class="heading-anchor" href="#claude-code-planning-and-execution" aria-hidden="true" tabindex="-1"&gt;#&lt;/a&gt; Claude Code: Planning and Execution&lt;/h3&gt;
 &lt;p&gt;I mainly use Claude Code to create projects and refactor code. It can traverse files, run bash, fix compile errors, and continue with the next step. I&amp;rsquo;ve installed it on all my servers. Its weakness is hallucinations, especially when generating long documents or referencing large systems it hasn&amp;rsquo;t fully understood.&lt;/p&gt;
-&lt;h3 id="gemini-cli-large-context-consumer-and-hallucination-checker" &gt;
-&lt;div&gt;
-&lt;a href="#gemini-cli-large-context-consumer-and-hallucination-checker"&gt;
-##
-&lt;/a&gt;
-Gemini CLI: Large-Context Consumer and &amp;ldquo;Hallucination Checker&amp;rdquo;
-&lt;/div&gt;
-&lt;/h3&gt;
+&lt;h3 id="gemini-cli-large-context-consumer-and-hallucination-checker"&gt;&lt;a class="heading-anchor" href="#gemini-cli-large-context-consumer-and-hallucination-checker" aria-hidden="true" tabindex="-1"&gt;#&lt;/a&gt; Gemini CLI: Large-Context Consumer and &amp;ldquo;Hallucination Checker&amp;rdquo;&lt;/h3&gt;
 &lt;p&gt;Gemini&amp;rsquo;s biggest advantage is that 2-million-token context window. In practice, it really can swallow an entire repository or very long error logs (I&amp;rsquo;ve tested with logs of several hundred KB). Because it can hold the entire macro context in its head, it&amp;rsquo;s a natural auditor. When Claude Code produces a brilliant but potentially hallucinated code plan, you can call on Gemini for large-scale cross-file verification.&lt;/p&gt;
-&lt;h3 id="kimi-code-deep-reasoner-and-data-miner--pending-evaluation" &gt;
-&lt;div&gt;
-&lt;a href="#kimi-code-deep-reasoner-and-data-miner--pending-evaluation"&gt;
-##
-&lt;/a&gt;
-Kimi Code: Deep Reasoner and Data Miner (❓ Pending Evaluation)
-&lt;/div&gt;
-&lt;/h3&gt;
+&lt;h3 id="kimi-code-deep-reasoner-and-data-miner--pending-evaluation"&gt;&lt;a class="heading-anchor" href="#kimi-code-deep-reasoner-and-data-miner--pending-evaluation" aria-hidden="true" tabindex="-1"&gt;#&lt;/a&gt; Kimi Code: Deep Reasoner and Data Miner (❓ Pending Evaluation)&lt;/h3&gt;
 &lt;p&gt;Kimi Code takes a completely different path. Under the hood it runs K2.5&amp;rsquo;s &amp;ldquo;long thinking&amp;rdquo; model (k0), using explicit chain-of-thought (similar to OpenAI o1&amp;rsquo;s approach), plus an &amp;ldquo;Agentic Swarm&amp;rdquo; pattern that can theoretically spin up a swarm of sub-Agents for multi-hop document retrieval or grinding through deeply nested algorithmic problems. I do have a question mark here though: I use Claude and Gemini every day, so I have a solid feel for their capability boundaries, but how much better Kimi actually is at &amp;ldquo;data mining&amp;rdquo; and &amp;ldquo;deep reasoning&amp;rdquo; compared to the other two — honestly, I&amp;rsquo;m mostly going by its architectural claims and haven&amp;rsquo;t done rigorous head-to-head evaluations yet. So for now, its niche here is only a theoretical one.&lt;/p&gt;
 &lt;hr&gt;
-&lt;h2 id="what-my-ideal-agent-mesh-looks-like" &gt;
-&lt;div&gt;
-&lt;a href="#what-my-ideal-agent-mesh-looks-like"&gt;
-#
-&lt;/a&gt;
-What My Ideal Agent Mesh Looks Like
-&lt;/div&gt;
-&lt;/h2&gt;
-&lt;p&gt;&lt;img src="https://www.junyi.dev/posts/agent-mesh/diagram.svg" alt="Agent Mesh Workflow Diagram"&gt;&lt;/p&gt;
+&lt;h2 id="what-my-ideal-agent-mesh-looks-like"&gt;&lt;a class="heading-anchor" href="#what-my-ideal-agent-mesh-looks-like" aria-hidden="true" tabindex="-1"&gt;#&lt;/a&gt; What My Ideal Agent Mesh Looks Like&lt;/h2&gt;
+&lt;p&gt;&lt;img src="https://www.junyi.dev/posts/agent-mesh/diagram.svg" alt="Agent Mesh Workflow Diagram" loading="lazy" decoding="async"&gt;&lt;/p&gt;
 &lt;p&gt;Most of the time, Claude Code is the workhorse — it writes the vast majority of the code. But when it hits a context ceiling, say I need to refactor a module but don&amp;rsquo;t know which parts of a 500K-line legacy codebase will be affected, I hand it off to Gemini — let it read the entire repo and report back the blast radius.&lt;/p&gt;
 &lt;p&gt;Conversely, after Claude executes a refactoring plan, I&amp;rsquo;ll have Gemini cross-reference it against the actual project files to catch hallucinations or broken dependencies. If Gemini encounters a particularly tough algorithmic problem during auditing, it can pass it to Kimi Code for extended reasoning.&lt;/p&gt;
 &lt;p&gt;After Kimi finishes thinking, it doesn&amp;rsquo;t touch files directly — it passes conclusions back to Claude Code for implementation. The whole flow is a loop: each does what it&amp;rsquo;s best at, and results flow between them.&lt;/p&gt;
 &lt;hr&gt;
-&lt;h2 id="the-hidden-factor-agent-architecture-vs-base-model" &gt;
-&lt;div&gt;
-&lt;a href="#the-hidden-factor-agent-architecture-vs-base-model"&gt;
-#
-&lt;/a&gt;
-The Hidden Factor: Agent Architecture vs. Base Model
-&lt;/div&gt;
-&lt;/h2&gt;
+&lt;h2 id="the-hidden-factor-agent-architecture-vs-base-model"&gt;&lt;a class="heading-anchor" href="#the-hidden-factor-agent-architecture-vs-base-model" aria-hidden="true" tabindex="-1"&gt;#&lt;/a&gt; The Hidden Factor: Agent Architecture vs. Base Model&lt;/h2&gt;
 &lt;p&gt;When combining these Agents, I consider &lt;strong&gt;both the base model and the tool&amp;rsquo;s execution workflow&lt;/strong&gt;.&lt;/p&gt;
 &lt;p&gt;For example, Anthropic&amp;rsquo;s Claude 3.5 Sonnet can be used in multiple environments:&lt;/p&gt;
 &lt;ol&gt;
@@ -414,169 +267,99 @@ The Hidden Factor: Agent Architecture vs. Base Model
 &lt;/ol&gt;
 &lt;p&gt;In the engineering workflows I&amp;rsquo;ve used, tools can feel different even when they use the same model. Claude Code&amp;rsquo;s file operations, command execution, and error recovery work together more smoothly for me.&lt;/p&gt;
 &lt;hr&gt;
-&lt;h2 id="similar-explorations-in-the-community" &gt;
-&lt;div&gt;
-&lt;a href="#similar-explorations-in-the-community"&gt;
-#
-&lt;/a&gt;
-Similar Explorations in the Community
-&lt;/div&gt;
-&lt;/h2&gt;
+&lt;h2 id="similar-explorations-in-the-community"&gt;&lt;a class="heading-anchor" href="#similar-explorations-in-the-community" aria-hidden="true" tabindex="-1"&gt;#&lt;/a&gt; Similar Explorations in the Community&lt;/h2&gt;
 &lt;p&gt;After writing this up, I found that others in the community are working on similar ideas. &lt;strong&gt;&lt;a href="https://github.com/humania-org/humanize" target="_blank" rel="noopener noreferrer"&gt;Humanize&lt;/a&gt;&lt;/strong&gt; is a Claude Code plugin that implements a workflow called &lt;strong&gt;RLCR&lt;/strong&gt; (Ralph-Loop with Codex Review): Claude writes the code, Codex independently reviews it, and if issues are found, it gets kicked back for rework, looping until everything passes. The core idea is the same as Agent Mesh: let architecturally different AIs each do what they&amp;rsquo;re best at, iterating through a work-feedback loop instead of expecting one model to nail everything in a single shot.&lt;/p&gt;
 &lt;hr&gt;
-&lt;h2 id="final-thoughts" &gt;
-&lt;div&gt;
-&lt;a href="#final-thoughts"&gt;
-#
-&lt;/a&gt;
-Final Thoughts
-&lt;/div&gt;
-&lt;/h2&gt;
+&lt;h2 id="final-thoughts"&gt;&lt;a class="heading-anchor" href="#final-thoughts" aria-hidden="true" tabindex="-1"&gt;#&lt;/a&gt; Final Thoughts&lt;/h2&gt;
 &lt;p&gt;Alongside assigning different roles to the same model, I also consider differences between models and Agent workflows. &lt;strong&gt;&lt;a href="https://github.com/Xtra-Computing/LLM-DNA" target="_blank" rel="noopener noreferrer"&gt;LLM-DNA&lt;/a&gt;&lt;/strong&gt; is a research framework for analyzing evolutionary relationships and functional differences between language models, published in &lt;a href="https://openreview.net/forum?id=UIxHaAqFqQ" target="_blank" rel="noopener noreferrer"&gt;ICLR'26&lt;/a&gt;. It can help explore differences between models.&lt;/p&gt;
 &lt;p&gt;In my projects, &lt;strong&gt;Claude Code and Gemini CLI are the combination I find easiest to work with&lt;/strong&gt;: Claude writes and executes code, while Gemini reviews changes in the context of the whole repository.&lt;/p&gt;</content:encoded><category>AI Systems</category><category>LLM Inference</category><category>Tech</category><guid isPermaLink="true">https://www.junyi.dev/en/posts/agent-mesh/</guid></item><item><title>nerdctl + Tailscale Sidecar Exit Node: A Complete Pitfall Guide</title><link>https://www.junyi.dev/en/posts/nerdctl-tailscale-sidecar-pitfalls/</link><pubDate>Fri, 06 Mar 2026 00:00:00 +0800</pubDate><author>junyi.h@comp.nus.edu.sg (Junyi Hou)</author><description>
-In containerized deployments, sometimes you need all outbound traffic from a container to go through a specific network exit. Tailscale&amp;amp;rsquo;s sidecar pattern makes this possible: a Tailscale container acts as a sidecar, other containers share its network namespace, and traffic flows through a WireGuard tunnel via a remote exit node.
-This setup is well-documented for Docker Compose, but migrating to nerdctl (containerd) introduced a series of pitfalls. Here&amp;amp;rsquo;s what I ran into so others can avoid the same traps.</description><content:encoded>&lt;p&gt;In containerized deployments, sometimes you need all outbound traffic from a container to go through a specific network exit. Tailscale&amp;rsquo;s sidecar pattern makes this possible: a Tailscale container acts as a sidecar, other containers share its network namespace, and traffic flows through a WireGuard tunnel via a remote exit node.&lt;/p&gt;
+In containerized deployments, sometimes you need all outbound traffic from a container to go through a specific network exit. Tailscale’s sidecar pattern makes this possible: a Tailscale container acts as a sidecar, other containers share its network namespace, and traffic flows through a WireGuard tunnel via a remote exit node.
+This setup is well-documented for Docker Compose, but migrating to nerdctl (containerd) introduced a series of pitfalls. Here’s what I ran into so others can avoid the same traps.</description><content:encoded>&lt;p&gt;In containerized deployments, sometimes you need all outbound traffic from a container to go through a specific network exit. Tailscale&amp;rsquo;s sidecar pattern makes this possible: a Tailscale container acts as a sidecar, other containers share its network namespace, and traffic flows through a WireGuard tunnel via a remote exit node.&lt;/p&gt;
 &lt;p&gt;This setup is well-documented for Docker Compose, but migrating to nerdctl (containerd) introduced a series of pitfalls. Here&amp;rsquo;s what I ran into so others can avoid the same traps.&lt;/p&gt;
-&lt;h2 id="the-goal" &gt;
-&lt;div&gt;
-&lt;a href="#the-goal"&gt;
-#
-&lt;/a&gt;
-The Goal
-&lt;/div&gt;
-&lt;/h2&gt;
+&lt;h2 id="the-goal"&gt;&lt;a class="heading-anchor" href="#the-goal" aria-hidden="true" tabindex="-1"&gt;#&lt;/a&gt; The Goal&lt;/h2&gt;
 &lt;p&gt;Route all outbound traffic from any container through a Tailscale sidecar, forwarding via a remote exit node:&lt;/p&gt;
-&lt;p&gt;&lt;img src="https://www.junyi.dev/posts/nerdctl-tailscale-sidecar-pitfalls/architecture.svg" alt="nerdctl &amp;#43; Tailscale Sidecar Architecture"&gt;&lt;/p&gt;
+&lt;p&gt;&lt;img src="https://www.junyi.dev/posts/nerdctl-tailscale-sidecar-pitfalls/architecture.svg" alt="nerdctl &amp;#43; Tailscale Sidecar Architecture" loading="lazy" decoding="async"&gt;&lt;/p&gt;
 &lt;p&gt;For verification, I used &lt;code&gt;nicolaka/netshoot&lt;/code&gt; as a test container — it comes with curl, dig, tcpdump, iperf, and a full suite of networking tools out of the box.&lt;/p&gt;
-&lt;h2 id="pitfall-1-nerdctl-compose-doesnt-support-network_mode-servicexxx" &gt;
-&lt;div&gt;
-&lt;a href="#pitfall-1-nerdctl-compose-doesnt-support-network_mode-servicexxx"&gt;
-#
-&lt;/a&gt;
-Pitfall 1: nerdctl compose doesn&amp;rsquo;t support &lt;code&gt;network_mode: service:xxx&lt;/code&gt;
-&lt;/div&gt;
-&lt;/h2&gt;
+&lt;h2 id="pitfall-1-nerdctl-compose-doesnt-support-network_mode-servicexxx"&gt;&lt;a class="heading-anchor" href="#pitfall-1-nerdctl-compose-doesnt-support-network_mode-servicexxx" aria-hidden="true" tabindex="-1"&gt;#&lt;/a&gt; Pitfall 1: nerdctl compose doesn&amp;rsquo;t support &lt;code&gt;network_mode: service:xxx&lt;/code&gt;&lt;/h2&gt;
 &lt;p&gt;Docker Compose supports &lt;code&gt;network_mode: service:&amp;lt;service_name&amp;gt;&lt;/code&gt;, which automatically resolves the service name to the corresponding container&amp;rsquo;s network namespace. nerdctl compose hasn&amp;rsquo;t implemented this translation layer and throws an error:&lt;/p&gt;
 &lt;pre tabindex="0"&gt;&lt;code&gt;unsupported network_mode: service:tailscale-sidecar
 &lt;/code&gt;&lt;/pre&gt;&lt;p&gt;&lt;strong&gt;Fix:&lt;/strong&gt; Use &lt;code&gt;network_mode: container:&amp;lt;container_name&amp;gt;&lt;/code&gt; instead, and pin the sidecar container&amp;rsquo;s name with &lt;code&gt;container_name&lt;/code&gt;.&lt;/p&gt;
-&lt;div class="highlight"&gt;&lt;pre tabindex="0" style="color:#e2e4e5;background-color:#282a36;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"&gt;&lt;code class="language-yaml" data-lang="yaml"&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;&lt;span style="color:#ff6ac1"&gt;services&lt;/span&gt;:
-&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; &lt;span style="color:#ff6ac1"&gt;tailscale-sidecar&lt;/span&gt;:
-&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; &lt;span style="color:#ff6ac1"&gt;container_name&lt;/span&gt;: tailscale-sidecar &lt;span style="color:#78787e"&gt;# Pin the name&lt;/span&gt;
-&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; &lt;span style="color:#78787e"&gt;# ...&lt;/span&gt;
-&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; &lt;span style="color:#ff6ac1"&gt;netshoot&lt;/span&gt;:
-&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; &lt;span style="color:#ff6ac1"&gt;network_mode&lt;/span&gt;: container:tailscale-sidecar &lt;span style="color:#78787e"&gt;# Use container name, not service name&lt;/span&gt;
-&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;p&gt;Without a fixed &lt;code&gt;container_name&lt;/code&gt;, nerdctl compose auto-generates names like &lt;code&gt;blockchain-tailscale-sidecar-1&lt;/code&gt;, causing reference mismatches.&lt;/p&gt;
-&lt;h2 id="pitfall-2-undefined-tag-in-tailscale-acl" &gt;
-&lt;div&gt;
-&lt;a href="#pitfall-2-undefined-tag-in-tailscale-acl"&gt;
-#
-&lt;/a&gt;
-Pitfall 2: Undefined tag in Tailscale ACL
-&lt;/div&gt;
-&lt;/h2&gt;
+&lt;div class="highlight"&gt;&lt;pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"&gt;&lt;code class="language-yaml" data-lang="yaml"&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;&lt;span style="color:#7ee787"&gt;services&lt;/span&gt;:&lt;span style="color:#6e7681"&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;&lt;span style="color:#6e7681"&gt; &lt;/span&gt;&lt;span style="color:#7ee787"&gt;tailscale-sidecar&lt;/span&gt;:&lt;span style="color:#6e7681"&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;&lt;span style="color:#6e7681"&gt; &lt;/span&gt;&lt;span style="color:#7ee787"&gt;container_name&lt;/span&gt;:&lt;span style="color:#6e7681"&gt; &lt;/span&gt;&lt;span style="color:#a5d6ff"&gt;tailscale-sidecar &lt;/span&gt;&lt;span style="color:#6e7681"&gt; &lt;/span&gt;&lt;span style="color:#8b949e;font-style:italic"&gt;# Pin the name&lt;/span&gt;&lt;span style="color:#6e7681"&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;&lt;span style="color:#6e7681"&gt; &lt;/span&gt;&lt;span style="color:#8b949e;font-style:italic"&gt;# ...&lt;/span&gt;&lt;span style="color:#6e7681"&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;&lt;span style="color:#6e7681"&gt; &lt;/span&gt;&lt;span style="color:#7ee787"&gt;netshoot&lt;/span&gt;:&lt;span style="color:#6e7681"&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;&lt;span style="color:#6e7681"&gt; &lt;/span&gt;&lt;span style="color:#7ee787"&gt;network_mode&lt;/span&gt;:&lt;span style="color:#6e7681"&gt; &lt;/span&gt;&lt;span style="color:#a5d6ff"&gt;container:tailscale-sidecar &lt;/span&gt;&lt;span style="color:#6e7681"&gt; &lt;/span&gt;&lt;span style="color:#8b949e;font-style:italic"&gt;# Use container name, not service name&lt;/span&gt;&lt;span style="color:#6e7681"&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;p&gt;Without a fixed &lt;code&gt;container_name&lt;/code&gt;, nerdctl compose auto-generates names like &lt;code&gt;blockchain-tailscale-sidecar-1&lt;/code&gt;, causing reference mismatches.&lt;/p&gt;
+&lt;h2 id="pitfall-2-undefined-tag-in-tailscale-acl"&gt;&lt;a class="heading-anchor" href="#pitfall-2-undefined-tag-in-tailscale-acl" aria-hidden="true" tabindex="-1"&gt;#&lt;/a&gt; Pitfall 2: Undefined tag in Tailscale ACL&lt;/h2&gt;
 &lt;p&gt;After starting, the Tailscale container immediately exits with:&lt;/p&gt;
 &lt;pre tabindex="0"&gt;&lt;code&gt;Received error: requested tags [tag:container] are invalid or not permitted
 &lt;/code&gt;&lt;/pre&gt;&lt;p&gt;&lt;strong&gt;Fix:&lt;/strong&gt; Define the tag in your Tailscale admin console&amp;rsquo;s ACL policy and select it when generating the auth key:&lt;/p&gt;
-&lt;div class="highlight"&gt;&lt;pre tabindex="0" style="color:#e2e4e5;background-color:#282a36;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"&gt;&lt;code class="language-json" data-lang="json"&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;&lt;span style="color:#5af78e"&gt;&amp;#34;tagOwners&amp;#34;&lt;/span&gt;&lt;span style="color:#ff5c57"&gt;:&lt;/span&gt; {
-&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; &lt;span style="color:#ff6ac1"&gt;&amp;#34;tag:container&amp;#34;&lt;/span&gt;: [&lt;span style="color:#5af78e"&gt;&amp;#34;autogroup:admin&amp;#34;&lt;/span&gt;]
+&lt;div class="highlight"&gt;&lt;pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"&gt;&lt;code class="language-json" data-lang="json"&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;&lt;span style="color:#a5d6ff"&gt;&amp;#34;tagOwners&amp;#34;&lt;/span&gt;&lt;span style="color:#f85149"&gt;:&lt;/span&gt; {
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; &lt;span style="color:#7ee787"&gt;&amp;#34;tag:container&amp;#34;&lt;/span&gt;: [&lt;span style="color:#a5d6ff"&gt;&amp;#34;autogroup:admin&amp;#34;&lt;/span&gt;]
 &lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;}
-&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;h2 id="pitfall-3-missing-sys_module-capability" &gt;
-&lt;div&gt;
-&lt;a href="#pitfall-3-missing-sys_module-capability"&gt;
-#
-&lt;/a&gt;
-Pitfall 3: Missing &lt;code&gt;SYS_MODULE&lt;/code&gt; capability
-&lt;/div&gt;
-&lt;/h2&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;h2 id="pitfall-3-missing-sys_module-capability"&gt;&lt;a class="heading-anchor" href="#pitfall-3-missing-sys_module-capability" aria-hidden="true" tabindex="-1"&gt;#&lt;/a&gt; Pitfall 3: Missing &lt;code&gt;SYS_MODULE&lt;/code&gt; capability&lt;/h2&gt;
 &lt;p&gt;This one is the sneakiest. The container joins the tailnet fine, &lt;code&gt;tailscale ping&lt;/code&gt; works, but after enabling the exit node, TCP traffic is completely broken — only ICMP gets through.&lt;/p&gt;
 &lt;p&gt;The root cause: kernel mode (&lt;code&gt;TS_USERSPACE=false&lt;/code&gt;) needs to load kernel modules like &lt;code&gt;xt_mark&lt;/code&gt; and &lt;code&gt;nf_nat&lt;/code&gt; to set up iptables forwarding rules. Without &lt;code&gt;SYS_MODULE&lt;/code&gt; capability, these modules can&amp;rsquo;t load. The iptables rules are written but don&amp;rsquo;t take effect, resulting in working ICMP but broken TCP.&lt;/p&gt;
 &lt;p&gt;&lt;strong&gt;Fix:&lt;/strong&gt;&lt;/p&gt;
-&lt;div class="highlight"&gt;&lt;pre tabindex="0" style="color:#e2e4e5;background-color:#282a36;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"&gt;&lt;code class="language-yaml" data-lang="yaml"&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;&lt;span style="color:#ff6ac1"&gt;cap_add&lt;/span&gt;:
-&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; - net_admin
-&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; - SYS_MODULE &lt;span style="color:#78787e"&gt;# Essential&lt;/span&gt;
-&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;h2 id="pitfall-4-dns-failure-in-exit-node-mode" &gt;
-&lt;div&gt;
-&lt;a href="#pitfall-4-dns-failure-in-exit-node-mode"&gt;
-#
-&lt;/a&gt;
-Pitfall 4: DNS failure in exit node mode
-&lt;/div&gt;
-&lt;/h2&gt;
+&lt;div class="highlight"&gt;&lt;pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"&gt;&lt;code class="language-yaml" data-lang="yaml"&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;&lt;span style="color:#7ee787"&gt;cap_add&lt;/span&gt;:&lt;span style="color:#6e7681"&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;&lt;span style="color:#6e7681"&gt; &lt;/span&gt;- &lt;span style="color:#a5d6ff"&gt;net_admin&lt;/span&gt;&lt;span style="color:#6e7681"&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;&lt;span style="color:#6e7681"&gt; &lt;/span&gt;- &lt;span style="color:#a5d6ff"&gt;SYS_MODULE &lt;/span&gt;&lt;span style="color:#6e7681"&gt; &lt;/span&gt;&lt;span style="color:#8b949e;font-style:italic"&gt;# Essential&lt;/span&gt;&lt;span style="color:#6e7681"&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;h2 id="pitfall-4-dns-failure-in-exit-node-mode"&gt;&lt;a class="heading-anchor" href="#pitfall-4-dns-failure-in-exit-node-mode" aria-hidden="true" tabindex="-1"&gt;#&lt;/a&gt; Pitfall 4: DNS failure in exit node mode&lt;/h2&gt;
 &lt;p&gt;With the exit node enabled, all outbound traffic goes through the WireGuard tunnel to the remote exit node. But &lt;code&gt;/etc/resolv.conf&lt;/code&gt; still points to local DNS servers (e.g., &lt;code&gt;10.0.2.3&lt;/code&gt;), which are unreachable from the exit node&amp;rsquo;s perspective. DNS queries naturally fail.&lt;/p&gt;
 &lt;p&gt;The symptom: &lt;code&gt;curl ifconfig.me&lt;/code&gt; reports &lt;code&gt;Could not resolve host&lt;/code&gt;, while direct IP access hangs or returns errors.&lt;/p&gt;
 &lt;p&gt;&lt;strong&gt;Fix:&lt;/strong&gt; Let Tailscale take over DNS so queries also go through the tunnel:&lt;/p&gt;
-&lt;div class="highlight"&gt;&lt;pre tabindex="0" style="color:#e2e4e5;background-color:#282a36;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"&gt;&lt;code class="language-yaml" data-lang="yaml"&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;&lt;span style="color:#ff6ac1"&gt;environment&lt;/span&gt;:
-&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; - TS_ACCEPT_DNS=true
-&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;h2 id="final-working-composeyaml" &gt;
-&lt;div&gt;
-&lt;a href="#final-working-composeyaml"&gt;
-#
-&lt;/a&gt;
-Final Working compose.yaml
-&lt;/div&gt;
-&lt;/h2&gt;
-&lt;div class="highlight"&gt;&lt;pre tabindex="0" style="color:#e2e4e5;background-color:#282a36;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"&gt;&lt;code class="language-yaml" data-lang="yaml"&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;&lt;span style="color:#ff6ac1"&gt;services&lt;/span&gt;:
-&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; &lt;span style="color:#ff6ac1"&gt;tailscale-sidecar&lt;/span&gt;:
-&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; &lt;span style="color:#ff6ac1"&gt;image&lt;/span&gt;: tailscale/tailscale:latest
-&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; &lt;span style="color:#ff6ac1"&gt;container_name&lt;/span&gt;: tailscale-sidecar
-&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; &lt;span style="color:#ff6ac1"&gt;hostname&lt;/span&gt;: tailscale-sidecar
-&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; &lt;span style="color:#ff6ac1"&gt;environment&lt;/span&gt;:
-&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; - TS_AUTHKEY=${TS_AUTHKEY}
-&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; - TS_EXTRA_ARGS=--advertise-tags=tag:container --exit-node=${TS_EXITNODE}
-&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; - TS_STATE_DIR=/var/lib/tailscale
-&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; - TS_USERSPACE=false
-&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; - TS_ACCEPT_DNS=true
-&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; &lt;span style="color:#ff6ac1"&gt;volumes&lt;/span&gt;:
-&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; - ${PWD}/tailscale-sidecar/state:/var/lib/tailscale
-&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; &lt;span style="color:#ff6ac1"&gt;devices&lt;/span&gt;:
-&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; - /dev/net/tun:/dev/net/tun
-&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; &lt;span style="color:#ff6ac1"&gt;cap_add&lt;/span&gt;:
-&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; - net_admin
-&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; - SYS_MODULE
-&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; &lt;span style="color:#ff6ac1"&gt;restart&lt;/span&gt;: unless-stopped
-&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;
-&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; &lt;span style="color:#ff6ac1"&gt;netshoot&lt;/span&gt;:
-&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; &lt;span style="color:#ff6ac1"&gt;image&lt;/span&gt;: nicolaka/netshoot
-&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; &lt;span style="color:#ff6ac1"&gt;depends_on&lt;/span&gt;:
-&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; - tailscale-sidecar
-&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; &lt;span style="color:#ff6ac1"&gt;network_mode&lt;/span&gt;: container:tailscale-sidecar
-&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; &lt;span style="color:#ff6ac1"&gt;command&lt;/span&gt;: sleep infinity
-&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;p&gt;Prepare a &lt;code&gt;.env&lt;/code&gt; file in the same directory:&lt;/p&gt;
+&lt;div class="highlight"&gt;&lt;pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"&gt;&lt;code class="language-yaml" data-lang="yaml"&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;&lt;span style="color:#7ee787"&gt;environment&lt;/span&gt;:&lt;span style="color:#6e7681"&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;&lt;span style="color:#6e7681"&gt; &lt;/span&gt;- &lt;span style="color:#a5d6ff"&gt;TS_ACCEPT_DNS=true&lt;/span&gt;&lt;span style="color:#6e7681"&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;h2 id="final-working-composeyaml"&gt;&lt;a class="heading-anchor" href="#final-working-composeyaml" aria-hidden="true" tabindex="-1"&gt;#&lt;/a&gt; Final Working compose.yaml&lt;/h2&gt;
+&lt;div class="highlight"&gt;&lt;pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"&gt;&lt;code class="language-yaml" data-lang="yaml"&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;&lt;span style="color:#7ee787"&gt;services&lt;/span&gt;:&lt;span style="color:#6e7681"&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;&lt;span style="color:#6e7681"&gt; &lt;/span&gt;&lt;span style="color:#7ee787"&gt;tailscale-sidecar&lt;/span&gt;:&lt;span style="color:#6e7681"&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;&lt;span style="color:#6e7681"&gt; &lt;/span&gt;&lt;span style="color:#7ee787"&gt;image&lt;/span&gt;:&lt;span style="color:#6e7681"&gt; &lt;/span&gt;&lt;span style="color:#a5d6ff"&gt;tailscale/tailscale:latest&lt;/span&gt;&lt;span style="color:#6e7681"&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;&lt;span style="color:#6e7681"&gt; &lt;/span&gt;&lt;span style="color:#7ee787"&gt;container_name&lt;/span&gt;:&lt;span style="color:#6e7681"&gt; &lt;/span&gt;&lt;span style="color:#a5d6ff"&gt;tailscale-sidecar&lt;/span&gt;&lt;span style="color:#6e7681"&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;&lt;span style="color:#6e7681"&gt; &lt;/span&gt;&lt;span style="color:#7ee787"&gt;hostname&lt;/span&gt;:&lt;span style="color:#6e7681"&gt; &lt;/span&gt;&lt;span style="color:#a5d6ff"&gt;tailscale-sidecar&lt;/span&gt;&lt;span style="color:#6e7681"&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;&lt;span style="color:#6e7681"&gt; &lt;/span&gt;&lt;span style="color:#7ee787"&gt;environment&lt;/span&gt;:&lt;span style="color:#6e7681"&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;&lt;span style="color:#6e7681"&gt; &lt;/span&gt;- &lt;span style="color:#a5d6ff"&gt;TS_AUTHKEY=${TS_AUTHKEY}&lt;/span&gt;&lt;span style="color:#6e7681"&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;&lt;span style="color:#6e7681"&gt; &lt;/span&gt;- &lt;span style="color:#a5d6ff"&gt;TS_EXTRA_ARGS=--advertise-tags=tag:container --exit-node=${TS_EXITNODE}&lt;/span&gt;&lt;span style="color:#6e7681"&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;&lt;span style="color:#6e7681"&gt; &lt;/span&gt;- &lt;span style="color:#a5d6ff"&gt;TS_STATE_DIR=/var/lib/tailscale&lt;/span&gt;&lt;span style="color:#6e7681"&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;&lt;span style="color:#6e7681"&gt; &lt;/span&gt;- &lt;span style="color:#a5d6ff"&gt;TS_USERSPACE=false&lt;/span&gt;&lt;span style="color:#6e7681"&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;&lt;span style="color:#6e7681"&gt; &lt;/span&gt;- &lt;span style="color:#a5d6ff"&gt;TS_ACCEPT_DNS=true&lt;/span&gt;&lt;span style="color:#6e7681"&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;&lt;span style="color:#6e7681"&gt; &lt;/span&gt;&lt;span style="color:#7ee787"&gt;volumes&lt;/span&gt;:&lt;span style="color:#6e7681"&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;&lt;span style="color:#6e7681"&gt; &lt;/span&gt;- &lt;span style="color:#a5d6ff"&gt;${PWD}/tailscale-sidecar/state:/var/lib/tailscale&lt;/span&gt;&lt;span style="color:#6e7681"&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;&lt;span style="color:#6e7681"&gt; &lt;/span&gt;&lt;span style="color:#7ee787"&gt;devices&lt;/span&gt;:&lt;span style="color:#6e7681"&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;&lt;span style="color:#6e7681"&gt; &lt;/span&gt;- &lt;span style="color:#a5d6ff"&gt;/dev/net/tun:/dev/net/tun&lt;/span&gt;&lt;span style="color:#6e7681"&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;&lt;span style="color:#6e7681"&gt; &lt;/span&gt;&lt;span style="color:#7ee787"&gt;cap_add&lt;/span&gt;:&lt;span style="color:#6e7681"&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;&lt;span style="color:#6e7681"&gt; &lt;/span&gt;- &lt;span style="color:#a5d6ff"&gt;net_admin&lt;/span&gt;&lt;span style="color:#6e7681"&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;&lt;span style="color:#6e7681"&gt; &lt;/span&gt;- &lt;span style="color:#a5d6ff"&gt;SYS_MODULE&lt;/span&gt;&lt;span style="color:#6e7681"&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;&lt;span style="color:#6e7681"&gt; &lt;/span&gt;&lt;span style="color:#7ee787"&gt;restart&lt;/span&gt;:&lt;span style="color:#6e7681"&gt; &lt;/span&gt;&lt;span style="color:#a5d6ff"&gt;unless-stopped&lt;/span&gt;&lt;span style="color:#6e7681"&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;&lt;span style="color:#6e7681"&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;&lt;span style="color:#6e7681"&gt; &lt;/span&gt;&lt;span style="color:#7ee787"&gt;netshoot&lt;/span&gt;:&lt;span style="color:#6e7681"&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;&lt;span style="color:#6e7681"&gt; &lt;/span&gt;&lt;span style="color:#7ee787"&gt;image&lt;/span&gt;:&lt;span style="color:#6e7681"&gt; &lt;/span&gt;&lt;span style="color:#a5d6ff"&gt;nicolaka/netshoot&lt;/span&gt;&lt;span style="color:#6e7681"&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;&lt;span style="color:#6e7681"&gt; &lt;/span&gt;&lt;span style="color:#7ee787"&gt;depends_on&lt;/span&gt;:&lt;span style="color:#6e7681"&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;&lt;span style="color:#6e7681"&gt; &lt;/span&gt;- &lt;span style="color:#a5d6ff"&gt;tailscale-sidecar&lt;/span&gt;&lt;span style="color:#6e7681"&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;&lt;span style="color:#6e7681"&gt; &lt;/span&gt;&lt;span style="color:#7ee787"&gt;network_mode&lt;/span&gt;:&lt;span style="color:#6e7681"&gt; &lt;/span&gt;&lt;span style="color:#a5d6ff"&gt;container:tailscale-sidecar&lt;/span&gt;&lt;span style="color:#6e7681"&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;&lt;span style="color:#6e7681"&gt; &lt;/span&gt;&lt;span style="color:#7ee787"&gt;command&lt;/span&gt;:&lt;span style="color:#6e7681"&gt; &lt;/span&gt;&lt;span style="color:#a5d6ff"&gt;sleep infinity&lt;/span&gt;&lt;span style="color:#6e7681"&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;p&gt;Prepare a &lt;code&gt;.env&lt;/code&gt; file in the same directory:&lt;/p&gt;
 &lt;pre tabindex="0"&gt;&lt;code&gt;TS_AUTHKEY=tskey-auth-xxxxx
 TS_EXITNODE=100.x.x.x
-&lt;/code&gt;&lt;/pre&gt;&lt;h2 id="verification" &gt;
-&lt;div&gt;
-&lt;a href="#verification"&gt;
-#
-&lt;/a&gt;
-Verification
-&lt;/div&gt;
-&lt;/h2&gt;
+&lt;/code&gt;&lt;/pre&gt;&lt;h2 id="verification"&gt;&lt;a class="heading-anchor" href="#verification" aria-hidden="true" tabindex="-1"&gt;#&lt;/a&gt; Verification&lt;/h2&gt;
 &lt;p&gt;&lt;code&gt;nicolaka/netshoot&lt;/code&gt; comes with plenty of network tools, perfect for validation:&lt;/p&gt;
-&lt;div class="highlight"&gt;&lt;pre tabindex="0" style="color:#e2e4e5;background-color:#282a36;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;&lt;span style="color:#78787e"&gt;# Check exit IP to confirm traffic goes through the exit node&lt;/span&gt;
-&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;nerdctl &lt;span style="color:#ff5c57"&gt;exec&lt;/span&gt; -it netshoot curl ifconfig.me
+&lt;div class="highlight"&gt;&lt;pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;&lt;span style="color:#8b949e;font-style:italic"&gt;# Check exit IP to confirm traffic goes through the exit node&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;nerdctl exec -it netshoot curl ifconfig.me
 &lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;
-&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;&lt;span style="color:#78787e"&gt;# DNS resolution test&lt;/span&gt;
-&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;nerdctl &lt;span style="color:#ff5c57"&gt;exec&lt;/span&gt; -it netshoot dig google.com
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;&lt;span style="color:#8b949e;font-style:italic"&gt;# DNS resolution test&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;nerdctl exec -it netshoot dig google.com
 &lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;
-&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;&lt;span style="color:#78787e"&gt;# View routing table&lt;/span&gt;
-&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;nerdctl &lt;span style="color:#ff5c57"&gt;exec&lt;/span&gt; -it netshoot ip route show table all
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;&lt;span style="color:#8b949e;font-style:italic"&gt;# View routing table&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;nerdctl exec -it netshoot ip route show table all
 &lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;
-&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;&lt;span style="color:#78787e"&gt;# Packet capture for debugging&lt;/span&gt;
-&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;nerdctl &lt;span style="color:#ff5c57"&gt;exec&lt;/span&gt; -it netshoot tcpdump -i any -n
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;&lt;span style="color:#8b949e;font-style:italic"&gt;# Packet capture for debugging&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;nerdctl exec -it netshoot tcpdump -i any -n
 &lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;
-&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;&lt;span style="color:#78787e"&gt;# Tailscale status checks&lt;/span&gt;
-&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;nerdctl &lt;span style="color:#ff5c57"&gt;exec&lt;/span&gt; -it tailscale-sidecar tailscale status
-&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;nerdctl &lt;span style="color:#ff5c57"&gt;exec&lt;/span&gt; -it tailscale-sidecar tailscale exit-node status
-&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;nerdctl &lt;span style="color:#ff5c57"&gt;exec&lt;/span&gt; -it tailscale-sidecar tailscale ping &amp;lt;exit-node-ip&amp;gt;
-&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;h2 id="debugging-methodology" &gt;
-&lt;div&gt;
-&lt;a href="#debugging-methodology"&gt;
-#
-&lt;/a&gt;
-Debugging Methodology
-&lt;/div&gt;
-&lt;/h2&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;&lt;span style="color:#8b949e;font-style:italic"&gt;# Tailscale status checks&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;nerdctl exec -it tailscale-sidecar tailscale status
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;nerdctl exec -it tailscale-sidecar tailscale exit-node status
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;nerdctl exec -it tailscale-sidecar tailscale ping &amp;lt;exit-node-ip&amp;gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;h2 id="debugging-methodology"&gt;&lt;a class="heading-anchor" href="#debugging-methodology" aria-hidden="true" tabindex="-1"&gt;#&lt;/a&gt; Debugging Methodology&lt;/h2&gt;
 &lt;p&gt;The debugging process itself is worth reviewing. When facing a compound problem like &amp;ldquo;exit node doesn&amp;rsquo;t work&amp;rdquo;, the effective approach is to isolate layer by layer:&lt;/p&gt;
 &lt;ol&gt;
 &lt;li&gt;&lt;strong&gt;Verify tunnel connectivity first:&lt;/strong&gt; &lt;code&gt;tailscale ping&lt;/code&gt; confirms whether the WireGuard tunnel itself works.&lt;/li&gt;
@@ -586,35 +369,14 @@ Debugging Methodology
 &lt;li&gt;&lt;strong&gt;Compare against known-working configs:&lt;/strong&gt; Spotting that a previously working setup had &lt;code&gt;SYS_MODULE&lt;/code&gt; immediately pinpointed the problem.&lt;/li&gt;
 &lt;/ol&gt;
 &lt;p&gt;Each step narrows the scope, avoiding wasted time in the wrong direction.&lt;/p&gt;
-&lt;h2 id="final-thoughts" &gt;
-&lt;div&gt;
-&lt;a href="#final-thoughts"&gt;
-#
-&lt;/a&gt;
-Final Thoughts
-&lt;/div&gt;
-&lt;/h2&gt;
+&lt;h2 id="final-thoughts"&gt;&lt;a class="heading-anchor" href="#final-thoughts" aria-hidden="true" tabindex="-1"&gt;#&lt;/a&gt; Final Thoughts&lt;/h2&gt;
 &lt;p&gt;nerdctl compose has matured as a Docker Compose alternative, but gaps remain in edge-case compatibility. The missing &lt;code&gt;network_mode: service:&lt;/code&gt; support and different container naming conventions are easy migration traps. For Tailscale in containers with exit node routing, &lt;code&gt;SYS_MODULE&lt;/code&gt; and &lt;code&gt;TS_ACCEPT_DNS&lt;/code&gt; are two easily overlooked but essential configurations. Hope this write-up helps anyone hitting the same issues.&lt;/p&gt;</content:encoded><category>Containers</category><category>Networking</category><category>Tech</category><guid isPermaLink="true">https://www.junyi.dev/en/posts/nerdctl-tailscale-sidecar-pitfalls/</guid></item><item><title>From Raspberry Pi to NUC: An Upgrade of My Toy</title><link>https://www.junyi.dev/en/posts/intel-nuc/</link><pubDate>Fri, 05 Sep 2025 13:07:09 +0800</pubDate><author>junyi.h@comp.nus.edu.sg (Junyi Hou)</author><description>
 I replaced the Raspberry Pi 4B I used for lightweight services with an Intel NUC, moving from ARM to x86 and from a TF card to an SSD.</description><content:encoded>&lt;p&gt;I replaced the Raspberry Pi 4B I used for lightweight services with an Intel NUC, moving from ARM to x86 and from a TF card to an SSD.&lt;/p&gt;
-&lt;h2 id="raspberry-pi-pros-and-cons" &gt;
-&lt;div&gt;
-&lt;a href="#raspberry-pi-pros-and-cons"&gt;
-#
-&lt;/a&gt;
-Raspberry Pi: Pros and Cons
-&lt;/div&gt;
-&lt;/h2&gt;
+&lt;h2 id="raspberry-pi-pros-and-cons"&gt;&lt;a class="heading-anchor" href="#raspberry-pi-pros-and-cons" aria-hidden="true" tabindex="-1"&gt;#&lt;/a&gt; Raspberry Pi: Pros and Cons&lt;/h2&gt;
 &lt;p&gt;The Raspberry Pi 4B monitored my home network traffic, ran automation scripts, and occasionally served as a development and test environment. I also configured it to &lt;strong&gt;reboot automatically every Sunday&lt;/strong&gt;.&lt;/p&gt;
-&lt;p&gt;But its shortcomings surfaced as I pushed it further. What worried me most was the reliability of TF‑card storage — even with so‑called “endurance” cards, you can’t fully avoid I/O risks. After I published the article on &lt;a href="https://www.junyi.dev/posts/k3s-101/" target="_blank" rel="noopener noreferrer"&gt;setting up k3s on a Raspberry Pi 5 cluster&lt;/a&gt;, my four‑node cluster ran stably for only a week before one node died due to a sudden flood of I/O errors. Ironically, that node was using a carefully chosen high‑endurance card, which ended up lasting even shorter than the ordinary card in the 4B.&lt;/p&gt;
+&lt;p&gt;But its shortcomings surfaced as I pushed it further. What worried me most was the reliability of TF‑card storage — even with so‑called “endurance” cards, you can’t fully avoid I/O risks. After I published the article on &lt;a href="https://www.junyi.dev/posts/k3s-101/"&gt;setting up k3s on a Raspberry Pi 5 cluster&lt;/a&gt;, my four‑node cluster ran stably for only a week before one node died due to a sudden flood of I/O errors. Ironically, that node was using a carefully chosen high‑endurance card, which ended up lasting even shorter than the ordinary card in the 4B.&lt;/p&gt;
 &lt;p&gt;Compiling larger projects took a long time, and running several services at once sometimes caused stutters. An external SSD could address the storage problem, but I eventually chose to move to a NUC.&lt;/p&gt;
-&lt;h2 id="moving-to-the-nuc" &gt;
-&lt;div&gt;
-&lt;a href="#moving-to-the-nuc"&gt;
-#
-&lt;/a&gt;
-Moving to the NUC
-&lt;/div&gt;
-&lt;/h2&gt;
+&lt;h2 id="moving-to-the-nuc"&gt;&lt;a class="heading-anchor" href="#moving-to-the-nuc" aria-hidden="true" tabindex="-1"&gt;#&lt;/a&gt; Moving to the NUC&lt;/h2&gt;
 &lt;p&gt;The NUC isn&amp;rsquo;t much bigger than a Pi, but its metal shell is noticeably heavier. I installed &lt;a href="https://ubuntu.com/download/desktop" target="_blank" rel="noopener noreferrer"&gt;Ubuntu Desktop 24.04&lt;/a&gt;. The same Go project takes 3 minutes to compile on the Pi and 1 minute on the NUC.&lt;/p&gt;
 &lt;figure&gt;
 &lt;img id="fig1" src="https://www.junyi.dev/posts/intel-nuc/nuc1.jpg" alt="The Intel NUC" max-width="500px" style="border-radius: 10px; box-shadow: 0 0 10px 0 rgba(0, 0, 0, 0.3);" /&gt;
@@ -622,9 +384,9 @@ Moving to the NUC
 &lt;/figure&gt;
 &lt;p&gt;With the built-in SSD, I also feel comfortable running a small database locally. Before, I worried that frequent writes would wear out the TF card.&lt;/p&gt;
 &lt;p&gt;The retired Raspberry Pis will continue serving as edge-computing nodes.&lt;/p&gt;</content:encoded><category>Linux</category><category>Tech</category><guid isPermaLink="true">https://www.junyi.dev/en/posts/intel-nuc/</guid></item><item><title>MacBook Pro M1 Keycap Replacement Guide</title><link>https://www.junyi.dev/en/posts/replace-keyboard/</link><pubDate>Fri, 01 Aug 2025 01:16:29 +0800</pubDate><author>junyi.h@comp.nus.edu.sg (Junyi Hou)</author><description>
-As we all know, once keycaps get greasy and shiny (“oiled”), it&amp;amp;rsquo;s almost impossible to restore them by simply wiping. I once tried sanding the keycaps, but not only did it make things worse, the plastic debris also fell into the gaps between the keys. (You can see my sanded Shift and Space keys in the photo — they look terrible.)
-While some say you can go to an Apple Store to get them replaced1, it&amp;amp;rsquo;s said they only allow a few keycaps to be replaced each time. For someone like me whose entire keyboard is shiny, DIY replacement is clearly the more practical option.
-I&amp;amp;rsquo;m writing this blog post because I found it incredibly difficult to locate a complete guide on how to replace MacBook Pro M1 keycaps. Most of the videos online2 only show how to remove regular letter and number keys. They don&amp;amp;rsquo;t cover the longer keys like Space, Caps Lock, ESC, or the arrow keys. These keys have different internal structures and require a different disassembly approach.</description><content:encoded>&lt;p&gt;As we all know, once keycaps get greasy and shiny (“oiled”), it&amp;rsquo;s almost impossible to restore them by simply wiping. I once tried sanding the keycaps, but not only did it make things worse, the plastic debris also fell into the gaps between the keys. (You can see my sanded &lt;kbd&gt;Shift&lt;/kbd&gt; and &lt;kbd&gt;Space&lt;/kbd&gt; keys in the photo — they look terrible.)&lt;/p&gt;
+As we all know, once keycaps get greasy and shiny (“oiled”), it’s almost impossible to restore them by simply wiping. I once tried sanding the keycaps, but not only did it make things worse, the plastic debris also fell into the gaps between the keys. (You can see my sanded Shift and Space keys in the photo — they look terrible.)
+While some say you can go to an Apple Store to get them replaced1, it’s said they only allow a few keycaps to be replaced each time. For someone like me whose entire keyboard is shiny, DIY replacement is clearly the more practical option.
+I’m writing this blog post because I found it incredibly difficult to locate a complete guide on how to replace MacBook Pro M1 keycaps. Most of the videos online2 only show how to remove regular letter and number keys. They don’t cover the longer keys like Space, Caps Lock, ESC, or the arrow keys. These keys have different internal structures and require a different disassembly approach.</description><content:encoded>&lt;p&gt;As we all know, once keycaps get greasy and shiny (“oiled”), it&amp;rsquo;s almost impossible to restore them by simply wiping. I once tried sanding the keycaps, but not only did it make things worse, the plastic debris also fell into the gaps between the keys. (You can see my sanded &lt;kbd&gt;Shift&lt;/kbd&gt; and &lt;kbd&gt;Space&lt;/kbd&gt; keys in the photo — they look terrible.)&lt;/p&gt;
 &lt;p&gt;While some say you can go to an Apple Store to get them replaced&lt;sup id="fnref:1"&gt;&lt;a href="#fn:1" class="footnote-ref" role="doc-noteref"&gt;1&lt;/a&gt;&lt;/sup&gt;, it&amp;rsquo;s said they only allow a few keycaps to be replaced each time. For someone like me whose &lt;strong&gt;entire keyboard is shiny&lt;/strong&gt;, DIY replacement is clearly the more practical option.&lt;/p&gt;
 &lt;p&gt;I&amp;rsquo;m writing this blog post because I found it incredibly difficult to locate a complete guide on how to replace MacBook Pro M1 keycaps. Most of the videos online&lt;sup id="fnref:2"&gt;&lt;a href="#fn:2" class="footnote-ref" role="doc-noteref"&gt;2&lt;/a&gt;&lt;/sup&gt; only show how to remove regular letter and number keys. They don&amp;rsquo;t cover the longer keys like &lt;kbd&gt;Space&lt;/kbd&gt;, &lt;kbd&gt;Caps Lock&lt;/kbd&gt;, &lt;kbd&gt;ESC&lt;/kbd&gt;, or the arrow keys. These keys have different internal structures and require a different disassembly approach.&lt;/p&gt;
 &lt;figure&gt;
@@ -641,23 +403,9 @@ The full set of keycaps purchased from Taobao
 &lt;/figcaption&gt;
 &lt;/figure&gt;
 &lt;hr&gt;
-&lt;h2 id="removing-the-old-keycaps" &gt;
-&lt;div&gt;
-&lt;a href="#removing-the-old-keycaps"&gt;
-#
-&lt;/a&gt;
-Removing the Old Keycaps
-&lt;/div&gt;
-&lt;/h2&gt;
+&lt;h2 id="removing-the-old-keycaps"&gt;&lt;a class="heading-anchor" href="#removing-the-old-keycaps" aria-hidden="true" tabindex="-1"&gt;#&lt;/a&gt; Removing the Old Keycaps&lt;/h2&gt;
 &lt;p&gt;The MacBook Pro uses a scissor-switch keyboard mechanism, so we need to follow the correct disassembly procedure for scissor-switch keys.&lt;/p&gt;
-&lt;h3 id="regular-key-disassembly" &gt;
-&lt;div&gt;
-&lt;a href="#regular-key-disassembly"&gt;
-##
-&lt;/a&gt;
-Regular Key Disassembly
-&lt;/div&gt;
-&lt;/h3&gt;
+&lt;h3 id="regular-key-disassembly"&gt;&lt;a class="heading-anchor" href="#regular-key-disassembly" aria-hidden="true" tabindex="-1"&gt;#&lt;/a&gt; Regular Key Disassembly&lt;/h3&gt;
 &lt;p&gt;&lt;strong&gt;Steps:&lt;/strong&gt;&lt;/p&gt;
 &lt;ol&gt;
 &lt;li&gt;&lt;strong&gt;Locate the latches&lt;/strong&gt;: Each regular keycap has four clips, one at each corner.&lt;/li&gt;
@@ -676,14 +424,7 @@ Regular Key Disassembly
 &lt;p&gt;To reinstall the keycap, reverse the removal steps: slide the keycap into the top clips first, then press down until it snaps into place.&lt;/p&gt;
 &lt;p&gt;⚠️ Be careful not to press too hard — the plastic components are delicate.&lt;/p&gt;
 &lt;hr&gt;
-&lt;h3 id="long-key-disassembly-eg-shift-caps-lock-esc" &gt;
-&lt;div&gt;
-&lt;a href="#long-key-disassembly-eg-shift-caps-lock-esc"&gt;
-##
-&lt;/a&gt;
-Long Key Disassembly (e.g. Shift, Caps Lock, ESC)
-&lt;/div&gt;
-&lt;/h3&gt;
+&lt;h3 id="long-key-disassembly-eg-shift-caps-lock-esc"&gt;&lt;a class="heading-anchor" href="#long-key-disassembly-eg-shift-caps-lock-esc" aria-hidden="true" tabindex="-1"&gt;#&lt;/a&gt; Long Key Disassembly (e.g. Shift, Caps Lock, ESC)&lt;/h3&gt;
 &lt;p&gt;These larger keys usually contain one or two stabilizer wires (metal bars), making the structure more complex.&lt;/p&gt;
 &lt;p&gt;&lt;strong&gt;Removal Tips:&lt;/strong&gt;&lt;/p&gt;
 &lt;ul&gt;
@@ -717,14 +458,7 @@ Keycap with a single stabilizer wire: first secure the wire, then press the keyc
 &lt;/figcaption&gt;
 &lt;/figure&gt;
 &lt;hr&gt;
-&lt;h3 id="long-key-disassembly-space" &gt;
-&lt;div&gt;
-&lt;a href="#long-key-disassembly-space"&gt;
-##
-&lt;/a&gt;
-Long Key Disassembly (Space)
-&lt;/div&gt;
-&lt;/h3&gt;
+&lt;h3 id="long-key-disassembly-space"&gt;&lt;a class="heading-anchor" href="#long-key-disassembly-space" aria-hidden="true" tabindex="-1"&gt;#&lt;/a&gt; Long Key Disassembly (Space)&lt;/h3&gt;
 &lt;p&gt;&lt;kbd&gt;Space&lt;/kbd&gt; is the longest keycap and is built differently from the other long keys: there is a scissor mechanism at each end, a single rubber dome in the middle, and two stabilizer wires.&lt;/p&gt;
 &lt;p&gt;&lt;strong&gt;Removal Tips:&lt;/strong&gt;&lt;/p&gt;
 &lt;ul&gt;
@@ -754,14 +488,7 @@ Long Key Disassembly (Space)
 Top row: starting from the bottom-right corner and lifting the whole trackpad-side edge of the Space bar, with backlight leaking through the gap. Bottom row: the empty slot with a scissor mechanism at each end and a rubber dome in the middle, and the underside of the keycap with its stabilizer wire
 &lt;/figcaption&gt;
 &lt;/figure&gt;
-&lt;h3 id="short-key-disassembly-arrow-keys" &gt;
-&lt;div&gt;
-&lt;a href="#short-key-disassembly-arrow-keys"&gt;
-##
-&lt;/a&gt;
-Short Key Disassembly (Arrow Keys)
-&lt;/div&gt;
-&lt;/h3&gt;
+&lt;h3 id="short-key-disassembly-arrow-keys"&gt;&lt;a class="heading-anchor" href="#short-key-disassembly-arrow-keys" aria-hidden="true" tabindex="-1"&gt;#&lt;/a&gt; Short Key Disassembly (Arrow Keys)&lt;/h3&gt;
 &lt;ul&gt;
 &lt;li&gt;&lt;strong&gt;Up Arrow&lt;/strong&gt;: First release the left-side clip, then &lt;strong&gt;slide the key to the right&lt;/strong&gt;.&lt;/li&gt;
 &lt;li&gt;&lt;strong&gt;Left/Down/Right Arrows&lt;/strong&gt;: First release the right-side clip, then &lt;strong&gt;slide the key to the left&lt;/strong&gt;.&lt;/li&gt;
@@ -776,14 +503,7 @@ Arrow key structure diagram
 &lt;/figcaption&gt;
 &lt;/figure&gt;
 &lt;hr&gt;
-&lt;h2 id="summary" &gt;
-&lt;div&gt;
-&lt;a href="#summary"&gt;
-#
-&lt;/a&gt;
-Summary
-&lt;/div&gt;
-&lt;/h2&gt;
+&lt;h2 id="summary"&gt;&lt;a class="heading-anchor" href="#summary" aria-hidden="true" tabindex="-1"&gt;#&lt;/a&gt; Summary&lt;/h2&gt;
 &lt;p&gt;Be sure to check &lt;strong&gt;all removed keycaps&lt;/strong&gt; before finishing — I realized I had left two stabilizer wires behind only when I was nearly done.&lt;/p&gt;
 &lt;figure&gt;
 &lt;img src="https://www.junyi.dev/posts/replace-keyboard/final.jpg" style="border-radius:0.5rem; width: 512px"&gt;
@@ -792,14 +512,7 @@ All the old keycaps after removal
 &lt;/figcaption&gt;
 &lt;/figure&gt;
 &lt;hr&gt;
-&lt;h3 id="troubleshooting" &gt;
-&lt;div&gt;
-&lt;a href="#troubleshooting"&gt;
-##
-&lt;/a&gt;
-Troubleshooting
-&lt;/div&gt;
-&lt;/h3&gt;
+&lt;h3 id="troubleshooting"&gt;&lt;a class="heading-anchor" href="#troubleshooting" aria-hidden="true" tabindex="-1"&gt;#&lt;/a&gt; Troubleshooting&lt;/h3&gt;
 &lt;p&gt;&lt;strong&gt;Key doesn’t feel right after reinstallation?&lt;/strong&gt;&lt;/p&gt;
 &lt;ul&gt;
 &lt;li&gt;Check if the stabilizer wire is properly clipped in.&lt;/li&gt;
@@ -817,14 +530,7 @@ Troubleshooting
 &lt;li&gt;Ensure the scissor switch is properly aligned.&lt;/li&gt;
 &lt;/ul&gt;
 &lt;hr&gt;
-&lt;h3 id="pro-tips" &gt;
-&lt;div&gt;
-&lt;a href="#pro-tips"&gt;
-##
-&lt;/a&gt;
-Pro Tips
-&lt;/div&gt;
-&lt;/h3&gt;
+&lt;h3 id="pro-tips"&gt;&lt;a class="heading-anchor" href="#pro-tips" aria-hidden="true" tabindex="-1"&gt;#&lt;/a&gt; Pro Tips&lt;/h3&gt;
 &lt;p&gt;If you&amp;rsquo;re unsure about your dexterity or notice any broken clips or switch parts, it&amp;rsquo;s best to:&lt;/p&gt;
 &lt;ol&gt;
 &lt;li&gt;Contact Apple’s official repair service;&lt;/li&gt;
@@ -845,17 +551,10 @@ Pro Tips
 git-crypt enables transparent encryption and decryption of files in a git repository.
 Here is a demo of how to use git-crypt to encrypt files in a git repository.</description><content:encoded>&lt;p&gt;&lt;code&gt;git-crypt&lt;/code&gt; enables transparent encryption and decryption of files in a git repository.&lt;/p&gt;
 &lt;p&gt;Here is a demo of how to use &lt;code&gt;git-crypt&lt;/code&gt; to encrypt files in a git repository.&lt;/p&gt;
-&lt;p&gt;&lt;img src="https://www.junyi.dev/posts/git-crypt/flow.svg" alt="BasicFlow"&gt;&lt;/p&gt;
-&lt;h2 id="step-1-install-git-crypt" &gt;
-&lt;div&gt;
-&lt;a href="#step-1-install-git-crypt"&gt;
-#
-&lt;/a&gt;
-Step 1: Install git-crypt
-&lt;/div&gt;
-&lt;/h2&gt;
-&lt;div class="highlight"&gt;&lt;pre tabindex="0" style="color:#e2e4e5;background-color:#282a36;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;brew install git-crypt
-&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;git-crypt init &lt;span style="color:#78787e"&gt;# in an initialized git repository&lt;/span&gt;
+&lt;p&gt;&lt;img src="https://www.junyi.dev/posts/git-crypt/flow.svg" alt="BasicFlow" loading="lazy" decoding="async"&gt;&lt;/p&gt;
+&lt;h2 id="step-1-install-git-crypt"&gt;&lt;a class="heading-anchor" href="#step-1-install-git-crypt" aria-hidden="true" tabindex="-1"&gt;#&lt;/a&gt; Step 1: Install git-crypt&lt;/h2&gt;
+&lt;div class="highlight"&gt;&lt;pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;brew install git-crypt
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;git-crypt init &lt;span style="color:#8b949e;font-style:italic"&gt;# in an initialized git repository&lt;/span&gt;
 &lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;p&gt;Specify files to encrypt by creating a .gitattributes file:&lt;/p&gt;
 &lt;pre tabindex="0"&gt;&lt;code class="language-gitattributes" data-lang="gitattributes"&gt;# The config is similar to .gitignore
 accounts/*.bean filter=git-crypt diff=git-crypt
@@ -868,56 +567,21 @@ accounts/*.bean filter=git-crypt diff=git-crypt
 *.json filter=git-crypt diff=git-crypt
 # Making sure that .gitattributes is never encrypted. DON&amp;#39;T TOUCH THAT LINE AND ONE BELOW
 .gitattributes !filter !diff
-&lt;/code&gt;&lt;/pre&gt;&lt;h2 id="step-2-add-files" &gt;
-&lt;div&gt;
-&lt;a href="#step-2-add-files"&gt;
-#
-&lt;/a&gt;
-Step 2: Add files
-&lt;/div&gt;
-&lt;/h2&gt;
-&lt;div class="highlight"&gt;&lt;pre tabindex="0" style="color:#e2e4e5;background-color:#282a36;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;git add .
-&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;git commit -m &lt;span style="color:#5af78e"&gt;&amp;#34;Add git-crypt&amp;#34;&lt;/span&gt;
+&lt;/code&gt;&lt;/pre&gt;&lt;h2 id="step-2-add-files"&gt;&lt;a class="heading-anchor" href="#step-2-add-files" aria-hidden="true" tabindex="-1"&gt;#&lt;/a&gt; Step 2: Add files&lt;/h2&gt;
+&lt;div class="highlight"&gt;&lt;pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;git add .
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;git commit -m &lt;span style="color:#a5d6ff"&gt;&amp;#34;Add git-crypt&amp;#34;&lt;/span&gt;
 &lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;git push
-&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;h2 id="step-3-check-git-crypt-status" &gt;
-&lt;div&gt;
-&lt;a href="#step-3-check-git-crypt-status"&gt;
-#
-&lt;/a&gt;
-Step 3: Check git-crypt status
-&lt;/div&gt;
-&lt;/h2&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;h2 id="step-3-check-git-crypt-status"&gt;&lt;a class="heading-anchor" href="#step-3-check-git-crypt-status" aria-hidden="true" tabindex="-1"&gt;#&lt;/a&gt; Step 3: Check git-crypt status&lt;/h2&gt;
 &lt;ul&gt;
 &lt;li&gt;&lt;code&gt;git-crypt status -e&lt;/code&gt; Show encrypted files only&lt;/li&gt;
 &lt;li&gt;&lt;code&gt;git-crypt status -u&lt;/code&gt; Show unencrypted files only&lt;/li&gt;
 &lt;li&gt;&lt;code&gt;git-crypt status -f&lt;/code&gt; Fix problems with the repository&lt;/li&gt;
 &lt;/ul&gt;
-&lt;h2 id="results" &gt;
-&lt;div&gt;
-&lt;a href="#results"&gt;
-#
-&lt;/a&gt;
-Results
-&lt;/div&gt;
-&lt;/h2&gt;
+&lt;h2 id="results"&gt;&lt;a class="heading-anchor" href="#results" aria-hidden="true" tabindex="-1"&gt;#&lt;/a&gt; Results&lt;/h2&gt;
 &lt;p&gt;The beancount file is encrypted.&lt;/p&gt;
-&lt;p&gt;&lt;img src="https://www.junyi.dev/posts/git-crypt/image-1.png" alt="Alt text"&gt;&lt;/p&gt;
-&lt;h2 id="subsequent-updates" &gt;
-&lt;div&gt;
-&lt;a href="#subsequent-updates"&gt;
-#
-&lt;/a&gt;
-Subsequent Updates
-&lt;/div&gt;
-&lt;/h2&gt;
-&lt;h3 id="update-on-january-30-fuck" &gt;
-&lt;div&gt;
-&lt;a href="#update-on-january-30-fuck"&gt;
-##
-&lt;/a&gt;
-Update on January 30, FUCK
-&lt;/div&gt;
-&lt;/h3&gt;
+&lt;p&gt;&lt;img src="https://www.junyi.dev/posts/git-crypt/image-1.png" alt="Alt text" width="1930" height="1118" loading="lazy" decoding="async"&gt;&lt;/p&gt;
+&lt;h2 id="subsequent-updates"&gt;&lt;a class="heading-anchor" href="#subsequent-updates" aria-hidden="true" tabindex="-1"&gt;#&lt;/a&gt; Subsequent Updates&lt;/h2&gt;
+&lt;h3 id="update-on-january-30-fuck"&gt;&lt;a class="heading-anchor" href="#update-on-january-30-fuck" aria-hidden="true" tabindex="-1"&gt;#&lt;/a&gt; Update on January 30, FUCK&lt;/h3&gt;
 &lt;p&gt;&lt;strong&gt;TL;DR&lt;/strong&gt;&lt;/p&gt;
 &lt;p&gt;I messed around and locked myself out.&lt;/p&gt;
 &lt;p&gt;&lt;strong&gt;Detail&lt;/strong&gt;&lt;/p&gt;

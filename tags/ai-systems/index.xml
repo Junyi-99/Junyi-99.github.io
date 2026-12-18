@@ -1,63 +1,28 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:media="http://search.yahoo.com/mrss/" xmlns:content="http://purl.org/rss/1.0/modules/content/"><channel><title>Junyi's Lab</title><link>https://www.junyi.dev/</link><description>Recent blog posts on Junyi's Lab</description><generator>Hugo (https://gohugo.io)</generator><language>zh-cn</language><managingEditor>junyi.h@comp.nus.edu.sg (Junyi Hou)</managingEditor><webMaster>junyi.h@comp.nus.edu.sg (Junyi Hou)</webMaster><lastBuildDate>Wed, 10 Jun 2026 15:26:00 +0800</lastBuildDate><atom:link href="https://www.junyi.dev/tags/ai-systems/index.xml" rel="self" type="application/rss+xml"/><item><title>Claude Code 在 tmux 里要求重新登录？八成是 macOS Keychain 的锅</title><link>https://www.junyi.dev/posts/tmux-keychain/</link><pubDate>Fri, 03 Apr 2026 00:00:00 +0800</pubDate><author>junyi.h@comp.nus.edu.sg (Junyi Hou)</author><description>
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:media="http://search.yahoo.com/mrss/" xmlns:content="http://purl.org/rss/1.0/modules/content/"><channel><title>Junyi’s Lab</title><link>https://www.junyi.dev/tags/ai-systems/</link><description>AI Systems - Junyi’s Lab 的最新文章</description><generator>Hugo (https://gohugo.io)</generator><language>zh-cn</language><managingEditor>junyi.h@comp.nus.edu.sg (Junyi Hou)</managingEditor><webMaster>junyi.h@comp.nus.edu.sg (Junyi Hou)</webMaster><lastBuildDate>Wed, 10 Jun 2026 15:26:00 +0800</lastBuildDate><atom:link href="https://www.junyi.dev/tags/ai-systems/index.xml" rel="self" type="application/rss+xml"/><item><title>Claude Code 在 tmux 里要求重新登录？八成是 macOS Keychain 的锅</title><link>https://www.junyi.dev/posts/tmux-keychain/</link><pubDate>Fri, 03 Apr 2026 00:00:00 +0800</pubDate><author>junyi.h@comp.nus.edu.sg (Junyi Hou)</author><description>
 终端里 claude 好好的，Team Account 也认得，进了 tmux 就让我重新登录。折腾了一会儿才发现是 macOS Security Session 的老问题。</description><content:encoded>&lt;p&gt;终端里 &lt;code&gt;claude&lt;/code&gt; 好好的，Team Account 也认得，进了 tmux 就让我重新登录。折腾了一会儿才发现是 macOS Security Session 的老问题。&lt;/p&gt;
-&lt;h2 id="现象" &gt;
-&lt;div&gt;
-&lt;a href="#%e7%8e%b0%e8%b1%a1"&gt;
-#
-&lt;/a&gt;
-现象
-&lt;/div&gt;
-&lt;/h2&gt;
+&lt;h2 id="现象"&gt;&lt;a class="heading-anchor" href="#%e7%8e%b0%e8%b1%a1" aria-hidden="true" tabindex="-1"&gt;#&lt;/a&gt; 现象&lt;/h2&gt;
 &lt;p&gt;Ghostty 里直接跑 &lt;code&gt;claude&lt;/code&gt;，没问题。tmux 里跑，要求登录。&lt;/p&gt;
 &lt;details&gt;
 &lt;summary&gt;排查过程（点击展开）&lt;/summary&gt;
-&lt;h3 id="环境变量" &gt;
-&lt;div&gt;
-&lt;a href="#%e7%8e%af%e5%a2%83%e5%8f%98%e9%87%8f"&gt;
-##
-&lt;/a&gt;
-环境变量？
-&lt;/div&gt;
-&lt;/h3&gt;
+&lt;h3 id="环境变量"&gt;&lt;a class="heading-anchor" href="#%e7%8e%af%e5%a2%83%e5%8f%98%e9%87%8f" aria-hidden="true" tabindex="-1"&gt;#&lt;/a&gt; 环境变量？&lt;/h3&gt;
 &lt;p&gt;第一反应是 tmux 里环境变量不一样。&lt;/p&gt;
-&lt;div class="highlight"&gt;&lt;pre tabindex="0" style="color:#e2e4e5;background-color:#282a36;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;env | grep -iE &lt;span style="color:#5af78e"&gt;&amp;#39;claude|anthropic&amp;#39;&lt;/span&gt;
+&lt;div class="highlight"&gt;&lt;pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;env | grep -iE &lt;span style="color:#a5d6ff"&gt;&amp;#39;claude|anthropic&amp;#39;&lt;/span&gt;
 &lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;p&gt;两边都没有。Claude Code 认证不存环境变量。&lt;/p&gt;
-&lt;h3 id="配置文件" &gt;
-&lt;div&gt;
-&lt;a href="#%e9%85%8d%e7%bd%ae%e6%96%87%e4%bb%b6"&gt;
-##
-&lt;/a&gt;
-配置文件？
-&lt;/div&gt;
-&lt;/h3&gt;
-&lt;div class="highlight"&gt;&lt;pre tabindex="0" style="color:#e2e4e5;background-color:#282a36;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;cat ~/.claude/.credentials.json 2&amp;gt;/dev/null &lt;span style="color:#ff6ac1"&gt;||&lt;/span&gt; &lt;span style="color:#ff5c57"&gt;echo&lt;/span&gt; &lt;span style="color:#5af78e"&gt;&amp;#34;no credentials file&amp;#34;&lt;/span&gt;
+&lt;h3 id="配置文件"&gt;&lt;a class="heading-anchor" href="#%e9%85%8d%e7%bd%ae%e6%96%87%e4%bb%b6" aria-hidden="true" tabindex="-1"&gt;#&lt;/a&gt; 配置文件？&lt;/h3&gt;
+&lt;div class="highlight"&gt;&lt;pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;cat ~/.claude/.credentials.json 2&amp;gt;/dev/null &lt;span style="color:#ff7b72;font-weight:bold"&gt;||&lt;/span&gt; echo &lt;span style="color:#a5d6ff"&gt;&amp;#34;no credentials file&amp;#34;&lt;/span&gt;
 &lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;p&gt;也没有。不在文件系统里。&lt;/p&gt;
-&lt;h3 id="keychain" &gt;
-&lt;div&gt;
-&lt;a href="#keychain"&gt;
-##
-&lt;/a&gt;
-Keychain
-&lt;/div&gt;
-&lt;/h3&gt;
-&lt;div class="highlight"&gt;&lt;pre tabindex="0" style="color:#e2e4e5;background-color:#282a36;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;security dump-keychain 2&amp;gt;&amp;amp;&lt;span style="color:#ff9f43"&gt;1&lt;/span&gt; | grep -i -A3 &lt;span style="color:#5af78e"&gt;&amp;#39;claude\|anthropic&amp;#39;&lt;/span&gt;
+&lt;h3 id="keychain"&gt;&lt;a class="heading-anchor" href="#keychain" aria-hidden="true" tabindex="-1"&gt;#&lt;/a&gt; Keychain&lt;/h3&gt;
+&lt;div class="highlight"&gt;&lt;pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;security dump-keychain 2&amp;gt;&amp;amp;&lt;span style="color:#a5d6ff"&gt;1&lt;/span&gt; | grep -i -A3 &lt;span style="color:#a5d6ff"&gt;&amp;#39;claude\|anthropic&amp;#39;&lt;/span&gt;
 &lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;p&gt;找到了，存在 macOS Keychain 里，service name 是 &lt;code&gt;Claude Code-credentials&lt;/code&gt;：&lt;/p&gt;
 &lt;pre tabindex="0"&gt;&lt;code&gt;0x00000007 &amp;lt;blob&amp;gt;=&amp;#34;Claude Code-credentials&amp;#34;
 &amp;#34;acct&amp;#34;&amp;lt;blob&amp;gt;=&amp;#34;junyi&amp;#34;
 &amp;#34;svce&amp;#34;&amp;lt;blob&amp;gt;=&amp;#34;Claude Code-credentials&amp;#34;
 keychain: &amp;#34;/Users/junyi/Library/Keychains/login.keychain-db&amp;#34;
 &lt;/code&gt;&lt;/pre&gt;&lt;p&gt;然后试了下：&lt;/p&gt;
-&lt;div class="highlight"&gt;&lt;pre tabindex="0" style="color:#e2e4e5;background-color:#282a36;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;security find-generic-password -s &lt;span style="color:#5af78e"&gt;&amp;#34;Claude Code-credentials&amp;#34;&lt;/span&gt; -a &lt;span style="color:#5af78e"&gt;&amp;#34;junyi&amp;#34;&lt;/span&gt; -w
+&lt;div class="highlight"&gt;&lt;pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;security find-generic-password -s &lt;span style="color:#a5d6ff"&gt;&amp;#34;Claude Code-credentials&amp;#34;&lt;/span&gt; -a &lt;span style="color:#a5d6ff"&gt;&amp;#34;junyi&amp;#34;&lt;/span&gt; -w
 &lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;p&gt;终端里能输出 token，tmux 里报错。问题在这。&lt;/p&gt;
 &lt;/details&gt;
-&lt;h2 id="为什么" &gt;
-&lt;div&gt;
-&lt;a href="#%e4%b8%ba%e4%bb%80%e4%b9%88"&gt;
-#
-&lt;/a&gt;
-为什么
-&lt;/div&gt;
-&lt;/h2&gt;
+&lt;h2 id="为什么"&gt;&lt;a class="heading-anchor" href="#%e4%b8%ba%e4%bb%80%e4%b9%88" aria-hidden="true" tabindex="-1"&gt;#&lt;/a&gt; 为什么&lt;/h2&gt;
 &lt;p&gt;macOS 的 Keychain 访问绑在 &lt;strong&gt;Security Session&lt;/strong&gt; 上，底层对应的是 Bootstrap Namespace。你开终端窗口的时候，进程会挂到当前用户的 &lt;strong&gt;Aqua session&lt;/strong&gt;，Keychain 就是通过这个 session 解锁的。&lt;/p&gt;
 &lt;p&gt;但 &lt;code&gt;tmux server&lt;/code&gt; 是个常驻后台进程，第一次 &lt;code&gt;tmux new&lt;/code&gt; 的时候启动，之后就一直活着。你后面 &lt;code&gt;tmux attach&lt;/code&gt; 的时候，tmux server fork 出来的 shell 继承的是 &lt;strong&gt;server 启动时的那个旧 session&lt;/strong&gt;，不是你当前的 Aqua session。&lt;/p&gt;
 &lt;pre tabindex="0"&gt;&lt;code&gt;正常终端:
@@ -67,32 +32,18 @@ Ghostty → attach → tmux server (旧进程)
 → fork shell → 继承旧 session
 → ❌ 读不了 Keychain
 &lt;/code&gt;&lt;/pre&gt;&lt;p&gt;&lt;code&gt;pbcopy&lt;/code&gt;/&lt;code&gt;pbpaste&lt;/code&gt; 在 tmux 里挂掉也是这个原因。&lt;/p&gt;
-&lt;h2 id="修复" &gt;
-&lt;div&gt;
-&lt;a href="#%e4%bf%ae%e5%a4%8d"&gt;
-#
-&lt;/a&gt;
-修复
-&lt;/div&gt;
-&lt;/h2&gt;
+&lt;h2 id="修复"&gt;&lt;a class="heading-anchor" href="#%e4%bf%ae%e5%a4%8d" aria-hidden="true" tabindex="-1"&gt;#&lt;/a&gt; 修复&lt;/h2&gt;
 &lt;p&gt;装 &lt;code&gt;reattach-to-user-namespace&lt;/code&gt;，让 tmux 里的进程重新接入当前用户的 Aqua session：&lt;/p&gt;
-&lt;div class="highlight"&gt;&lt;pre tabindex="0" style="color:#e2e4e5;background-color:#282a36;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;brew install reattach-to-user-namespace
+&lt;div class="highlight"&gt;&lt;pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;brew install reattach-to-user-namespace
 &lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;p&gt;&lt;code&gt;~/.tmux.conf&lt;/code&gt; 加一行：&lt;/p&gt;
-&lt;div class="highlight"&gt;&lt;pre tabindex="0" style="color:#e2e4e5;background-color:#282a36;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;set-option -g default-command &lt;span style="color:#5af78e"&gt;&amp;#34;reattach-to-user-namespace -l &lt;/span&gt;&lt;span style="color:#5af78e"&gt;${&lt;/span&gt;&lt;span style="color:#ff5c57"&gt;SHELL&lt;/span&gt;&lt;span style="color:#5af78e"&gt;}&lt;/span&gt;&lt;span style="color:#5af78e"&gt;&amp;#34;&lt;/span&gt;
+&lt;div class="highlight"&gt;&lt;pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;set-option -g default-command &lt;span style="color:#a5d6ff"&gt;&amp;#34;reattach-to-user-namespace -l &lt;/span&gt;&lt;span style="color:#a5d6ff"&gt;${&lt;/span&gt;&lt;span style="color:#79c0ff"&gt;SHELL&lt;/span&gt;&lt;span style="color:#a5d6ff"&gt;}&lt;/span&gt;&lt;span style="color:#a5d6ff"&gt;&amp;#34;&lt;/span&gt;
 &lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;p&gt;然后&lt;strong&gt;杀掉整个 tmux server 重开&lt;/strong&gt;。kill-session 没用，新 window 也没用，都还是从旧 server fork 的：&lt;/p&gt;
-&lt;div class="highlight"&gt;&lt;pre tabindex="0" style="color:#e2e4e5;background-color:#282a36;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;tmux kill-server
+&lt;div class="highlight"&gt;&lt;pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;tmux kill-server
 &lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;tmux new -s main
 &lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;p&gt;验证：&lt;/p&gt;
-&lt;div class="highlight"&gt;&lt;pre tabindex="0" style="color:#e2e4e5;background-color:#282a36;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;security find-generic-password -s &lt;span style="color:#5af78e"&gt;&amp;#34;Claude Code-credentials&amp;#34;&lt;/span&gt; -a &lt;span style="color:#5af78e"&gt;&amp;#34;&lt;/span&gt;&lt;span style="color:#ff5c57"&gt;$USER&lt;/span&gt;&lt;span style="color:#5af78e"&gt;&amp;#34;&lt;/span&gt; -w 2&amp;gt;&amp;amp;&lt;span style="color:#ff9f43"&gt;1&lt;/span&gt; | head -c &lt;span style="color:#ff9f43"&gt;50&lt;/span&gt;
+&lt;div class="highlight"&gt;&lt;pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;security find-generic-password -s &lt;span style="color:#a5d6ff"&gt;&amp;#34;Claude Code-credentials&amp;#34;&lt;/span&gt; -a &lt;span style="color:#a5d6ff"&gt;&amp;#34;&lt;/span&gt;&lt;span style="color:#79c0ff"&gt;$USER&lt;/span&gt;&lt;span style="color:#a5d6ff"&gt;&amp;#34;&lt;/span&gt; -w 2&amp;gt;&amp;amp;&lt;span style="color:#a5d6ff"&gt;1&lt;/span&gt; | head -c &lt;span style="color:#a5d6ff"&gt;50&lt;/span&gt;
 &lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;p&gt;能输出 token 就说明通了。&lt;/p&gt;
-&lt;h2 id="顺带一提" &gt;
-&lt;div&gt;
-&lt;a href="#%e9%a1%ba%e5%b8%a6%e4%b8%80%e6%8f%90"&gt;
-#
-&lt;/a&gt;
-顺带一提
-&lt;/div&gt;
-&lt;/h2&gt;
+&lt;h2 id="顺带一提"&gt;&lt;a class="heading-anchor" href="#%e9%a1%ba%e5%b8%a6%e4%b8%80%e6%8f%90" aria-hidden="true" tabindex="-1"&gt;#&lt;/a&gt; 顺带一提&lt;/h2&gt;
 &lt;p&gt;tmux 里这些问题多半也是同一个原因：&lt;/p&gt;
 &lt;ul&gt;
 &lt;li&gt;&lt;code&gt;pbcopy&lt;/code&gt;/&lt;code&gt;pbpaste&lt;/code&gt; 不工作&lt;/li&gt;
@@ -105,63 +56,21 @@ Ghostty → attach → tmux server (旧进程)
 我日常主要在用 Claude Code、Google Gemini CLI 和 Moonshot Kimi Code。一开始也是把它们当独立工具用，后来发现这样太浪费了，因为它们各有各的长板，如果让它们根据各自的优势互相配合、互相委派任务，效果会好很多。我把这个思路叫做 Agent Mesh。</description><content:encoded>&lt;p&gt;现在 AI 编程助手越来越多，从聊天框一路卷到了跑在命令行里的 Agent。用了一圈下来，我最大的感受是：&lt;strong&gt;没有哪个 Agent 能在所有方面都做到最好。&lt;/strong&gt;&lt;/p&gt;
 &lt;p&gt;我日常主要在用 &lt;strong&gt;Claude Code&lt;/strong&gt;、&lt;strong&gt;Google Gemini CLI&lt;/strong&gt; 和 &lt;strong&gt;Moonshot Kimi Code&lt;/strong&gt;。一开始也是把它们当独立工具用，后来发现这样太浪费了，因为它们各有各的长板，如果让它们根据各自的优势互相配合、互相委派任务，效果会好很多。我把这个思路叫做 &lt;strong&gt;Agent Mesh&lt;/strong&gt;。&lt;/p&gt;
 &lt;hr&gt;
-&lt;h2 id="核心角色我的观察和真实体验" &gt;
-&lt;div&gt;
-&lt;a href="#%e6%a0%b8%e5%bf%83%e8%a7%92%e8%89%b2%e6%88%91%e7%9a%84%e8%a7%82%e5%af%9f%e5%92%8c%e7%9c%9f%e5%ae%9e%e4%bd%93%e9%aa%8c"&gt;
-#
-&lt;/a&gt;
-核心角色：我的观察和真实体验
-&lt;/div&gt;
-&lt;/h2&gt;
-&lt;h3 id="claude-code规划与执行" &gt;
-&lt;div&gt;
-&lt;a href="#claude-code%e8%a7%84%e5%88%92%e4%b8%8e%e6%89%a7%e8%a1%8c"&gt;
-##
-&lt;/a&gt;
-Claude Code：规划与执行
-&lt;/div&gt;
-&lt;/h3&gt;
+&lt;h2 id="核心角色我的观察和真实体验"&gt;&lt;a class="heading-anchor" href="#%e6%a0%b8%e5%bf%83%e8%a7%92%e8%89%b2%e6%88%91%e7%9a%84%e8%a7%82%e5%af%9f%e5%92%8c%e7%9c%9f%e5%ae%9e%e4%bd%93%e9%aa%8c" aria-hidden="true" tabindex="-1"&gt;#&lt;/a&gt; 核心角色：我的观察和真实体验&lt;/h2&gt;
+&lt;h3 id="claude-code规划与执行"&gt;&lt;a class="heading-anchor" href="#claude-code%e8%a7%84%e5%88%92%e4%b8%8e%e6%89%a7%e8%a1%8c" aria-hidden="true" tabindex="-1"&gt;#&lt;/a&gt; Claude Code：规划与执行&lt;/h3&gt;
 &lt;p&gt;我主要用 Claude Code 创建项目和重构代码。它能遍历文件、运行 bash、修复编译错误，接着执行下一步。我已经在所有服务器上安装了它。短板是幻觉，尤其是在生成大段文档、或者引用它没吃透的大型系统时，它会编东西出来。&lt;/p&gt;
-&lt;h3 id="gemini-cli大数据吞吐者与幻觉检查员" &gt;
-&lt;div&gt;
-&lt;a href="#gemini-cli%e5%a4%a7%e6%95%b0%e6%8d%ae%e5%90%9e%e5%90%90%e8%80%85%e4%b8%8e%e5%b9%bb%e8%a7%89%e6%a3%80%e6%9f%a5%e5%91%98"&gt;
-##
-&lt;/a&gt;
-Gemini CLI：大数据吞吐者与“幻觉检查员”
-&lt;/div&gt;
-&lt;/h3&gt;
+&lt;h3 id="gemini-cli大数据吞吐者与幻觉检查员"&gt;&lt;a class="heading-anchor" href="#gemini-cli%e5%a4%a7%e6%95%b0%e6%8d%ae%e5%90%9e%e5%90%90%e8%80%85%e4%b8%8e%e5%b9%bb%e8%a7%89%e6%a3%80%e6%9f%a5%e5%91%98" aria-hidden="true" tabindex="-1"&gt;#&lt;/a&gt; Gemini CLI：大数据吞吐者与“幻觉检查员”&lt;/h3&gt;
 &lt;p&gt;Gemini 最大的优势是那个 200 万 Token 的上下文窗口。实测下来，它真的能一口气吞掉整个仓库、很长很长的错误日志，我试过几百 K 的那种。正因为它能把整个宏观上下文都装进脑子里，它天然就是比较好的审计者。当 Claude Code 生成了一个出色但可能存在幻觉的代码方案时，可以调用 Gemini 进行大规模跨文件验证。&lt;/p&gt;
-&lt;h3 id="kimi-code深度推理者与数据挖掘者待评估" &gt;
-&lt;div&gt;
-&lt;a href="#kimi-code%e6%b7%b1%e5%ba%a6%e6%8e%a8%e7%90%86%e8%80%85%e4%b8%8e%e6%95%b0%e6%8d%ae%e6%8c%96%e6%8e%98%e8%80%85%e5%be%85%e8%af%84%e4%bc%b0"&gt;
-##
-&lt;/a&gt;
-Kimi Code：深度推理者与数据挖掘者，待评估
-&lt;/div&gt;
-&lt;/h3&gt;
+&lt;h3 id="kimi-code深度推理者与数据挖掘者待评估"&gt;&lt;a class="heading-anchor" href="#kimi-code%e6%b7%b1%e5%ba%a6%e6%8e%a8%e7%90%86%e8%80%85%e4%b8%8e%e6%95%b0%e6%8d%ae%e6%8c%96%e6%8e%98%e8%80%85%e5%be%85%e8%af%84%e4%bc%b0" aria-hidden="true" tabindex="-1"&gt;#&lt;/a&gt; Kimi Code：深度推理者与数据挖掘者，待评估&lt;/h3&gt;
 &lt;p&gt;Kimi Code 走的是一条完全不同的路。它底层是 K2.5 的&amp;quot;长思考&amp;quot;模型 k0，走显式思维链，路子类似 OpenAI o1，再加上&amp;quot;Agentic Swarm&amp;quot;的玩法，理论上可以拉起一堆子 Agent 去网上多跳检索文档，或者死磕那种深度嵌套的算法难题。不过我得打个问号：Claude 和 Gemini 我是每天在用的，它们的能力边界我心里有数，但 Kimi 在&amp;quot;数据挖掘&amp;quot;和&amp;quot;深度推理&amp;quot;上到底比其他两个强多少，说实话我目前主要是看它架构上的宣称，还没做过严格的对比评估。所以目前它在这块只能说占了一个理论上的生态位。&lt;/p&gt;
 &lt;hr&gt;
-&lt;h2 id="我理想中的-agent-mesh-长什么样" &gt;
-&lt;div&gt;
-&lt;a href="#%e6%88%91%e7%90%86%e6%83%b3%e4%b8%ad%e7%9a%84-agent-mesh-%e9%95%bf%e4%bb%80%e4%b9%88%e6%a0%b7"&gt;
-#
-&lt;/a&gt;
-我理想中的 Agent Mesh 长什么样
-&lt;/div&gt;
-&lt;/h2&gt;
-&lt;p&gt;&lt;img src="https://www.junyi.dev/posts/agent-mesh/diagram.svg" alt="Agent Mesh 工作流示意图"&gt;&lt;/p&gt;
+&lt;h2 id="我理想中的-agent-mesh-长什么样"&gt;&lt;a class="heading-anchor" href="#%e6%88%91%e7%90%86%e6%83%b3%e4%b8%ad%e7%9a%84-agent-mesh-%e9%95%bf%e4%bb%80%e4%b9%88%e6%a0%b7" aria-hidden="true" tabindex="-1"&gt;#&lt;/a&gt; 我理想中的 Agent Mesh 长什么样&lt;/h2&gt;
+&lt;p&gt;&lt;img src="https://www.junyi.dev/posts/agent-mesh/diagram.svg" alt="Agent Mesh 工作流示意图" loading="lazy" decoding="async"&gt;&lt;/p&gt;
 &lt;p&gt;大部分时候 Claude Code 是干活的主力，代码基本都是它在写。但它遇到吃不下的大上下文时，比如我要重构一个模块但不知道会影响那 50 万行老代码的哪些地方，就丢给 Gemini，让它把整个仓库读一遍，告诉我影响范围。&lt;/p&gt;
 &lt;p&gt;反过来，Claude 执行完一份重构计划，我也会让 Gemini 拿着去跟实际项目文件交叉比对，看看有没有幻觉或坏掉的依赖。如果 Gemini 在审计过程中碰到特别硬的算法问题，还可以转手给 Kimi Code 去长考。&lt;/p&gt;
 &lt;p&gt;Kimi 想完之后也不直接改文件，而是把结论交回给 Claude Code，让 Claude 去落地执行。整个流程就是这样一个环：各自干各自最擅长的，结果互相流转。&lt;/p&gt;
 &lt;hr&gt;
-&lt;h2 id="隐形因素agent-架构-vs-基座模型" &gt;
-&lt;div&gt;
-&lt;a href="#%e9%9a%90%e5%bd%a2%e5%9b%a0%e7%b4%a0agent-%e6%9e%b6%e6%9e%84-vs-%e5%9f%ba%e5%ba%a7%e6%a8%a1%e5%9e%8b"&gt;
-#
-&lt;/a&gt;
-隐形因素：Agent 架构 vs 基座模型
-&lt;/div&gt;
-&lt;/h2&gt;
+&lt;h2 id="隐形因素agent-架构-vs-基座模型"&gt;&lt;a class="heading-anchor" href="#%e9%9a%90%e5%bd%a2%e5%9b%a0%e7%b4%a0agent-%e6%9e%b6%e6%9e%84-vs-%e5%9f%ba%e5%ba%a7%e6%a8%a1%e5%9e%8b" aria-hidden="true" tabindex="-1"&gt;#&lt;/a&gt; 隐形因素：Agent 架构 vs 基座模型&lt;/h2&gt;
 &lt;p&gt;组合这些 Agent 时，我会同时看&lt;strong&gt;基座模型和工具的执行流程&lt;/strong&gt;。&lt;/p&gt;
 &lt;p&gt;例如，Anthropic 的 Claude 3.5 Sonnet 可以在多个环境中使用：&lt;/p&gt;
 &lt;ol&gt;
@@ -172,23 +81,9 @@ Kimi Code：深度推理者与数据挖掘者，待评估
 &lt;/ol&gt;
 &lt;p&gt;在我用过的工程工作流里，即使使用相同模型，不同工具的执行体验也有差别。Claude Code 的文件操作、命令执行和错误恢复配合起来更顺手。&lt;/p&gt;
 &lt;hr&gt;
-&lt;h2 id="社区里的类似探索" &gt;
-&lt;div&gt;
-&lt;a href="#%e7%a4%be%e5%8c%ba%e9%87%8c%e7%9a%84%e7%b1%bb%e4%bc%bc%e6%8e%a2%e7%b4%a2"&gt;
-#
-&lt;/a&gt;
-社区里的类似探索
-&lt;/div&gt;
-&lt;/h2&gt;
+&lt;h2 id="社区里的类似探索"&gt;&lt;a class="heading-anchor" href="#%e7%a4%be%e5%8c%ba%e9%87%8c%e7%9a%84%e7%b1%bb%e4%bc%bc%e6%8e%a2%e7%b4%a2" aria-hidden="true" tabindex="-1"&gt;#&lt;/a&gt; 社区里的类似探索&lt;/h2&gt;
 &lt;p&gt;写完这篇之后，我发现社区里已经有人在做类似的事情。&lt;strong&gt;&lt;a href="https://github.com/humania-org/humanize" target="_blank" rel="noopener noreferrer"&gt;Humanize&lt;/a&gt;&lt;/strong&gt; 是一个 Claude Code 插件，它实现了一个叫 &lt;strong&gt;RLCR&lt;/strong&gt; 的工作流，全称 Ralph-Loop with Codex Review：Claude 负责写代码，Codex 独立审查，发现问题就打回去重做，循环往复直到通过为止。核心思路和 Agent Mesh 一样，让架构上不同的 AI 各司其职，通过 work-feedback loop 不断迭代，而不是指望一个模型一次搞定所有事。&lt;/p&gt;
 &lt;hr&gt;
-&lt;h2 id="写在最后" &gt;
-&lt;div&gt;
-&lt;a href="#%e5%86%99%e5%9c%a8%e6%9c%80%e5%90%8e"&gt;
-#
-&lt;/a&gt;
-写在最后
-&lt;/div&gt;
-&lt;/h2&gt;
+&lt;h2 id="写在最后"&gt;&lt;a class="heading-anchor" href="#%e5%86%99%e5%9c%a8%e6%9c%80%e5%90%8e" aria-hidden="true" tabindex="-1"&gt;#&lt;/a&gt; 写在最后&lt;/h2&gt;
 &lt;p&gt;除了给同一个模型分配不同角色，我也会考虑模型本身和 Agent 工作方式的差异。&lt;strong&gt;&lt;a href="https://github.com/Xtra-Computing/LLM-DNA" target="_blank" rel="noopener noreferrer"&gt;LLM-DNA&lt;/a&gt;&lt;/strong&gt; 是一个分析语言模型之间进化关系和功能差异的研究框架，已在 &lt;a href="https://openreview.net/forum?id=UIxHaAqFqQ" target="_blank" rel="noopener noreferrer"&gt;ICLR'26&lt;/a&gt; 以 Oral 形式发表，可以用来观察模型之间的差异。&lt;/p&gt;
 &lt;p&gt;在我的项目里，&lt;strong&gt;Claude Code 和 Gemini CLI 配合起来最顺手&lt;/strong&gt;：Claude 负责写代码和执行，Gemini 负责结合整个仓库检查改动。&lt;/p&gt;</content:encoded><category>AI Systems</category><category>LLM Inference</category><category>Tech</category><guid isPermaLink="true">https://www.junyi.dev/posts/agent-mesh/</guid></item></channel></rss>

@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:media="http://search.yahoo.com/mrss/" xmlns:content="http://purl.org/rss/1.0/modules/content/"><channel><title>Junyi's Lab</title><link>https://www.junyi.dev/</link><description>Recent blog posts on Junyi's Lab</description><generator>Hugo (https://gohugo.io)</generator><language>zh-cn</language><managingEditor>junyi.h@comp.nus.edu.sg (Junyi Hou)</managingEditor><webMaster>junyi.h@comp.nus.edu.sg (Junyi Hou)</webMaster><lastBuildDate>Tue, 12 Sep 2023 15:15:37 +0800</lastBuildDate><atom:link href="https://www.junyi.dev/tags/distributed-systems/index.xml" rel="self" type="application/rss+xml"/><item><title>Distributed System: Primary Backup Replication</title><link>https://www.junyi.dev/posts/paxos-review-3/</link><pubDate>Tue, 12 Sep 2023 15:15:37 +0800</pubDate><author>junyi.h@comp.nus.edu.sg (Junyi Hou)</author><description>
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:media="http://search.yahoo.com/mrss/" xmlns:content="http://purl.org/rss/1.0/modules/content/"><channel><title>Junyi’s Lab</title><link>https://www.junyi.dev/tags/distributed-systems/</link><description>Distributed Systems - Junyi’s Lab 的最新文章</description><generator>Hugo (https://gohugo.io)</generator><language>zh-cn</language><managingEditor>junyi.h@comp.nus.edu.sg (Junyi Hou)</managingEditor><webMaster>junyi.h@comp.nus.edu.sg (Junyi Hou)</webMaster><lastBuildDate>Tue, 12 Sep 2023 15:15:37 +0800</lastBuildDate><atom:link href="https://www.junyi.dev/tags/distributed-systems/index.xml" rel="self" type="application/rss+xml"/><item><title>Distributed System: Primary Backup Replication</title><link>https://www.junyi.dev/posts/paxos-review-3/</link><pubDate>Tue, 12 Sep 2023 15:15:37 +0800</pubDate><author>junyi.h@comp.nus.edu.sg (Junyi Hou)</author><description>
 开胃菜来了！
 你有一个硬盘，存了很多重要资料，你担心这个硬盘某天坏了，怎么办？
 当然是多买点硬盘，把数据备份在不同的硬盘上。</description><content:encoded>&lt;p&gt;开胃菜来了！&lt;/p&gt;
@@ -6,25 +6,11 @@
 &lt;p&gt;当然是多买点硬盘，把数据备份在不同的硬盘上。&lt;/p&gt;
 &lt;p&gt;保证可靠，就是通过多个一致的数据副本来实现的。&lt;/p&gt;
 &lt;hr&gt;
-&lt;h2 id="前提假设" &gt;
-&lt;div&gt;
-&lt;a href="#%e5%89%8d%e6%8f%90%e5%81%87%e8%ae%be"&gt;
-#
-&lt;/a&gt;
-前提假设
-&lt;/div&gt;
-&lt;/h2&gt;
+&lt;h2 id="前提假设"&gt;&lt;a class="heading-anchor" href="#%e5%89%8d%e6%8f%90%e5%81%87%e8%ae%be" aria-hidden="true" tabindex="-1"&gt;#&lt;/a&gt; 前提假设&lt;/h2&gt;
 &lt;p&gt;我们假设所有的操作都是&lt;ruby&gt;确定&lt;rt&gt;deterministic&lt;/rt&gt;&lt;/ruby&gt;的&lt;/p&gt;
 &lt;!--
 多线程那样，因为 scheduler 的原因导致每次执行的结果都不一样。 --&gt;
-&lt;h2 id="最简单的-primary--backup" &gt;
-&lt;div&gt;
-&lt;a href="#%e6%9c%80%e7%ae%80%e5%8d%95%e7%9a%84-primary--backup"&gt;
-#
-&lt;/a&gt;
-最简单的 primary &amp;amp; backup
-&lt;/div&gt;
-&lt;/h2&gt;
+&lt;h2 id="最简单的-primary--backup"&gt;&lt;a class="heading-anchor" href="#%e6%9c%80%e7%ae%80%e5%8d%95%e7%9a%84-primary--backup" aria-hidden="true" tabindex="-1"&gt;#&lt;/a&gt; 最简单的 primary &amp;amp; backup&lt;/h2&gt;
 &lt;ol&gt;
 &lt;li&gt;client&lt;strong&gt;s&lt;/strong&gt; 发送 operation (Put, Get, Append) 到 primary-server&lt;/li&gt;
 &lt;li&gt;primary-server 决定 operation 的执行顺序&lt;/li&gt;
@@ -58,14 +44,7 @@
 &lt;img src="view-service.png" alt="View Service" width="500" /&gt;
 &lt;figcaption&gt;Fig.1 - One View Server and Two Nodes&lt;/figcaption&gt;
 &lt;/figure&gt;
-&lt;h2 id="什么是-view-server-里的-view" &gt;
-&lt;div&gt;
-&lt;a href="#%e4%bb%80%e4%b9%88%e6%98%af-view-server-%e9%87%8c%e7%9a%84-view"&gt;
-#
-&lt;/a&gt;
-什么是 view-server 里的 view
-&lt;/div&gt;
-&lt;/h2&gt;
+&lt;h2 id="什么是-view-server-里的-view"&gt;&lt;a class="heading-anchor" href="#%e4%bb%80%e4%b9%88%e6%98%af-view-server-%e9%87%8c%e7%9a%84-view" aria-hidden="true" tabindex="-1"&gt;#&lt;/a&gt; 什么是 view-server 里的 view&lt;/h2&gt;
 &lt;p&gt;一个 view 是一个 primary-server 和一个 backup-server 的集合，描述了当前状态&lt;strong&gt;谁是 primary 谁是 backup&lt;/strong&gt;。&lt;/p&gt;
 &lt;p&gt;注意，一个 view 里，只有一个 primary 和一个 backup，其它的 server 标记为 idle。（想想看为什么这样设计？）&lt;/p&gt;
 &lt;p&gt;view 由 view-server 进行管理，其他节点可以获取到当前系统的 view。&lt;/p&gt;
@@ -81,23 +60,16 @@
 &lt;p&gt;&lt;strong&gt;很简单嘛！这能有什么问题？&lt;/strong&gt;&lt;/p&gt;
 &lt;p&gt;话音刚落，问题就来了。&lt;/p&gt;
 &lt;p&gt;请看下面这个情况：&lt;/p&gt;
-&lt;div class="highlight"&gt;&lt;pre tabindex="0" style="color:#e2e4e5;background-color:#282a36;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"&gt;&lt;code class="language-markdown" data-lang="markdown"&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;&lt;span style="color:#5af78e"&gt;`View 1, primary=A, backup=B;`&lt;/span&gt; 这时候 A 挂了，B 成为 primary，从 idle 里面挑一个 C 成为 backup，然后 B 发送状态给 C。
+&lt;div class="highlight"&gt;&lt;pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"&gt;&lt;code class="language-markdown" data-lang="markdown"&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;&lt;span style="color:#a5d6ff"&gt;`View 1, primary=A, backup=B;`&lt;/span&gt; 这时候 A 挂了，B 成为 primary，从 idle 里面挑一个 C 成为 backup，然后 B 发送状态给 C。
 &lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;
-&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;&lt;span style="color:#5af78e"&gt;`View 2, primary=B, backup=C;`&lt;/span&gt; B 发状态的时候挂了，C 成为 primary，idle 里面没机器了
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;&lt;span style="color:#a5d6ff"&gt;`View 2, primary=B, backup=C;`&lt;/span&gt; B 发状态的时候挂了，C 成为 primary，idle 里面没机器了
 &lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;
-&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;&lt;span style="color:#5af78e"&gt;`View 3, primary=C, backup=_;`&lt;/span&gt; C：😅？（此时 C 根本不知道系统的状态是什么）
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;&lt;span style="color:#a5d6ff"&gt;`View 3, primary=C, backup=_;`&lt;/span&gt; C：😅？（此时 C 根本不知道系统的状态是什么）
 &lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;p&gt;所以我们刚刚对整个系统的描述，是有缺陷的。&lt;/p&gt;
 &lt;p&gt;怎么改呢，我们让 view-server 必须等待 primary-server &lt;ruby&gt;确认&lt;rt&gt;ACK&lt;/rt&gt;&lt;/ruby&gt; 当前的 view。&lt;/p&gt;
 &lt;p&gt;就算 primary-server 挂了，view-server 也要等 ACK。&lt;/p&gt;
 &lt;p&gt;（直觉告诉我们，这种等待 ACK 的行为可能导致系统卡住）&lt;/p&gt;
-&lt;h2 id="总结一下所有的规则" &gt;
-&lt;div&gt;
-&lt;a href="#%e6%80%bb%e7%bb%93%e4%b8%80%e4%b8%8b%e6%89%80%e6%9c%89%e7%9a%84%e8%a7%84%e5%88%99"&gt;
-#
-&lt;/a&gt;
-总结一下所有的规则
-&lt;/div&gt;
-&lt;/h2&gt;
+&lt;h2 id="总结一下所有的规则"&gt;&lt;a class="heading-anchor" href="#%e6%80%bb%e7%bb%93%e4%b8%80%e4%b8%8b%e6%89%80%e6%9c%89%e7%9a%84%e8%a7%84%e5%88%99" aria-hidden="true" tabindex="-1"&gt;#&lt;/a&gt; 总结一下所有的规则&lt;/h2&gt;
 &lt;ol&gt;
 &lt;li&gt;
 &lt;p&gt;在 view i+1 的 primary 必须是 view i 的 backup&lt;/p&gt;
@@ -121,14 +93,7 @@
 &lt;p&gt;如果没有这个规则会怎样？&lt;span class="spoiler"&gt;&lt;/span&gt;&lt;/p&gt;
 &lt;/li&gt;
 &lt;/ol&gt;
-&lt;h2 id="脑裂-split-brain" &gt;
-&lt;div&gt;
-&lt;a href="#%e8%84%91%e8%a3%82-split-brain"&gt;
-#
-&lt;/a&gt;
-脑裂 (Split-brain)
-&lt;/div&gt;
-&lt;/h2&gt;
+&lt;h2 id="脑裂-split-brain"&gt;&lt;a class="heading-anchor" href="#%e8%84%91%e8%a3%82-split-brain" aria-hidden="true" tabindex="-1"&gt;#&lt;/a&gt; 脑裂 (Split-brain)&lt;/h2&gt;
 &lt;p&gt;这个词有点吓人。。。其实是在说：&lt;strong&gt;在网络故障时，两个及以上的节点都认为自己是 Leader (primary-server)。&lt;/strong&gt;&lt;/p&gt;
 &lt;blockquote&gt;
 &lt;p&gt;View 1, primary=A, backup=B; 这时候 A 网络出故障无法连接到 view-server，B 成为新的 primary。
@@ -136,14 +101,7 @@ View 2, primary=B, backup=_; B 是 新的 primary，但 A 也认为自己是 pri
 &lt;/blockquote&gt;
 &lt;p&gt;在我们之前的规定里，只有 primary-server 会回复 client，但是脑裂的时候，两个节点都会回复 client，这就可能导致 client 收到的数据不一致。
 （破坏了 Linearzability）&lt;/p&gt;
-&lt;h2 id="系统卡住" &gt;
-&lt;div&gt;
-&lt;a href="#%e7%b3%bb%e7%bb%9f%e5%8d%a1%e4%bd%8f"&gt;
-#
-&lt;/a&gt;
-系统卡住
-&lt;/div&gt;
-&lt;/h2&gt;
+&lt;h2 id="系统卡住"&gt;&lt;a class="heading-anchor" href="#%e7%b3%bb%e7%bb%9f%e5%8d%a1%e4%bd%8f" aria-hidden="true" tabindex="-1"&gt;#&lt;/a&gt; 系统卡住&lt;/h2&gt;
 &lt;p&gt;有哪些可能导致系统卡住（处理不了 client 的请求）的情况？&lt;/p&gt;
 &lt;ol&gt;
 &lt;li&gt;view-server 挂了&lt;/li&gt;
@@ -152,22 +110,8 @@ View 2, primary=B, backup=_; B 是 新的 primary，但 A 也认为自己是 pri
 &lt;li&gt;backup server 没有了（因为 primary 转移状态给 backup，转移完了回复 view-server 一个 ACK）&lt;/li&gt;
 &lt;li&gt;状态转移之前 primary 挂了&lt;/li&gt;
 &lt;/ol&gt;
-&lt;h2 id="重复写入" &gt;
-&lt;div&gt;
-&lt;a href="#%e9%87%8d%e5%a4%8d%e5%86%99%e5%85%a5"&gt;
-#
-&lt;/a&gt;
-重复写入
-&lt;/div&gt;
-&lt;/h2&gt;
-&lt;h2 id="为什么-primary-backup-比较难" &gt;
-&lt;div&gt;
-&lt;a href="#%e4%b8%ba%e4%bb%80%e4%b9%88-primary-backup-%e6%af%94%e8%be%83%e9%9a%be"&gt;
-#
-&lt;/a&gt;
-为什么 Primary Backup 比较难
-&lt;/div&gt;
-&lt;/h2&gt;
+&lt;h2 id="重复写入"&gt;&lt;a class="heading-anchor" href="#%e9%87%8d%e5%a4%8d%e5%86%99%e5%85%a5" aria-hidden="true" tabindex="-1"&gt;#&lt;/a&gt; 重复写入&lt;/h2&gt;
+&lt;h2 id="为什么-primary-backup-比较难"&gt;&lt;a class="heading-anchor" href="#%e4%b8%ba%e4%bb%80%e4%b9%88-primary-backup-%e6%af%94%e8%be%83%e9%9a%be" aria-hidden="true" tabindex="-1"&gt;#&lt;/a&gt; 为什么 Primary Backup 比较难&lt;/h2&gt;
 &lt;ul&gt;
 &lt;li&gt;primary 可能挂掉&lt;/li&gt;
 &lt;li&gt;backup 可能挂掉&lt;/li&gt;
@@ -181,26 +125,12 @@ View 2, primary=B, backup=_; B 是 新的 primary，但 A 也认为自己是 pri
 &lt;/ul&gt;
 &lt;/li&gt;
 &lt;/ul&gt;
-&lt;h2 id="总结一下-view-server-的缺点" &gt;
-&lt;div&gt;
-&lt;a href="#%e6%80%bb%e7%bb%93%e4%b8%80%e4%b8%8b-view-server-%e7%9a%84%e7%bc%ba%e7%82%b9"&gt;
-#
-&lt;/a&gt;
-总结一下 view-server 的缺点
-&lt;/div&gt;
-&lt;/h2&gt;
+&lt;h2 id="总结一下-view-server-的缺点"&gt;&lt;a class="heading-anchor" href="#%e6%80%bb%e7%bb%93%e4%b8%80%e4%b8%8b-view-server-%e7%9a%84%e7%bc%ba%e7%82%b9" aria-hidden="true" tabindex="-1"&gt;#&lt;/a&gt; 总结一下 view-server 的缺点&lt;/h2&gt;
 &lt;ol&gt;
 &lt;li&gt;view-server 自己存在单点故障问题&lt;/li&gt;
 &lt;li&gt;view-server 必须等待 primary 的 ack，即使 primary 可能挂了也要等&lt;/li&gt;
 &lt;/ol&gt;
-&lt;h2 id="状态机复制state-machine-replication" &gt;
-&lt;div&gt;
-&lt;a href="#%e7%8a%b6%e6%80%81%e6%9c%ba%e5%a4%8d%e5%88%b6state-machine-replication"&gt;
-#
-&lt;/a&gt;
-&lt;ruby&gt;状态机复制&lt;rt&gt;State Machine Replication&lt;/rt&gt;&lt;/ruby&gt;
-&lt;/div&gt;
-&lt;/h2&gt;
+&lt;h2 id="状态机复制state-machine-replication"&gt;&lt;a class="heading-anchor" href="#%e7%8a%b6%e6%80%81%e6%9c%ba%e5%a4%8d%e5%88%b6state-machine-replication" aria-hidden="true" tabindex="-1"&gt;#&lt;/a&gt; &lt;ruby&gt;状态机复制&lt;rt&gt;State Machine Replication&lt;/rt&gt;&lt;/ruby&gt;&lt;/h2&gt;
 &lt;blockquote&gt;
 &lt;p&gt;&lt;strong&gt;状态机有一个特性：&lt;/strong&gt; 任何初始状态一样的状态机，如果执行的命令序列一样，则最终达到的状态也一样。&lt;/p&gt;
 &lt;p&gt;如果将此特性应用在多参与者进行协商共识上，可以理解为系统中存在多个具有完全相同的状态机（参与者），这些状态机能最终保持一致的关键就是起始状态完全一致和执行命令序列完全一致。&lt;/p&gt;
@@ -230,23 +160,9 @@ color: white
 display: none;
 } */
 &lt;/style&gt;
-&lt;h2 id="tips" &gt;
-&lt;div&gt;
-&lt;a href="#tips"&gt;
-#
-&lt;/a&gt;
-Tips
-&lt;/div&gt;
-&lt;/h2&gt;
+&lt;h2 id="tips"&gt;&lt;a class="heading-anchor" href="#tips" aria-hidden="true" tabindex="-1"&gt;#&lt;/a&gt; Tips&lt;/h2&gt;
 &lt;p&gt;实现 Paxos 的注意事项可以参考 Junhui 的 Cheatsheet&lt;sup id="fnref:1"&gt;&lt;a href="#fn:1" class="footnote-ref" role="doc-noteref"&gt;1&lt;/a&gt;&lt;/sup&gt;&lt;/p&gt;
-&lt;h2 id="reference" &gt;
-&lt;div&gt;
-&lt;a href="#reference"&gt;
-#
-&lt;/a&gt;
-Reference
-&lt;/div&gt;
-&lt;/h2&gt;
+&lt;h2 id="reference"&gt;&lt;a class="heading-anchor" href="#reference" aria-hidden="true" tabindex="-1"&gt;#&lt;/a&gt; Reference&lt;/h2&gt;
 &lt;div class="footnotes" role="doc-endnotes"&gt;
 &lt;hr&gt;
 &lt;ol&gt;
@@ -260,23 +176,9 @@ Reference
 &lt;p&gt;&lt;strong&gt;&lt;ruby&gt;强一致性&lt;rt&gt;Strong Consistency&lt;/rt&gt;&lt;/ruby&gt;&lt;/strong&gt;：整个系统表现得像是一个单一的、无并发的实体。&lt;/p&gt;
 &lt;hr&gt;
 &lt;p&gt;下面的一致性，由弱到强&lt;/p&gt;
-&lt;h2 id="最终一致性eventual-consistency" &gt;
-&lt;div&gt;
-&lt;a href="#%e6%9c%80%e7%bb%88%e4%b8%80%e8%87%b4%e6%80%a7eventual-consistency"&gt;
-#
-&lt;/a&gt;
-&lt;ruby&gt;最终一致性&lt;rt&gt;Eventual Consistency&lt;/rt&gt;&lt;/ruby&gt;
-&lt;/div&gt;
-&lt;/h2&gt;
+&lt;h2 id="最终一致性eventual-consistency"&gt;&lt;a class="heading-anchor" href="#%e6%9c%80%e7%bb%88%e4%b8%80%e8%87%b4%e6%80%a7eventual-consistency" aria-hidden="true" tabindex="-1"&gt;#&lt;/a&gt; &lt;ruby&gt;最终一致性&lt;rt&gt;Eventual Consistency&lt;/rt&gt;&lt;/ruby&gt;&lt;/h2&gt;
 &lt;p&gt;系统最终会达到一致的状态。&lt;/p&gt;
-&lt;h2 id="因果一致性causal-consistency" &gt;
-&lt;div&gt;
-&lt;a href="#%e5%9b%a0%e6%9e%9c%e4%b8%80%e8%87%b4%e6%80%a7causal-consistency"&gt;
-#
-&lt;/a&gt;
-&lt;ruby&gt;因果一致性&lt;rt&gt;Causal Consistency&lt;/rt&gt;&lt;/ruby&gt;
-&lt;/div&gt;
-&lt;/h2&gt;
+&lt;h2 id="因果一致性causal-consistency"&gt;&lt;a class="heading-anchor" href="#%e5%9b%a0%e6%9e%9c%e4%b8%80%e8%87%b4%e6%80%a7causal-consistency" aria-hidden="true" tabindex="-1"&gt;#&lt;/a&gt; &lt;ruby&gt;因果一致性&lt;rt&gt;Causal Consistency&lt;/rt&gt;&lt;/ruby&gt;&lt;/h2&gt;
 &lt;p&gt;比 Sequential Consistency 更弱。
 如果操作 A 依赖于操作 B，那么操作 B 发生在操作 A 之前，但是如果操作 A 和操作 B 之间没有因果关系，那么操作 A 和操作 B 的顺序是不确定的。&lt;/p&gt;
 &lt;blockquote&gt;
@@ -287,40 +189,19 @@ Reference
 &lt;p&gt;比如微信朋友圈需要服务器之间采用因果一致性，来保证用户刷朋友圈时不会看到评论所对应的答复而看不到对应的评论。&lt;/p&gt;
 &lt;img src="wechat-arch.png" alt="drawing" width="600" /&gt;
 &lt;p&gt;延伸阅读：怎么生成唯一且递增的 ID？&lt;a href="https://www.infoq.cn/article/wechat-serial-number-generator-architecture/" target="_blank" rel="noopener noreferrer"&gt;微信序列号生成器架构设计及演变&lt;/a&gt;&lt;a href="https://segmentfault.com/a/1190000040964518" target="_blank" rel="noopener noreferrer"&gt;雪花算法&lt;/a&gt;&lt;/p&gt;
-&lt;h2 id="序列一致性sequential-consistency" &gt;
-&lt;div&gt;
-&lt;a href="#%e5%ba%8f%e5%88%97%e4%b8%80%e8%87%b4%e6%80%a7sequential-consistency"&gt;
-#
-&lt;/a&gt;
-&lt;ruby&gt;序列一致性&lt;rt&gt;Sequential Consistency&lt;/rt&gt;&lt;/ruby&gt;
-&lt;/div&gt;
-&lt;/h2&gt;
+&lt;h2 id="序列一致性sequential-consistency"&gt;&lt;a class="heading-anchor" href="#%e5%ba%8f%e5%88%97%e4%b8%80%e8%87%b4%e6%80%a7sequential-consistency" aria-hidden="true" tabindex="-1"&gt;#&lt;/a&gt; &lt;ruby&gt;序列一致性&lt;rt&gt;Sequential Consistency&lt;/rt&gt;&lt;/ruby&gt;&lt;/h2&gt;
 &lt;p&gt;不管系统怎么运行，得到的结果就好像把所有节点的所有操作按照某个 sequential order 排序后运行，但是在这个 sequential order 中，来自同一个节点的操作仍然保持着它们在节点中被指定的顺序。&lt;/p&gt;
 &lt;p&gt;换句话说，物理意义上的时间，不能决定&lt;ruby&gt;操作&lt;rt&gt;operations&lt;/rt&gt;&lt;/ruby&gt;的执行顺序&lt;/p&gt;
 &lt;p&gt;用作 Transaction 时我们称之为 Serializability&lt;/p&gt;
 &lt;p&gt;常用在 银行、金融数据库、事务&lt;/p&gt;
-&lt;h2 id="线性一致性linearizable-consistency" &gt;
-&lt;div&gt;
-&lt;a href="#%e7%ba%bf%e6%80%a7%e4%b8%80%e8%87%b4%e6%80%a7linearizable-consistency"&gt;
-#
-&lt;/a&gt;
-&lt;ruby&gt;线性一致性&lt;rt&gt;Linearizable Consistency&lt;/rt&gt;&lt;/ruby&gt;
-&lt;/div&gt;
-&lt;/h2&gt;
+&lt;h2 id="线性一致性linearizable-consistency"&gt;&lt;a class="heading-anchor" href="#%e7%ba%bf%e6%80%a7%e4%b8%80%e8%87%b4%e6%80%a7linearizable-consistency" aria-hidden="true" tabindex="-1"&gt;#&lt;/a&gt; &lt;ruby&gt;线性一致性&lt;rt&gt;Linearizable Consistency&lt;/rt&gt;&lt;/ruby&gt;&lt;/h2&gt;
 &lt;p&gt;也叫 Linearizability&lt;/p&gt;
 &lt;p&gt;是【顺序一致性 + 按照物理时间顺序执行】。&lt;/p&gt;
 &lt;p&gt;满足线性一致性的数据结构，表现得像是一个单一的、无并发的实体。&lt;span style="color: #cd7a32;"&gt;&lt;strong&gt;是最强的保证&lt;/strong&gt;&lt;/span&gt;&lt;/p&gt;
 &lt;p&gt;比如 Google Spanner&lt;/p&gt;
 &lt;hr&gt;
 &lt;p&gt;介绍到这里，基本上对 Consistency 有了大致的了解，接下来可以看 Primary Backup Replication 了。&lt;/p&gt;
-&lt;h2 id="lab-2" &gt;
-&lt;div&gt;
-&lt;a href="#lab-2"&gt;
-#
-&lt;/a&gt;
-Lab 2
-&lt;/div&gt;
-&lt;/h2&gt;
+&lt;h2 id="lab-2"&gt;&lt;a class="heading-anchor" href="#lab-2" aria-hidden="true" tabindex="-1"&gt;#&lt;/a&gt; Lab 2&lt;/h2&gt;
 &lt;p&gt;实现 Primary-backup replication：&lt;/p&gt;
 &lt;ol&gt;
 &lt;li&gt;client 发送请求给 primary-server&lt;/li&gt;
@@ -328,20 +209,13 @@ Lab 2
 &lt;li&gt;primary 挂了，backup 顶上来&lt;/li&gt;
 &lt;/ol&gt;
 &lt;img src="pbr.png" alt="drawing" width="400"/&gt;</content:encoded><category>Distributed Systems</category><category>Tech</category><guid isPermaLink="true">https://www.junyi.dev/posts/paxos-review-2/</guid></item><item><title>Distributed System: Ordering of events</title><link>https://www.junyi.dev/posts/paxos-review-1/</link><pubDate>Tue, 12 Sep 2023 11:32:04 +0800</pubDate><author>junyi.h@comp.nus.edu.sg (Junyi Hou)</author><description>
-上个学期的 CS5223 Distributed Systems ，Prof. Li 讲的蛮好，尽管实现了 Basic Paxos 和 Multi Paxos（多亏了 Junhui 的 cheatsheet1），但是耐不住时间的拷打，写的 Paxos 都快忘光了&amp;amp;hellip;
+上个学期的 CS5223 Distributed Systems ，Prof. Li 讲的蛮好，尽管实现了 Basic Paxos 和 Multi Paxos（多亏了 Junhui 的 cheatsheet1），但是耐不住时间的拷打，写的 Paxos 都快忘光了…
 所以，赶紧开一篇博客把想法都记录下来，以便之后的复习。</description><content:encoded>&lt;p&gt;上个学期的 &lt;a href="https://nusmods.com/courses/CS5223/distributed-systems" target="_blank" rel="noopener noreferrer"&gt;CS5223 Distributed Systems&lt;/a&gt; ，Prof. Li 讲的蛮好，尽管实现了 Basic Paxos 和 Multi Paxos（多亏了 Junhui 的 cheatsheet&lt;sup id="fnref:1"&gt;&lt;a href="#fn:1" class="footnote-ref" role="doc-noteref"&gt;1&lt;/a&gt;&lt;/sup&gt;），但是耐不住时间的拷打，写的 Paxos 都快忘光了&amp;hellip;&lt;/p&gt;
 &lt;!-- （而且没实现分布式事务） --&gt;
 &lt;p&gt;所以，赶紧开一篇博客把想法都记录下来，以便&lt;strong&gt;之后的复习&lt;/strong&gt;。&lt;/p&gt;
 &lt;hr&gt;
 &lt;p&gt;首先简单过一下这些基础概念&lt;/p&gt;
-&lt;h2 id="happens-before-relationship" &gt;
-&lt;div&gt;
-&lt;a href="#happens-before-relationship"&gt;
-#
-&lt;/a&gt;
-Happens-before relationship
-&lt;/div&gt;
-&lt;/h2&gt;
+&lt;h2 id="happens-before-relationship"&gt;&lt;a class="heading-anchor" href="#happens-before-relationship" aria-hidden="true" tabindex="-1"&gt;#&lt;/a&gt; Happens-before relationship&lt;/h2&gt;
 &lt;ul&gt;
 &lt;li&gt;
 &lt;p&gt;Within a process, A comes before B then A→B, it also means&lt;/p&gt;
@@ -365,14 +239,7 @@ Happens-before relationship
 &lt;/blockquote&gt;
 &lt;/li&gt;
 &lt;/ul&gt;
-&lt;h2 id="lamport-clock" &gt;
-&lt;div&gt;
-&lt;a href="#lamport-clock"&gt;
-#
-&lt;/a&gt;
-Lamport clock
-&lt;/div&gt;
-&lt;/h2&gt;
+&lt;h2 id="lamport-clock"&gt;&lt;a class="heading-anchor" href="#lamport-clock" aria-hidden="true" tabindex="-1"&gt;#&lt;/a&gt; Lamport clock&lt;/h2&gt;
 &lt;img src="logical-clock.png" alt="drawing" width="400"/&gt;
 &lt;p&gt;We can use clocks to implement a lock.&lt;/p&gt;
 &lt;p&gt;&lt;strong&gt;Our goals are:&lt;/strong&gt;&lt;/p&gt;
@@ -443,14 +310,7 @@ Lamport clock
 &lt;li&gt;I&amp;rsquo;ve received higher timestamp &lt;strong&gt;from every node&lt;/strong&gt;.&lt;/li&gt;
 &lt;li&gt;So my request must be the earliest.&lt;/li&gt;
 &lt;/ol&gt;
-&lt;h2 id="vector-clock" &gt;
-&lt;div&gt;
-&lt;a href="#vector-clock"&gt;
-#
-&lt;/a&gt;
-Vector clock
-&lt;/div&gt;
-&lt;/h2&gt;
+&lt;h2 id="vector-clock"&gt;&lt;a class="heading-anchor" href="#vector-clock" aria-hidden="true" tabindex="-1"&gt;#&lt;/a&gt; Vector clock&lt;/h2&gt;
 &lt;p&gt;Clock is a vector C, length = # of nodes.&lt;/p&gt;
 &lt;blockquote&gt;
 &lt;p&gt;(0, 0, 0) for a 3-node system&lt;/p&gt;
@@ -472,26 +332,12 @@ Vector clock
 &lt;li&gt;Cx happens before Cy&lt;/li&gt;
 &lt;/ul&gt;
 &lt;img src="vector-lock.jpg" width="400" alt="vector-lock" /&gt;
-&lt;h2 id="lab-1" &gt;
-&lt;div&gt;
-&lt;a href="#lab-1"&gt;
-#
-&lt;/a&gt;
-Lab 1
-&lt;/div&gt;
-&lt;/h2&gt;
+&lt;h2 id="lab-1"&gt;&lt;a class="heading-anchor" href="#lab-1" aria-hidden="true" tabindex="-1"&gt;#&lt;/a&gt; Lab 1&lt;/h2&gt;
 &lt;p&gt;实现一个 at-most-once 的 KV Store&lt;/p&gt;
 &lt;ul&gt;
 &lt;li&gt;RPC 要么最多执行一次，要么不执行&lt;/li&gt;
 &lt;/ul&gt;
-&lt;h2 id="reference" &gt;
-&lt;div&gt;
-&lt;a href="#reference"&gt;
-#
-&lt;/a&gt;
-Reference
-&lt;/div&gt;
-&lt;/h2&gt;
+&lt;h2 id="reference"&gt;&lt;a class="heading-anchor" href="#reference" aria-hidden="true" tabindex="-1"&gt;#&lt;/a&gt; Reference&lt;/h2&gt;
 &lt;div class="footnotes" role="doc-endnotes"&gt;
 &lt;hr&gt;
 &lt;ol&gt;
@@ -499,7 +345,7 @@ Reference
 &lt;p&gt;&lt;a href="https://jzhu.xyz/posts/paxos" target="_blank" rel="noopener noreferrer"&gt;https://jzhu.xyz/posts/paxos&lt;/a&gt; (Cheatsheet of MultiPaxos Impl)&amp;#160;&lt;a href="#fnref:1" class="footnote-backref" role="doc-backlink"&gt;&amp;#x21a9;&amp;#xfe0e;&lt;/a&gt;&lt;/p&gt;
 &lt;/li&gt;
 &lt;/ol&gt;
-&lt;/div&gt;</content:encoded><category>Distributed Systems</category><category>Tech</category><guid isPermaLink="true">https://www.junyi.dev/posts/paxos-review-1/</guid></item><item><title>&lt;ruby&gt;垂直联邦学习&lt;rt&gt;Vertical Federated Learning (VFL)&lt;/rt&gt;&lt;/ruby&gt;</title><link>https://www.junyi.dev/posts/vfl-1/</link><pubDate>Sat, 26 Aug 2023 19:32:24 +0800</pubDate><author>junyi.h@comp.nus.edu.sg (Junyi Hou)</author><description>
+&lt;/div&gt;</content:encoded><category>Distributed Systems</category><category>Tech</category><guid isPermaLink="true">https://www.junyi.dev/posts/paxos-review-1/</guid></item><item><title>垂直联邦学习 (Vertical Federated Learning (VFL))</title><link>https://www.junyi.dev/posts/vfl-1/</link><pubDate>Sat, 26 Aug 2023 19:32:24 +0800</pubDate><author>junyi.h@comp.nus.edu.sg (Junyi Hou)</author><description>
 这是一个科普性质的文章
 之前很抗拒做 VFL，因为我认为 VFL 只是一个训练模型的工作。
 但是，我刚刚意识到 VFL 不只是深度学习。（一种突然开窍的感觉）</description><content:encoded>&lt;blockquote&gt;
